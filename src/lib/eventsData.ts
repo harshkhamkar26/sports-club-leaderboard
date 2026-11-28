@@ -1,0 +1,635 @@
+/**
+ * UAI Sports Club — Events & Results Central Data Store
+ * Defines Shuttle Showdown, Carnival (3 sub-events), official draws, and points allocations.
+ */
+
+export interface EventPodiumResult {
+  position: 1 | 2 | 3;
+  points: 5 | 3 | 1;
+  medal: 'GOLD' | 'SILVER' | 'BRONZE';
+  participantName: string;
+  partnerName?: string;
+  schoolName: string;
+  schoolCode: string;
+  category: string;
+  scoreOrDetail?: string;
+}
+
+export interface SubEvent {
+  id: string;
+  name: string;
+  sport: string;
+  icon: string;
+  category: string;
+  date: string;
+  venue: string;
+  status: 'COMPLETED' | 'LIVE' | 'UPCOMING';
+  summary: string;
+  pointsRule: string;
+  results: EventPodiumResult[];
+}
+
+export interface OfficialEvent {
+  id: string;
+  slug: string;
+  title: string;
+  tagline: string;
+  sport: string;
+  icon: string;
+  date: string;
+  venue: string;
+  status: 'COMPLETED' | 'LIVE' | 'UPCOMING';
+  description: string;
+  summary: string;
+  pointsScheme: string;
+  subEvents?: SubEvent[];
+  results?: EventPodiumResult[];
+}
+
+export const OFFICIAL_EVENTS: OfficialEvent[] = [
+  {
+    id: 'evt-shuttle-showdown-2026',
+    slug: 'shuttle-showdown',
+    title: 'Shuttle Showdown 2026',
+    tagline: "Universal AI University's Flagship Badminton Championship",
+    sport: 'Badminton',
+    icon: 'sports_tennis',
+    date: 'October 24–26, 2026',
+    venue: 'UAI Main Indoor Sports Complex, Karjat',
+    status: 'COMPLETED',
+    description:
+      "A high-stakes, campus-wide badminton championship gathering over 100 student athletes across Men's Singles, Women's Singles, Men's Doubles, Women's Doubles, and Mixed Doubles divisions. Athletes battled through 64-player knockout draws where lightning speed, endurance, and technical court mastery crowned the definitive 2026 champions.",
+    summary:
+      "Universal AI University's premier badminton tournament testing lightning agility, sharp smashes, and stamina across 5 official championship draws. Over 64 matches were played under official collegiate badminton rules to crown campus glory.",
+    pointsScheme: '1st Place = 5 PTS (Gold) • 2nd Place = 3 PTS (Silver) • 3rd Place = 1 PT (Bronze)',
+    results: [
+      {
+        position: 1,
+        points: 5,
+        medal: 'GOLD',
+        participantName: 'Sahil S',
+        schoolName: 'School of AI & Future Technologies',
+        schoolCode: 'AIF',
+        category: "Men's Singles Champion",
+        scoreOrDetail: 'Final: 21-18, 21-16 vs Siddhu',
+      },
+      {
+        position: 1,
+        points: 5,
+        medal: 'GOLD',
+        participantName: 'Janhavi Patil',
+        partnerName: 'Gauri Paricharak',
+        schoolName: 'School of Management UG',
+        schoolCode: 'MGT',
+        category: "Women's Singles & Doubles Champion",
+        scoreOrDetail: 'Singles Final: 21-14, 21-17 • Doubles Champions',
+      },
+      {
+        position: 2,
+        points: 3,
+        medal: 'SILVER',
+        participantName: 'Siddhu',
+        schoolName: 'School of Engineering',
+        schoolCode: 'ENG',
+        category: "Men's Singles Runner-Up",
+        scoreOrDetail: 'Finalist (Silver Medalist)',
+      },
+      {
+        position: 2,
+        points: 3,
+        medal: 'SILVER',
+        participantName: 'Harshi Meghana',
+        schoolName: 'School of Business PG',
+        schoolCode: 'BUS',
+        category: "Women's Singles Runner-Up",
+        scoreOrDetail: 'Finalist (Silver Medalist)',
+      },
+      {
+        position: 3,
+        points: 1,
+        medal: 'BRONZE',
+        participantName: 'Akash Tiwari',
+        partnerName: 'Vatsal',
+        schoolName: 'School of AI & Future Technologies',
+        schoolCode: 'AIF',
+        category: "Men's Singles Semifinalists",
+        scoreOrDetail: 'Semifinal Podium Finish',
+      },
+      {
+        position: 3,
+        points: 1,
+        medal: 'BRONZE',
+        participantName: 'Pari Hamriwasia',
+        partnerName: 'Sonal Singh',
+        schoolName: 'School of Design',
+        schoolCode: 'DSN',
+        category: "Women's Singles Semifinalists",
+        scoreOrDetail: 'Semifinal Podium Finish',
+      },
+    ],
+  },
+  {
+    id: 'evt-carnival-2026',
+    slug: 'carnival',
+    title: 'UAI Sports Carnival 2026',
+    tagline: 'Multi-Sport Collegiate Festival: Badminton, Pool & Box Cricket',
+    sport: 'Multi-Sport',
+    icon: 'festival',
+    date: 'November 12–15, 2026',
+    venue: 'UAI Campus Arena, Billiards Lounge & Turf Ground',
+    status: 'COMPLETED',
+    description:
+      'The biggest annual multi-sport festival at Universal AI University, uniting students across three high-octane sporting disciplines: Badminton Doubles & Mixed, 8-Ball Pool, and Stadium Box Cricket. Each sub-event awards championship points independently toward the university overall athlete rankings.',
+    summary:
+      'Universal AI University’s signature multi-sport festival bringing together 150+ competitors across three dynamic disciplines: Badminton, Pool, and Box Cricket. Each sub-event awarded separate championship points toward the Sports Person of the Year leaderboard.',
+    pointsScheme: 'Separate points per sub-event: 1st = 5 PTS, 2nd = 3 PTS, 3rd = 1 PT',
+    subEvents: [
+      {
+        id: 'carnival-badminton',
+        name: 'Carnival: Badminton Championship',
+        sport: 'Badminton',
+        icon: 'sports_tennis',
+        category: 'Doubles & Mixed Knockout',
+        date: 'November 12, 2026',
+        venue: 'Main Sports Complex',
+        status: 'COMPLETED',
+        summary:
+          'A fiercely contested doubles and mixed badminton bracket where precision combinations and lightning returns determined the tournament winners.',
+        pointsRule: '1st = 5 PTS, 2nd = 3 PTS, 3rd = 1 PT',
+        results: [
+          {
+            position: 1,
+            points: 5,
+            medal: 'GOLD',
+            participantName: 'Bhavya Jindal',
+            partnerName: 'Akhil Barman',
+            schoolName: 'School of AI & Future Technologies',
+            schoolCode: 'AIF',
+            category: "Men's & Mixed Doubles Champions",
+            scoreOrDetail: 'Defeated Adish & Shreyansh 21-17, 21-19',
+          },
+          {
+            position: 2,
+            points: 3,
+            medal: 'SILVER',
+            participantName: 'Adish Ajmera',
+            partnerName: 'Shreyansh Arora',
+            schoolName: 'School of Management UG',
+            schoolCode: 'MGT',
+            category: "Men's Doubles Runners-Up",
+            scoreOrDetail: 'Runners-Up in a thrilling 3-set clash',
+          },
+          {
+            position: 3,
+            points: 1,
+            medal: 'BRONZE',
+            participantName: 'Krishna Sevak',
+            partnerName: 'Sushant Das',
+            schoolName: 'School of Engineering',
+            schoolCode: 'ENG',
+            category: "Men's Doubles Semifinalists",
+            scoreOrDetail: 'Semifinalists Podium',
+          },
+        ],
+      },
+      {
+        id: 'carnival-pool',
+        name: 'Carnival: 8-Ball Pool Championship',
+        sport: 'Pool (Billiards)',
+        icon: 'sports_bar',
+        category: 'Open Singles Knockout',
+        date: 'November 13, 2026',
+        venue: 'Student Activity Center — Billiards Arena',
+        status: 'COMPLETED',
+        summary:
+          'A tense tactical showdown on the green baize where potting consistency, cue control, and strategic safety play decided the campus pool master.',
+        pointsRule: '1st = 5 PTS, 2nd = 3 PTS, 3rd = 1 PT',
+        results: [
+          {
+            position: 1,
+            points: 5,
+            medal: 'GOLD',
+            participantName: 'Param Shah',
+            schoolName: 'School of Business PG',
+            schoolCode: 'BUS',
+            category: 'Pool Champion (Gold Medalist)',
+            scoreOrDetail: 'Won Final 4-2 in race to 4 frames',
+          },
+          {
+            position: 2,
+            points: 3,
+            medal: 'SILVER',
+            participantName: 'Antas Trivedi',
+            schoolName: 'School of AI & Future Technologies',
+            schoolCode: 'AIF',
+            category: 'Pool Runner-Up (Silver Medalist)',
+            scoreOrDetail: 'Finalist with 3 clearance runs',
+          },
+          {
+            position: 3,
+            points: 1,
+            medal: 'BRONZE',
+            participantName: 'Darpan Jaroli',
+            partnerName: 'Pushkar Pathak',
+            schoolName: 'School of Management UG',
+            schoolCode: 'MGT',
+            category: 'Pool Semifinalists (Bronze Medalist)',
+            scoreOrDetail: 'Won 3rd place playoff 3-1',
+          },
+        ],
+      },
+      {
+        id: 'carnival-box-cricket',
+        name: 'Carnival: Box Cricket Premier League',
+        sport: 'Box Cricket',
+        icon: 'sports_cricket',
+        category: '8-a-side Turf League',
+        date: 'November 14–15, 2026',
+        venue: 'UAI Campus Floodlit Turf',
+        status: 'COMPLETED',
+        summary:
+          'High-octane, fast-paced gully cricket under stadium floodlights. Big sixes, direct hits, and electric team energy culminated in an epic championship final.',
+        pointsRule: '1st = 5 PTS, 2nd = 3 PTS, 3rd = 1 PT',
+        results: [
+          {
+            position: 1,
+            points: 5,
+            medal: 'GOLD',
+            participantName: "Shivam's Strikers",
+            partnerName: 'Capt. Shivam Gupta',
+            schoolName: 'School of Engineering',
+            schoolCode: 'ENG',
+            category: 'Box Cricket Champions (Gold)',
+            scoreOrDetail: 'Won by 14 runs in final (68/3 in 6 overs)',
+          },
+          {
+            position: 2,
+            points: 3,
+            medal: 'SILVER',
+            participantName: "Rishav's Royals",
+            partnerName: 'Capt. Rishav Anand',
+            schoolName: 'School of Business PG',
+            schoolCode: 'BUS',
+            category: 'Box Cricket Runners-Up (Silver)',
+            scoreOrDetail: 'Runners-up (Chased 54/5 in 6 overs)',
+          },
+          {
+            position: 3,
+            points: 1,
+            medal: 'BRONZE',
+            participantName: "Avesh's All-Stars",
+            partnerName: 'Capt. Avesh Kumawat',
+            schoolName: 'School of AI & Future Technologies',
+            schoolCode: 'AIF',
+            category: 'Box Cricket 3rd Place (Bronze)',
+            scoreOrDetail: 'Won 3rd place play-off by 6 wickets',
+          },
+        ],
+      },
+    ],
+  },
+];
+
+/**
+ * Updated baseline standings with points awarded for Shuttle Showdown and Carnival.
+ * Sorted from highest to lowest totalPoints.
+ */
+export interface UpdatedLeaderboardAthlete {
+  id: string;
+  name: string;
+  rollNumber: string;
+  className: string;
+  gender: 'MALE' | 'FEMALE';
+  photoUrl: string;
+  totalPoints: number;
+  eventsCount: number;
+  rank: number;
+  sport: { name: string; icon: string };
+  school: { name: string; code: string; color: string };
+  department: { name: string; code: string };
+  medals: { gold: number; silver: number; bronze: number };
+  recentAwards: string[];
+}
+
+export const UPDATED_LEADERBOARD_ATHLETES: UpdatedLeaderboardAthlete[] = [
+  {
+    id: 'uai-ath-01',
+    name: 'Bhavya Jindal',
+    rollNumber: 'UAI-2026-004',
+    className: 'B.Tech AI — 3rd Year',
+    gender: 'MALE',
+    photoUrl: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=600&auto=format&fit=crop',
+    totalPoints: 40,
+    eventsCount: 5,
+    rank: 1,
+    sport: { name: 'Badminton', icon: 'sports_tennis' },
+    school: { name: 'School of AI & Future Technologies', code: 'AIF', color: '#8B5CF6' },
+    department: { name: 'Artificial Intelligence', code: 'AI' },
+    medals: { gold: 3, silver: 0, bronze: 0 },
+    recentAwards: ['Carnival Badminton Gold (+5)', 'Shuttle Showdown Mixed Gold (+5)', 'Shuttle Showdown Doubles Gold (+5)'],
+  },
+  {
+    id: 'uai-ath-02',
+    name: 'Janhavi Patil',
+    rollNumber: 'UAI-2026-057',
+    className: 'BBA — 2nd Year',
+    gender: 'FEMALE',
+    photoUrl: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=600&auto=format&fit=crop',
+    totalPoints: 32,
+    eventsCount: 4,
+    rank: 2,
+    sport: { name: 'Badminton', icon: 'sports_tennis' },
+    school: { name: 'School of Management UG', code: 'MGT', color: '#F59E0B' },
+    department: { name: 'Business Administration', code: 'BBA' },
+    medals: { gold: 2, silver: 0, bronze: 0 },
+    recentAwards: ["Shuttle Showdown Women's Singles Gold (+5)", "Shuttle Showdown Women's Doubles Gold (+5)"],
+  },
+  {
+    id: 'uai-ath-03',
+    name: 'Akhil Barman',
+    rollNumber: 'UAI-2026-047',
+    className: 'B.Tech CS — 3rd Year',
+    gender: 'MALE',
+    photoUrl: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=600&auto=format&fit=crop',
+    totalPoints: 30,
+    eventsCount: 4,
+    rank: 3,
+    sport: { name: 'Badminton', icon: 'sports_tennis' },
+    school: { name: 'School of Engineering', code: 'ENG', color: '#3B82F6' },
+    department: { name: 'Computer Science', code: 'CS' },
+    medals: { gold: 2, silver: 0, bronze: 0 },
+    recentAwards: ["Shuttle Showdown Men's Doubles Gold (+5)", 'Carnival Badminton Gold (+5)'],
+  },
+  {
+    id: 'uai-ath-04',
+    name: 'Sahil S',
+    rollNumber: 'UAI-2026-031',
+    className: 'B.Tech AI — 2nd Year',
+    gender: 'MALE',
+    photoUrl: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=600&auto=format&fit=crop',
+    totalPoints: 28,
+    eventsCount: 3,
+    rank: 4,
+    sport: { name: 'Badminton', icon: 'sports_tennis' },
+    school: { name: 'School of AI & Future Technologies', code: 'AIF', color: '#8B5CF6' },
+    department: { name: 'Data Science', code: 'DS' },
+    medals: { gold: 1, silver: 0, bronze: 0 },
+    recentAwards: ["Shuttle Showdown Men's Singles Champion (+5)"],
+  },
+  {
+    id: 'uai-ath-05',
+    name: 'Hritiza Raj Bandral',
+    rollNumber: 'UAI-2026-130',
+    className: 'MBA — 1st Year',
+    gender: 'FEMALE',
+    photoUrl: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=600&auto=format&fit=crop',
+    totalPoints: 26,
+    eventsCount: 4,
+    rank: 5,
+    sport: { name: 'Multi-Sport', icon: 'festival' },
+    school: { name: 'School of Business PG', code: 'BUS', color: '#F59E0B' },
+    department: { name: 'MBA Marketing', code: 'MBA' },
+    medals: { gold: 1, silver: 1, bronze: 0 },
+    recentAwards: ['Shuttle Showdown Mixed Doubles Gold (+5)', "Shuttle Showdown Women's Doubles Silver (+3)"],
+  },
+  {
+    id: 'uai-ath-06',
+    name: 'Param Shah',
+    rollNumber: 'UAI-2026-052',
+    className: 'MBA — 2nd Year',
+    gender: 'MALE',
+    photoUrl: 'https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?q=80&w=600&auto=format&fit=crop',
+    totalPoints: 25,
+    eventsCount: 3,
+    rank: 6,
+    sport: { name: 'Pool', icon: 'sports_bar' },
+    school: { name: 'School of Business PG', code: 'BUS', color: '#F59E0B' },
+    department: { name: 'MBA Finance', code: 'MBA' },
+    medals: { gold: 1, silver: 0, bronze: 0 },
+    recentAwards: ['Carnival 8-Ball Pool Champion (+5)'],
+  },
+  {
+    id: 'uai-ath-07',
+    name: 'Shivam Gupta',
+    rollNumber: 'UAI-2026-095',
+    className: 'B.Tech Robotics — 4th Year',
+    gender: 'MALE',
+    photoUrl: 'https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?q=80&w=600&auto=format&fit=crop',
+    totalPoints: 24,
+    eventsCount: 3,
+    rank: 7,
+    sport: { name: 'Box Cricket', icon: 'sports_cricket' },
+    school: { name: 'School of Engineering', code: 'ENG', color: '#3B82F6' },
+    department: { name: 'Mechanical & Robotics', code: 'ROB' },
+    medals: { gold: 1, silver: 0, bronze: 0 },
+    recentAwards: ["Carnival Box Cricket Winner (Capt. Shivam's Strikers) (+5)"],
+  },
+  {
+    id: 'uai-ath-08',
+    name: 'Adish Ajmera',
+    rollNumber: 'UAI-2026-027',
+    className: 'BBA — 3rd Year',
+    gender: 'MALE',
+    photoUrl: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=600&auto=format&fit=crop',
+    totalPoints: 22,
+    eventsCount: 4,
+    rank: 8,
+    sport: { name: 'Badminton', icon: 'sports_tennis' },
+    school: { name: 'School of Management UG', code: 'MGT', color: '#F59E0B' },
+    department: { name: 'Finance & Analytics', code: 'BBA' },
+    medals: { gold: 0, silver: 2, bronze: 0 },
+    recentAwards: ["Shuttle Showdown Men's Doubles Silver (+3)", 'Carnival Badminton Silver (+3)'],
+  },
+  {
+    id: 'uai-ath-09',
+    name: 'Shreyansh Arora',
+    rollNumber: 'UAI-2026-019',
+    className: 'BBA — 3rd Year',
+    gender: 'MALE',
+    photoUrl: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=600&auto=format&fit=crop',
+    totalPoints: 22,
+    eventsCount: 4,
+    rank: 9,
+    sport: { name: 'Badminton', icon: 'sports_tennis' },
+    school: { name: 'School of Management UG', code: 'MGT', color: '#F59E0B' },
+    department: { name: 'Marketing', code: 'BBA' },
+    medals: { gold: 0, silver: 2, bronze: 0 },
+    recentAwards: ["Shuttle Showdown Men's Doubles Silver (+3)", 'Carnival Badminton Silver (+3)'],
+  },
+  {
+    id: 'uai-ath-10',
+    name: 'Harshi Meghana',
+    rollNumber: 'UAI-2026-163',
+    className: 'MBA — 2nd Year',
+    gender: 'FEMALE',
+    photoUrl: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=600&auto=format&fit=crop',
+    totalPoints: 21,
+    eventsCount: 3,
+    rank: 10,
+    sport: { name: 'Badminton', icon: 'sports_tennis' },
+    school: { name: 'School of Business PG', code: 'BUS', color: '#F59E0B' },
+    department: { name: 'Operations', code: 'MBA' },
+    medals: { gold: 0, silver: 1, bronze: 1 },
+    recentAwards: ["Shuttle Showdown Women's Singles Silver (+3)", "Shuttle Showdown Women's Doubles Bronze (+1)"],
+  },
+  {
+    id: 'uai-ath-11',
+    name: 'Siddhu',
+    rollNumber: 'UAI-2026-061',
+    className: 'B.Tech AI — 3rd Year',
+    gender: 'MALE',
+    photoUrl: 'https://images.unsplash.com/photo-1501196354995-cbb51c65aaea?q=80&w=600&auto=format&fit=crop',
+    totalPoints: 19,
+    eventsCount: 3,
+    rank: 11,
+    sport: { name: 'Badminton', icon: 'sports_tennis' },
+    school: { name: 'School of AI & Future Technologies', code: 'AIF', color: '#8B5CF6' },
+    department: { name: 'Cyber Security', code: 'CS' },
+    medals: { gold: 0, silver: 1, bronze: 0 },
+    recentAwards: ["Shuttle Showdown Men's Singles Silver (+3)"],
+  },
+  {
+    id: 'uai-ath-12',
+    name: 'Antas Trivedi',
+    rollNumber: 'UAI-2026-026',
+    className: 'B.Des Product — 2nd Year',
+    gender: 'MALE',
+    photoUrl: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=600&auto=format&fit=crop',
+    totalPoints: 18,
+    eventsCount: 2,
+    rank: 12,
+    sport: { name: 'Pool', icon: 'sports_bar' },
+    school: { name: 'School of Design', code: 'DSN', color: '#EC4899' },
+    department: { name: 'Product Design', code: 'PD' },
+    medals: { gold: 0, silver: 1, bronze: 0 },
+    recentAwards: ['Carnival 8-Ball Pool Silver (+3)'],
+  },
+  {
+    id: 'uai-ath-13',
+    name: 'Rishav Anand',
+    rollNumber: 'UAI-2026-118',
+    className: 'MBA — 1st Year',
+    gender: 'MALE',
+    photoUrl: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=600&auto=format&fit=crop',
+    totalPoints: 18,
+    eventsCount: 2,
+    rank: 13,
+    sport: { name: 'Box Cricket', icon: 'sports_cricket' },
+    school: { name: 'School of Business PG', code: 'BUS', color: '#F59E0B' },
+    department: { name: 'MBA Tech', code: 'MBA' },
+    medals: { gold: 0, silver: 1, bronze: 0 },
+    recentAwards: ["Carnival Box Cricket Silver (Capt. Rishav's Royals) (+3)"],
+  },
+  {
+    id: 'uai-ath-14',
+    name: 'Palak Dedhia',
+    rollNumber: 'UAI-2026-039',
+    className: 'B.Des Fashion — 3rd Year',
+    gender: 'FEMALE',
+    photoUrl: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=600&auto=format&fit=crop',
+    totalPoints: 17,
+    eventsCount: 3,
+    rank: 14,
+    sport: { name: 'Badminton', icon: 'sports_tennis' },
+    school: { name: 'School of Design', code: 'DSN', color: '#EC4899' },
+    department: { name: 'Fashion Design', code: 'FDN' },
+    medals: { gold: 0, silver: 1, bronze: 0 },
+    recentAwards: ['Shuttle Showdown Mixed Doubles Silver (+3)'],
+  },
+  {
+    id: 'uai-ath-15',
+    name: 'Sandeep Talari',
+    rollNumber: 'UAI-2026-068',
+    className: 'B.Tech AI — 3rd Year',
+    gender: 'MALE',
+    photoUrl: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=600&auto=format&fit=crop',
+    totalPoints: 17,
+    eventsCount: 3,
+    rank: 15,
+    sport: { name: 'Badminton', icon: 'sports_tennis' },
+    school: { name: 'School of AI & Future Technologies', code: 'AIF', color: '#8B5CF6' },
+    department: { name: 'AI Research', code: 'AIR' },
+    medals: { gold: 0, silver: 1, bronze: 0 },
+    recentAwards: ['Shuttle Showdown Mixed Doubles Silver (+3)'],
+  },
+  {
+    id: 'uai-ath-16',
+    name: 'Gauri Paricharak',
+    rollNumber: 'UAI-2026-041',
+    className: 'BBA — 2nd Year',
+    gender: 'FEMALE',
+    photoUrl: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=600&auto=format&fit=crop',
+    totalPoints: 15,
+    eventsCount: 2,
+    rank: 16,
+    sport: { name: 'Badminton', icon: 'sports_tennis' },
+    school: { name: 'School of Management UG', code: 'MGT', color: '#F59E0B' },
+    department: { name: 'Business Administration', code: 'BBA' },
+    medals: { gold: 1, silver: 0, bronze: 0 },
+    recentAwards: ["Shuttle Showdown Women's Doubles Gold (+5)"],
+  },
+  {
+    id: 'uai-ath-17',
+    name: 'Krishna Sevak',
+    rollNumber: 'UAI-2026-021',
+    className: 'B.Tech Civil — 4th Year',
+    gender: 'MALE',
+    photoUrl: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=600&auto=format&fit=crop',
+    totalPoints: 14,
+    eventsCount: 3,
+    rank: 17,
+    sport: { name: 'Badminton', icon: 'sports_tennis' },
+    school: { name: 'School of Engineering', code: 'ENG', color: '#3B82F6' },
+    department: { name: 'Civil Engineering', code: 'CIV' },
+    medals: { gold: 0, silver: 0, bronze: 2 },
+    recentAwards: ["Shuttle Showdown Men's Doubles Bronze (+1)", 'Carnival Badminton Bronze (+1)'],
+  },
+  {
+    id: 'uai-ath-18',
+    name: 'Akash Tiwari',
+    rollNumber: 'UAI-2026-074',
+    className: 'B.Tech AI — 3rd Year',
+    gender: 'MALE',
+    photoUrl: 'https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?q=80&w=600&auto=format&fit=crop',
+    totalPoints: 12,
+    eventsCount: 3,
+    rank: 18,
+    sport: { name: 'Badminton', icon: 'sports_tennis' },
+    school: { name: 'School of AI & Future Technologies', code: 'AIF', color: '#8B5CF6' },
+    department: { name: 'AI & Data Science', code: 'DS' },
+    medals: { gold: 0, silver: 0, bronze: 1 },
+    recentAwards: ["Shuttle Showdown Men's Singles Bronze (+1)"],
+  },
+  {
+    id: 'uai-ath-19',
+    name: 'Avesh Kumawat',
+    rollNumber: 'UAI-2026-126',
+    className: 'B.Tech CS — 3rd Year',
+    gender: 'MALE',
+    photoUrl: 'https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?q=80&w=600&auto=format&fit=crop',
+    totalPoints: 11,
+    eventsCount: 3,
+    rank: 19,
+    sport: { name: 'Box Cricket', icon: 'sports_cricket' },
+    school: { name: 'School of Engineering', code: 'ENG', color: '#3B82F6' },
+    department: { name: 'Computer Science', code: 'CS' },
+    medals: { gold: 0, silver: 0, bronze: 1 },
+    recentAwards: ["Carnival Box Cricket Bronze (Capt. Avesh's All-Stars) (+1)"],
+  },
+  {
+    id: 'uai-ath-20',
+    name: 'Darpan Jaroli',
+    rollNumber: 'UAI-2026-002',
+    className: 'BBA — 2nd Year',
+    gender: 'MALE',
+    photoUrl: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=600&auto=format&fit=crop',
+    totalPoints: 11,
+    eventsCount: 3,
+    rank: 20,
+    sport: { name: 'Pool', icon: 'sports_bar' },
+    school: { name: 'School of Management UG', code: 'MGT', color: '#F59E0B' },
+    department: { name: 'Management', code: 'BBA' },
+    medals: { gold: 0, silver: 0, bronze: 1 },
+    recentAwards: ['Carnival 8-Ball Pool Bronze (+1)'],
+  },
+];

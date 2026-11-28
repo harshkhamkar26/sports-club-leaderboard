@@ -6,6 +6,7 @@ import { motion, useReducedMotion } from 'framer-motion';
 
 const NAV_LINKS = [
   { href: '/home', label: 'Home', icon: 'home' },
+  { href: '/events', label: 'Events', icon: 'stadium' },
   { href: '/leaderboard', label: 'Leaderboard', icon: 'leaderboard' },
   { href: '/schools', label: 'Schools', icon: 'school' },
   { href: '/broadcast', label: 'Broadcast', icon: 'podcasts' },

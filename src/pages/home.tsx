@@ -5,6 +5,8 @@ import Layout from '@/components/Layout';
 import CinematicBackground from '@/components/cinema/CinematicBackground';
 import SectionHeading from '@/components/cinema/SectionHeading';
 import Reveal from '@/components/cinema/Reveal';
+import AboutOurEventsSection from '@/components/events/AboutOurEventsSection';
+import EventResultsBlock from '@/components/events/EventResultsBlock';
 import { getRankings, getMaleRankings, getFemaleRankings } from '@/lib/rankings';
 import { getSchoolRankings } from '@/lib/analytics';
 import { staggerContainer, heroItem, imageReveal, podiumCard } from '@/components/cinema/variants';
@@ -150,6 +152,14 @@ export default function Home({
             <Stat label="Athletes" value={count} />
             <Stat label="Sports" value={8} />
             <Stat label="Total Points" value={top3.reduce((s: number, a: any) => s + (a.totalPoints || 0), 0) * 3} accent />
+          </div>
+        </section>
+
+        {/* ============ SECTION 01B — ABOUT OUR EVENTS & RESULTS ============ */}
+        <section id="events" className="mx-auto max-w-[1400px] px-5 py-20 md:px-10 border-t border-b border-white/[0.06] bg-black/30">
+          <AboutOurEventsSection />
+          <div className="mt-16">
+            <EventResultsBlock showTitle={true} />
           </div>
         </section>
 
