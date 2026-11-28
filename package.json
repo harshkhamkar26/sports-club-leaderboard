@@ -7,7 +7,8 @@
     "build": "prisma generate && next build",
     "postinstall": "prisma generate",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "add-result": "node scripts/add_result.js"
   },
   "dependencies": {
     "@prisma/client": "^5.22.0",

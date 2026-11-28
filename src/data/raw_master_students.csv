@@ -1,0 +1,27 @@
+Sr. No,Name');
+      if (idx !== -1) {
+        let csv = text.substring(idx);
+        // Clean if escaped in json
+        if (csv.endsWith('\"}')) {
+          csv = csv.substring(0, csv.length - 2);
+        }
+        // If stringified JSON with \\r\
+ or \
+
+        if (csv.includes('\\\
+')) {
+          csv = csv.replace(/\\\\r\\\
+/g, '\
+').replace(/\\\
+/g, '\
+');
+        }
+        fs.writeFileSync('src/data/raw_master_students.csv', csv.trim(), 'utf8');
+        console.log('Saved src/data/raw_master_students.csv. Lines:', csv.trim().split('\
+').length);
+      }
+    }
+  }
+}
+find();
+","Overwrite":true,"Path":"c:/Users/Harsh/OneDrive - Universal Ai University/Desktop/projects/sportsperson-of-the-year-nextjs/extract_csv.js"}}]}

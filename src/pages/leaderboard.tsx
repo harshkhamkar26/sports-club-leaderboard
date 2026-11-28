@@ -55,7 +55,7 @@ export default function Leaderboard({ initialRankings }: { initialRankings: any[
         <div className="max-w-[1200px] mx-auto flex flex-col items-center">
           
           {/* HERO */}
-          <Reveal className="text-center mb-20">
+          <Reveal className="text-center mb-10">
             <p className="font-sans text-xs font-semibold uppercase tracking-[0.5em] text-[#D4AF37] mb-4">Leaderboard</p>
             <h1 className="font-display text-5xl md:text-7xl font-black uppercase text-white tracking-tight drop-shadow-2xl">
               The Race For Glory
@@ -65,13 +65,46 @@ export default function Leaderboard({ initialRankings }: { initialRankings: any[
             </p>
           </Reveal>
 
+          {/* LEADERBOARD CATEGORY SELECTOR (STEP 6) */}
+          <div className="flex items-center bg-black/60 p-1.5 rounded-full border border-white/10 mb-12 shadow-2xl">
+            {[
+              { id: 'All', label: 'Overall Standings', icon: 'military_tech' },
+              { id: 'Men', label: "Men's Leaderboard", icon: 'man' },
+              { id: 'Women', label: "Women's Leaderboard", icon: 'woman' },
+            ].map((cat) => (
+              <button
+                key={cat.id}
+                onClick={() => setGenderFilter(cat.id)}
+                className={`flex items-center gap-1.5 sm:gap-2 px-4 sm:px-7 py-2.5 rounded-full font-sans text-xs sm:text-sm font-bold uppercase tracking-wider transition-all ${
+                  genderFilter === cat.id
+                    ? 'bg-gradient-to-r from-[#D4AF37] via-[#FFF2B2] to-[#D4AF37] text-black shadow-[0_0_20px_rgba(212,175,55,0.4)] scale-105'
+                    : 'text-white/50 hover:text-white'
+                }`}
+              >
+                <span className="material-symbols-outlined text-base sm:text-lg">{cat.icon}</span>
+                <span>{cat.label}</span>
+              </button>
+            ))}
+          </div>
+
           {/* TOP 3 PODIUM */}
           {top3.length > 0 && (
             <div className="w-full mb-16 md:mb-20">
               <div className="text-center mb-8">
-                <span className="px-4 py-1.5 rounded-full bg-[#D4AF37]/10 border border-[#D4AF37]/30 text-[#D4AF37] font-sans text-[11px] font-bold uppercase tracking-widest">
-                  Championship Podium Standings
+                <span className="px-4 py-1.5 rounded-full bg-[#D4AF37]/10 border border-[#D4AF37]/30 text-[#D4AF37] font-sans text-[11px] font-bold uppercase tracking-widest inline-flex items-center gap-2">
+                  <span>🏆</span>
+                  <span>
+                    {genderFilter === 'All'
+                      ? 'Overall Championship Podium'
+                      : genderFilter === 'Men'
+                      ? "Men's Championship Podium"
+                      : "Women's Championship Podium"}{' '}
+                    • Top 3 Leaders
+                  </span>
                 </span>
+                <p className="font-sans text-[10px] text-white/40 uppercase tracking-widest mt-2">
+                  Tie Rule: Points (desc) → Gold Medals (desc) → Silver (desc) → Bronze (desc) → Alphabetical
+                </p>
               </div>
               <div className="w-full flex flex-col md:flex-row justify-center items-center md:items-end gap-6 md:gap-8 h-auto md:h-[500px]">
                 {/* 3rd Place */}
@@ -110,7 +143,11 @@ export default function Leaderboard({ initialRankings }: { initialRankings: any[
                 Official Cumulative Standings
               </p>
               <h2 className="font-display text-2xl md:text-4xl font-black uppercase text-white tracking-tight">
-                Overall Points Table
+                {genderFilter === 'All'
+                  ? 'Overall Points Table'
+                  : genderFilter === 'Men'
+                  ? "Men's Points Table"
+                  : "Women's Points Table"}
               </h2>
               <p className="font-sans text-xs text-white/50 mt-1 max-w-xl">
                 Rankings dynamically calculate points from all university tournaments, including <span className="text-[#D4AF37] font-semibold">Shuttle Showdown</span> and <span className="text-[#D4AF37] font-semibold">Carnival</span> (1st = 5 PTS, 2nd = 3 PTS, 3rd = 1 PT).
@@ -118,7 +155,7 @@ export default function Leaderboard({ initialRankings }: { initialRankings: any[
             </div>
             <div className="flex items-center gap-2">
               <span className="px-3.5 py-1.5 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37]/40 text-[#D4AF37] text-xs font-sans font-black uppercase tracking-wider shadow-[0_0_15px_rgba(212,175,55,0.25)]">
-                👑 Leader: Bhavya Jindal (40 PTS)
+                {top3[0] ? `👑 Leader: ${top3[0].name} (${top3[0].totalPoints} PTS)` : 'No contenders'}
               </span>
             </div>
           </div>

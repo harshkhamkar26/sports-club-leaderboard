@@ -1,0 +1,928 @@
+Sr. No,Name ,Registration Id,Gender,School Name,Department ,Program,Year
+1,Aakansha S. Rathore,UAI02BI12501,Female,School of Management PG,MBA,PG,2nd Year PG
+2,Aashika Singh,UAI02BI22501,Female,School of Management PG,MBA,PG,2nd Year PG
+3,Aastha Wadodkar,UAI02MGM2562,Female,School of Management PG,MBA,PG,2nd Year PG
+4,Abhigyan Shukla,UAI02MFC2501,Male,School of Management PG,MBA,PG,2nd Year PG
+5,Abhishek Kumar Kashyap,UAI02BI22502,Male,School of Management PG,MBA,PG,2nd Year PG
+6,Adarsh Nema,UAI02BI12502,Male,School of Management PG,MBA,PG,2nd Year PG
+7,Adish Ajmera,UAI02MFC2547,Male,School of Management PG,MBA,PG,2nd Year PG
+8,Aditi Singh,UAI02MGM2501,Female,School of Management PG,MBA,PG,2nd Year PG
+9,Aditya Raj,UAI02BI22546,Male,School of Management PG,MBA,PG,2nd Year PG
+10,Agradip Kirtania,UAI02MGM2502,Male,School of Management PG,MBA,PG,2nd Year PG
+11,Agrawal Luvkishan Manojkumar,UAI02BI22503,Male,School of Management PG,MBA,PG,2nd Year PG
+12,Aisha Patel,UAI02BI22539,Female,School of Management PG,MBA,PG,2nd Year PG
+13,Aishwarya Sharma,UAI02MGM2504,Male,School of Management PG,MBA,PG,2nd Year PG
+14,Akash Pandey,UAI02BI12504,Male,School of Management PG,MBA,PG,2nd Year PG
+15,Akhil Prasad Alex Prasad Simitha,UAI02MFC2502,Male,School of Management PG,MBA,PG,2nd Year PG
+16,Akshat Gupta,UAI02MFC2503,Male,School of Management PG,MBA,PG,2nd Year PG
+17,Akshat Sonkusale,UAI02BI12505,Male,School of Management PG,MBA,PG,2nd Year PG
+18,Akshay Pangaria,UAI02MBA2501,Male,School of Management PG,MBA,PG,2nd Year PG
+19,Allam Sri Rushyanth,UAI02MGM2505,Male,School of Management PG,MBA,PG,2nd Year PG
+20,Aman Jain,UAI02MBA2502,Male,School of Management PG,MBA,PG,2nd Year PG
+21,Amit Nayak,UAI02BI22504,Male,School of Management PG,MBA,PG,2nd Year PG
+22,Anchal Pandey,UAI02MGM2506,Female,School of Management PG,MBA,PG,2nd Year PG
+23,Angkur Patowary,UAI02MGM2507,Male,School of Management PG,MBA,PG,2nd Year PG
+24,Aniket Rajesh Karande,UAI02MGM2508,Male,School of Management PG,MBA,PG,2nd Year PG
+25,Aniket Singh,UAI02MGM2509,Male,School of Management PG,MBA,PG,2nd Year PG
+26,Anjaly Dubey,UAI02MGM2510,Female,School of Management PG,MBA,PG,2nd Year PG
+27,Ankita Chakraborty,UAI02MGM2511,Female,School of Management PG,MBA,PG,2nd Year PG
+28,Ansh Gupta,UAI02MFC2505,Male,School of Management PG,MBA,PG,2nd Year PG
+29,Anubhav Shresth,UAI02BI22562,Male,School of Management PG,MBA,PG,2nd Year PG
+30,Anubhuti Singh,UAI02BI22505,Female,School of Management PG,MBA,PG,2nd Year PG
+31,Anushka Choudhary,UAI02BI12506,Female,School of Management PG,MBA,PG,2nd Year PG
+32,Aprajita,UAI02MBA2503,Female,School of Management PG,MBA,PG,2nd Year PG
+33,Arihant Jain,UAI02BI12507,Male,School of Management PG,MBA,PG,2nd Year PG
+34,Arjun Chaturvedi,UAI02MFC2540,Male,School of Management PG,MBA,PG,2nd Year PG
+35,Armaan Vaid,UAI02BI22506,Male,School of Management PG,MBA,PG,2nd Year PG
+36,Arnab Das,UAI02BI12509,Male,School of Management PG,MBA,PG,2nd Year PG
+37,Arnab Pradhan,UAI02BI22507,Male,School of Management PG,MBA,PG,2nd Year PG
+38,Aryan Tripathi,UAI02BI22508,Male,School of Management PG,MBA,PG,2nd Year PG
+39,Ashutosh Sadashiv Nawale,UAI02MBA2504,Male,School of Management PG,MBA,PG,2nd Year PG
+40,Ashvitha Srinivas Karturi,UAI02BI22509,Female,School of Management PG,MBA,PG,2nd Year PG
+41,Aswin Sp,UAI02MGM2512,Male,School of Management PG,MBA,PG,2nd Year PG
+42,Avnish Mishra,UAI02MGM2513,Male,School of Management PG,MBA,PG,2nd Year PG
+43,Ayush Agrawal,UAI02MBA2505,Male,School of Management PG,MBA,PG,2nd Year PG
+44,Ayush Chowdhury,UAI02MGM2514,Male,School of Management PG,MBA,PG,2nd Year PG
+45,Ayush Raj,UAI02MFC2542,Male,School of Management PG,MBA,PG,2nd Year PG
+46,B Piyush Gandhi,UAI02BI12510,Male,School of Management PG,MBA,PG,2nd Year PG
+47,Bhaghya Ajith,UAI02BI12511,Female,School of Management PG,MBA,PG,2nd Year PG
+48,Bhavana Ajith,UAI02MGM2515,Female,School of Management PG,MBA,PG,2nd Year PG
+49,Bhavesh Solanki,UAI02MBA2506,Male,School of Management PG,MBA,PG,2nd Year PG
+50,Bhoomika Mulchandani,UAI02MBA2507,Female,School of Management PG,MBA,PG,2nd Year PG
+51,Bindia Rani,UAI02MBA2508,Female,School of Management PG,MBA,PG,2nd Year PG
+52,Chirag Suhalka,UAI02BI22559,Male,School of Management PG,MBA,PG,2nd Year PG
+53,Chitranshi Modi,UAI02MBA2509,Female,School of Management PG,MBA,PG,2nd Year PG
+54,Christopher Morgan Pereira,UAI02BI22510,Male,School of Management PG,MBA,PG,2nd Year PG
+55,Dakshi Deepak Gala,UAI02MGM2516,Female,School of Management PG,MBA,PG,2nd Year PG
+56,Danika Sabina Maureen Pinto,UAI02MGM2517,Female,School of Management PG,MBA,PG,2nd Year PG
+57,Debargha Biswas,UAI02MBA2510,Male,School of Management PG,MBA,PG,2nd Year PG
+58,Deebhansh Vaya,UAI02BI12512,Male,School of Management PG,MBA,PG,2nd Year PG
+59,Deeksha Sharma,UAI02BI12513,Female,School of Management PG,MBA,PG,2nd Year PG
+60,Deepa Saini,UAI02MBA2511,Female,School of Management PG,MBA,PG,2nd Year PG
+61,Deepali Gupta,UAI02MBA2512,Female,School of Management PG,MBA,PG,2nd Year PG
+62,Deewanshi Khatri,UAI02MBA2513,Female,School of Management PG,MBA,PG,2nd Year PG
+63,Devansh Kukreja,UAI02MFC2539,Male,School of Management PG,MBA,PG,2nd Year PG
+64,Devvrath Singh Chauhan,UAI02BI22512,Male,School of Management PG,MBA,PG,2nd Year PG
+65,Dhairya Sanjay Maraskolhe,UAI02BI12568,Male,School of Management PG,MBA,PG,2nd Year PG
+66,Dhanashree Dadasaheb Barbade,UAI02BI12514,Female,School of Management PG,MBA,PG,2nd Year PG
+67,Diksha Raghuwanshi,UAI02BI12515,Female,School of Management PG,MBA,PG,2nd Year PG
+68,Dilpreet Singh,UAI02BI12516,Male,School of Management PG,MBA,PG,2nd Year PG
+69,Disha Gupta,UAI02MGM2518,Female,School of Management PG,MBA,PG,2nd Year PG
+70,Disha Tanpure,UAI02MFC2538,Female,School of Management PG,MBA,PG,2nd Year PG
+71,Divya Chaturvedi,UAI02MBA2514,Female,School of Management PG,MBA,PG,2nd Year PG
+72,Drishti Rathore,UAI02MBA2516,Female,School of Management PG,MBA,PG,2nd Year PG
+73,Gargeya Makarand Bapat,UAI02BI22537,Male,School of Management PG,MBA,PG,2nd Year PG
+74,Gaurav Kumar Jha,UAI02BI12565,Male,School of Management PG,MBA,PG,2nd Year PG
+75,Gayatri Shriram Deshmukh,UAI02BI22540,Female,School of Management PG,MBA,PG,2nd Year PG
+76,Ghulannawar Pranjal Anil,UAI02MBA2517,Male,School of Management PG,MBA,PG,2nd Year PG
+77,Gopavarapu Sreekar,UAI02BI12517,Male,School of Management PG,MBA,PG,2nd Year PG
+78,Grivesh Panwar,UAI02BI22535,Male,School of Management PG,MBA,PG,2nd Year PG
+79,Gurjeet Singh,UAI02MFC2550,Male,School of Management PG,MBA,PG,2nd Year PG
+80,Gun Gupta,UAI02MGM2561,Female,School of Management PG,MBA,PG,2nd Year PG
+81,Gyan Ranjit Hegde,UAI02BI12519,Male,School of Management PG,MBA,PG,2nd Year PG
+82,Hardik Lodha,UAI02BI22563,Male,School of Management PG,MBA,PG,2nd Year PG
+83,Harini R,UAI02BI12520,Female,School of Management PG,MBA,PG,2nd Year PG
+84,Harman Singh Bhatia,UAI02BI22514,Male,School of Management PG,MBA,PG,2nd Year PG
+85,Harsh Arvind Gala,UAI02MGM2519,Male,School of Management PG,MBA,PG,2nd Year PG
+86,Harsh Gupta,UAI02MGM2520,Male,School of Management PG,MBA,PG,2nd Year PG
+87,Harshit Indrabahadur Kunwar,UAI02MGM2521,Male,School of Management PG,MBA,PG,2nd Year PG
+88,Harshit Sharma,UAI02BI22550,Male,School of Management PG,MBA,PG,2nd Year PG
+89,Hitesh Agarwal,UAI02BI12521,Male,School of Management PG,MBA,PG,2nd Year PG
+90,Hotri Raval,UAI02MGM2522,Female,School of Management PG,MBA,PG,2nd Year PG
+91,Hrittika Mohata,UAI02MFC2508,Female,School of Management PG,MBA,PG,2nd Year PG
+92,Jay Kishan Raj,UAI02BI22560,Male,School of Management PG,MBA,PG,2nd Year PG
+93,Jumnani Taniya Amarlal,UAI02MGM2523,Female,School of Management PG,MBA,PG,2nd Year PG
+94,Jyoti,UAI02MGM2524,Female,School of Management PG,MBA,PG,2nd Year PG
+95,Kajal Mishra,UAI02MGM2525,Female,School of Management PG,MBA,PG,2nd Year PG
+96,Kameshwari Sugandhi,UAI02MGM2526,Female,School of Management PG,MBA,PG,2nd Year PG
+97,Kanishka Upadhyay,UAI02MFC2509,Female,School of Management PG,MBA,PG,2nd Year PG
+98,Karishma Madhogaria,UAI02BI22555,Female,School of Management PG,MBA,PG,2nd Year PG
+99,Kavya Gupta,UAI02MFC2510,Female,School of Management PG,MBA,PG,2nd Year PG
+100,Kavya Omprakash Saxena,UAI02BI22516,Female,School of Management PG,MBA,PG,2nd Year PG
+101,Kavya Sigotiya,UAI02MGM2527,Female,School of Management PG,MBA,PG,2nd Year PG
+102,Khushi Jain,UAI02BI12523,Female,School of Management PG,MBA,PG,2nd Year PG
+103,Khushi Lalit Sonare,UAI02BI22557,Female,School of Management PG,MBA,PG,2nd Year PG
+104,Khushi Mantasha,UAI02BI12524,Female,School of Management PG,MBA,PG,2nd Year PG
+105,khushi Neha,UAI02BI22517,Female,School of Management PG,MBA,PG,2nd Year PG
+106,Khushi Prajapati,UAI02MGM2528,Female,School of Management PG,MBA,PG,2nd Year PG
+107,Khushi Sachdev,UAI02BI22545,Female,School of Management PG,MBA,PG,2nd Year PG
+108,Kilaparthi Jay Kartik,UAI02BI22536,Male,School of Management PG,MBA,PG,2nd Year PG
+109,Komal Kumari,UAI02MGM2529,Female,School of Management PG,MBA,PG,2nd Year PG
+110,Koppula Siri Vennela,UAI02BI12525,Female,School of Management PG,MBA,PG,2nd Year PG
+111,Krishna Wagh,UAI02MGM2530,Male,School of Management PG,MBA,PG,2nd Year PG
+112,Kunwar Shivansh Singh,UAI02MGM2531,Male,School of Management PG,MBA,PG,2nd Year PG
+113,Kushagra Kartikey,UAI02MFC2512,Male,School of Management PG,MBA,PG,2nd Year PG
+114,Mahek Kushwah,UAI02MBA2518,Female,School of Management PG,MBA,PG,2nd Year PG
+115,Mahi Vashisht,UAI02MBA2560,Female,School of Management PG,MBA,PG,2nd Year PG
+116,Manav Chomal,UAI02MBA2519,Male,School of Management PG,MBA,PG,2nd Year PG
+117,Mandvi Singh Baghel,UAI02MGM2532,Female,School of Management PG,MBA,PG,2nd Year PG
+118,Manish Kumar,UAI02MBA2520,Male,School of Management PG,MBA,PG,2nd Year PG
+119,Manish Kumar Pandey,UAI02BI12526,Male,School of Management PG,MBA,PG,2nd Year PG
+120,Manish Manhas,UAI02BI22518,Male,School of Management PG,MBA,PG,2nd Year PG
+121,Mayank Tiwari,UAI02MFC2541,Male,School of Management PG,MBA,PG,2nd Year PG
+122,Mayur Yadav,UAI02MGM2558,Male,School of Management PG,MBA,PG,2nd Year PG
+123,Mehta Hinal Priteshkumar,UAI02BI12528,Female,School of Management PG,MBA,PG,2nd Year PG
+124,Mitanshu Agrawal,UAI02BI22519,Male,School of Management PG,MBA,PG,2nd Year PG
+125,Modi Vidhiben Pankajkumar,UAI02MBA2521,Female,School of Management PG,MBA,PG,2nd Year PG
+126,Mohi Mayank Jain,UAI02BI12529,Female,School of Management PG,MBA,PG,2nd Year PG
+127,Mude Tanishq Anil,UAI02BI22549,Male,School of Management PG,MBA,PG,2nd Year PG
+128,Mudit Babel,UAI02BI22538,Male,School of Management PG,MBA,PG,2nd Year PG
+129,Naman Jain,UAI02MBA2522,Male,School of Management PG,MBA,PG,2nd Year PG
+130,Nikhil Nishad,UAI02BI12530,Male,School of Management PG,MBA,PG,2nd Year PG
+131,Nikhil Verma,UAI02MBA2523,Male,School of Management PG,MBA,PG,2nd Year PG
+132,Nisarg Dilipbhai Solanki,UAI02MGM2560,Male,School of Management PG,MBA,PG,2nd Year PG
+133,Nishad Ravindra Umap,UAI02BI12531,Male,School of Management PG,MBA,PG,2nd Year PG
+134,Nishant Mishra,UAI02MBA2557,Male,School of Management PG,MBA,PG,2nd Year PG
+135,Nishi Garg,UAI02MGM2533,Female,School of Management PG,MBA,PG,2nd Year PG
+136,Nishi Jain,UAI02MBA2524,Female,School of Management PG,MBA,PG,2nd Year PG
+137,Nupur Kumawat,UAI02BI22520,Female,School of Management PG,MBA,PG,2nd Year PG
+138,Pal Jain,UAI02MBA2525,Female,School of Management PG,MBA,PG,2nd Year PG
+139,Palak Jain,UAI02BI12532,Female,School of Management PG,MBA,PG,2nd Year PG
+140,Palak Talreja,UAI02MBA2526,Female,School of Management PG,MBA,PG,2nd Year PG
+141,Palli Harshi Meghana,UAI02BI12533,Female,School of Management PG,MBA,PG,2nd Year PG
+142,Parthiv Raj Ghosh,UAI02MGM2534,Male,School of Management PG,MBA,PG,2nd Year PG
+143,Parul Naidu,UAI02MGM2535,Female,School of Management PG,MBA,PG,2nd Year PG
+144,Pattubisai Yamini Choudhary,UAI02BI12534,Female,School of Management PG,MBA,PG,2nd Year PG
+145,Pearl Choudhary,UAI02MFC2518,Female,School of Management PG,MBA,PG,2nd Year PG
+146,Piyush Chourpagar,UAI02BI12536,Male,School of Management PG,MBA,PG,2nd Year PG
+147,Piyush Thakkar,UAI02MFC2519,Male,School of Management PG,MBA,PG,2nd Year PG
+148,Poorvi Jain,UAI02BI12564,Female,School of Management PG,MBA,PG,2nd Year PG
+149,Prachi Bihani,UAI02BI12537,Female,School of Management PG,MBA,PG,2nd Year PG
+150,Prachi Priya,UAI02MGM2536,Female,School of Management PG,MBA,PG,2nd Year PG
+151,Prajjwal Mahesh Thakur,UAI02MFC2537,Male,School of Management PG,MBA,PG,2nd Year PG
+152,Prakash Kumar,UAI02MFC2520,Male,School of Management PG,MBA,PG,2nd Year PG
+153,Prateek Nashine,UAI02MFC2535,Male,School of Management PG,MBA,PG,2nd Year PG
+154,Prathmesh Kumar Singh,UAI02BI22521,Male,School of Management PG,MBA,PG,2nd Year PG
+155,Priya Aggarwal,UAI02BI12539,Female,School of Management PG,MBA,PG,2nd Year PG
+156,Priyal Singh Parihar,UAI02BI12569,Male,School of Management PG,MBA,PG,2nd Year PG
+157,Priyanka Ngangkham,UAI02BI12540,Female,School of Management PG,MBA,PG,2nd Year PG
+158,Priyanshi Mewara,UAI02MGM2537,Female,School of Management PG,MBA,PG,2nd Year PG
+159,Priyanshu Pandey,UAI02BI12541,Male,School of Management PG,MBA,PG,2nd Year PG
+160,Purba Akuria,UAI02MBA2527,Female,School of Management PG,MBA,PG,2nd Year PG
+161,Purnima Kumari,UAI02BI12542,Female,School of Management PG,MBA,PG,2nd Year PG
+162,Rahul Choubey,UAI02BI12543,Male,School of Management PG,MBA,PG,2nd Year PG
+163,Raj Kumar,UAI02MFC2521,Male,School of Management PG,MBA,PG,2nd Year PG
+164,Raj Patel,UAI02MBA2528,Male,School of Management PG,MBA,PG,2nd Year PG
+165,Raj Sanjay Chaudhari,UAI02MGM2538,Male,School of Management PG,MBA,PG,2nd Year PG
+166,Rajatabh Chaturvedi,UAI02BI22522,Male,School of Management PG,MBA,PG,2nd Year PG
+167,Ram Krishna Arya,UAI02BI12567,Male,School of Management PG,MBA,PG,2nd Year PG
+168,Ramanpreet Singh,UAI02BI22523,Male,School of Management PG,MBA,PG,2nd Year PG
+169,Ramchandani Dev Laxmandas,UAI02MBA2529,Male,School of Management PG,MBA,PG,2nd Year PG
+170,Rashika Raj,UAI02BI22524,Female,School of Management PG,MBA,PG,2nd Year PG
+171,Rasika Ajay Gupta,UAI02MBA2530,Female,School of Management PG,MBA,PG,2nd Year PG
+172,Rishabh Kumar Jha,UAI02BI22543,Male,School of Management PG,MBA,PG,2nd Year PG
+173,Rishabh Nagendra Singh,UAI02BI22551,Male,School of Management PG,MBA,PG,2nd Year PG
+174,Rishav Anand,UAI02BI12562,Male,School of Management PG,MBA,PG,2nd Year PG
+175,Rishav Pandey,UAI02MFC2523,Male,School of Management PG,MBA,PG,2nd Year PG
+176,Ritika Mishra,UAI02BI22525,Female,School of Management PG,MBA,PG,2nd Year PG
+177,Rituja Pal,UAI02MBA2531,Female,School of Management PG,MBA,PG,2nd Year PG
+178,Riya Arora,UAI02MGM2539,Female,School of Management PG,MBA,PG,2nd Year PG
+179,Ruchit Rajeshbhai Bhalodiya,UAI02MBA2532,Male,School of Management PG,MBA,PG,2nd Year PG
+180,Rudransh Choudhary,UAI02BI22526,Male,School of Management PG,MBA,PG,2nd Year PG
+181,Rutvi Mineshkumar Parekh,UAI02MBA2533,Female,School of Management PG,MBA,PG,2nd Year PG
+182,S Neharika Reddy,UAI02MBA2534,Female,School of Management PG,MBA,PG,2nd Year PG
+183,Sadakshya Sharma,UAI02MGM2540,Male,School of Management PG,MBA,PG,2nd Year PG
+184,Sahil Chaitanya Shipurkar,UAI02MBA2535,Male,School of Management PG,MBA,PG,2nd Year PG
+185,Sahil Rai,UAI02BI22527,Male,School of Management PG,MBA,PG,2nd Year PG
+186,Saikat Mishra,UAI02MBA2536,Male,School of Management PG,MBA,PG,2nd Year PG
+187,Sairaj Mohanty,UAI02MGM2541,Male,School of Management PG,MBA,PG,2nd Year PG
+188,Sajal Gupta,UAI02MBA2537,Male,School of Management PG,MBA,PG,2nd Year PG
+189,Sakshi Konadkar,UAI02MGM2542,Female,School of Management PG,MBA,PG,2nd Year PG
+190,Sakshi Panwar,UAI02MFC2545,Female,School of Management PG,MBA,PG,2nd Year PG
+191,Sakshi Yadav,UAI02MBA2538,Female,School of Management PG,MBA,PG,2nd Year PG
+192,Saloni Sandeep Samarth,UAI02BI22541,Female,School of Management PG,MBA,PG,2nd Year PG
+193,Sameer Singh,UAI02BI12545,Male,School of Management PG,MBA,PG,2nd Year PG
+194,Samruddhi Kamlakar Chaudhari,UAI02MGM2559,Female,School of Management PG,MBA,PG,2nd Year PG
+195,Sangram Moharana,UAI02MGM2543,Male,School of Management PG,MBA,PG,2nd Year PG
+196,Sanika Santosh Patil,UAI02MBA2539,Female,School of Management PG,MBA,PG,2nd Year PG
+197,Saniya Nenawati,UAI02MFC2546,Female,School of Management PG,MBA,PG,2nd Year PG
+198,Sapna,UAI02BI12546,Female,School of Management PG,MBA,PG,2nd Year PG
+199,Sara Chintale,UAI02BI22529,Female,School of Management PG,MBA,PG,2nd Year PG
+200,Sarthak Anil Shahasane,UAI02MFC2524,Male,School of Management PG,MBA,PG,2nd Year PG
+201,Satvik Kochar,UAI02BI22530,Male,School of Management PG,MBA,PG,2nd Year PG
+202,Shashwati Mehra,UAI02MGM2544,Female,School of Management PG,MBA,PG,2nd Year PG
+203,Shikha Kumari,UAI02MBA2541,Female,School of Management PG,MBA,PG,2nd Year PG
+204,Shikha Mehta,UAI02BI22547,Female,School of Management PG,MBA,PG,2nd Year PG
+205,Shivam Mishra,UAI02MFC2533,Male,School of Management PG,MBA,PG,2nd Year PG
+206,Shivam Patel,UAI02MGM2545,Male,School of Management PG,MBA,PG,2nd Year PG
+207,Shivam Prabhakar Khandait,UAI02BI12548,Male,School of Management PG,MBA,PG,2nd Year PG
+208,Shreya Anand,UAI02MBA2542,Female,School of Management PG,MBA,PG,2nd Year PG
+209,Shreyansh Jain,UAI02BI22531,Male,School of Management PG,MBA,PG,2nd Year PG
+210,Shruti Chouhan,UAI02BI22554,Female,School of Management PG,MBA,PG,2nd Year PG
+211,Shruti Janjire,UAI02BI12549,Female,School of Management PG,MBA,PG,2nd Year PG
+212,Shubh Sharma,UAI02BI12550,Male,School of Management PG,MBA,PG,2nd Year PG
+213,Shubham Ghosh Hazra,UAI02BI12551,Male,School of Management PG,MBA,PG,2nd Year PG
+214,Shubham Rathi,UAI02BI12552,Male,School of Management PG,MBA,PG,2nd Year PG
+215,Shubhit Sharma,UAI02BI22542,Male,School of Management PG,MBA,PG,2nd Year PG
+216,Siddhant Goutam,UAI02BI12553,Male,School of Management PG,MBA,PG,2nd Year PG
+217,Sifti Khanuja,UAI02MFC2527,Female,School of Management PG,MBA,PG,2nd Year PG
+218,Simran Banait,UAI02MGM2546,Female,School of Management PG,MBA,PG,2nd Year PG
+219,Sk Nesaruddin,UAI02BI22532,Male,School of Management PG,MBA,PG,2nd Year PG
+220,Sneha Agarwal,UAI02MGM2547,Female,School of Management PG,MBA,PG,2nd Year PG
+221,Sojwal Agarkar,UAI02MBA2543,Female,School of Management PG,MBA,PG,2nd Year PG
+222,Srihari V,UAI02BI12554,Male,School of Management PG,MBA,PG,2nd Year PG
+223,Sristi Chatterjee,UAI02MGM2548,Female,School of Management PG,MBA,PG,2nd Year PG
+224,Steevo Alms,UAI02BI22533,Male,School of Management PG,MBA,PG,2nd Year PG
+225,Subham Palit,UAI02MGM2549,Male,School of Management PG,MBA,PG,2nd Year PG
+226,Sujal Milind Pachpande,UAI02BI22556,Female,School of Management PG,MBA,PG,2nd Year PG
+227,Sunandita Maity,UAI02BI22544,Female,School of Management PG,MBA,PG,2nd Year PG
+228,Surbhi Priya,UAI02MBA2544,Female,School of Management PG,MBA,PG,2nd Year PG
+229,Susagar Soumen Roy,UAI02BI12555,Male,School of Management PG,MBA,PG,2nd Year PG
+230,Sushrit Soni,UAI02MBA2545,Male,School of Management PG,MBA,PG,2nd Year PG
+231,Swarashree Mondal,UAI02BI22553,Female,School of Management PG,MBA,PG,2nd Year PG
+232,Swarna Kashyap,UAI02BI22561,Female,School of Management PG,MBA,PG,2nd Year PG
+233,Swasti Nagar,UAI02MFC2536,Female,School of Management PG,MBA,PG,2nd Year PG
+234,Swati Sanjay Jha,UAI02MGM2551,Female,School of Management PG,MBA,PG,2nd Year PG
+235,Tanisha Omar,UAI02MBA2546,Female,School of Management PG,MBA,PG,2nd Year PG
+236,Tanishk Patel,UAI02BI22534,Male,School of Management PG,MBA,PG,2nd Year PG
+237,Tanishqa Bhatia,UAI02MBA2547,Female,School of Management PG,MBA,PG,2nd Year PG
+238,Tank Aditya Vijaykumar,UAI02MBA2548,Male,School of Management PG,MBA,PG,2nd Year PG
+239,Tanni Saha,UAI02MBA2549,Female,School of Management PG,MBA,PG,2nd Year PG
+240,Tejas Shyam Matre,UAI02MGM2552,Male,School of Management PG,MBA,PG,2nd Year PG
+241,Thaore Advait Jitendra,UAI02MBA2550,Male,School of Management PG,MBA,PG,2nd Year PG
+242,Truptimayee Rout,UAI02BI12556,Female,School of Management PG,MBA,PG,2nd Year PG
+243,Tushar Manoj Motwani,UAI02MBA2551,Male,School of Management PG,MBA,PG,2nd Year PG
+244,Udaypratapsingh Rajput,UAI02BI12557,Male,School of Management PG,MBA,PG,2nd Year PG
+245,Urmil Bohra,UAI02MBA2552,Male,School of Management PG,MBA,PG,2nd Year PG
+246,Utkarsh Shukla,UAI02MBA2553,Male,School of Management PG,MBA,PG,2nd Year PG
+247,Utkarsh Tiwari,UAI02MBA2554,Male,School of Management PG,MBA,PG,2nd Year PG
+248,Vaibhav Navle,UAI02MFC2528,Male,School of Management PG,MBA,PG,2nd Year PG
+249,Vaishali Mehta,UAI02MFC2529,Female,School of Management PG,MBA,PG,2nd Year PG
+250,Vaishnavi Bhushan Hiremath,UAI02MBA2555,Female,School of Management PG,MBA,PG,2nd Year PG
+251,Vaishnavi Gupta,UAI02BI12558,Female,School of Management PG,MBA,PG,2nd Year PG
+252,Vallabh Dixit,UAI02MGM2553,Male,School of Management PG,MBA,PG,2nd Year PG
+253,Vanshika Masoun,UAI02MGM2554,Female,School of Management PG,MBA,PG,2nd Year PG
+254,Varun Dutta,UAI02MGM2555,Male,School of Management PG,MBA,PG,2nd Year PG
+255,Vedant Jagdish Sharma,UAI02MFC2530,Male,School of Management PG,MBA,PG,2nd Year PG
+256,Vedant Mohan Tamboli,UAI02BI12566,Male,School of Management PG,MBA,PG,2nd Year PG
+257,Vikramaditya Singh Panwar,UAI02BI12559,Male,School of Management PG,MBA,PG,2nd Year PG
+258,Vinal Jain,UAI02MBA2556,Female,School of Management PG,MBA,PG,2nd Year PG
+259,Vishal Lekhwani,UAI02MGM2556,Male,School of Management PG,MBA,PG,2nd Year PG
+260,Vivek Pradhan,UAI02MGM2557,Male,School of Management PG,MBA,PG,2nd Year PG
+261,Vratika Jain,UAI02BI22548,Female,School of Management PG,MBA,PG,2nd Year PG
+262,Yash Prakash Pardeshi,UAI02MFC2544,Male,School of Management PG,MBA,PG,2nd Year PG
+263,Yashita Dhanjani,UAI02MFC2532,Female,School of Management PG,MBA,PG,2nd Year PG
+264,Yogendra Mahendra Yadav,UAI02MBA2558,Male,School of Management PG,MBA,PG,2nd Year PG
+265,Aadi Jain,UAI04BBA2401,Male,School of Management UG,BBA,UG,3rd Year UG
+266,Alok Tala,UAI04BBA2403,Male,School of Management UG,BBA,UG,3rd Year UG
+267,Anmol Tripathi,UAI04BBA2423,Male,School of Management UG,BBA,UG,3rd Year UG
+268,Arfaat Ajaz Ahmed Quarishi,UAI04BBA2404,Male,School of Management UG,BBA,UG,3rd Year UG
+269,Aaryan Singhrajput,UAI04BBA2501,Male,School of Management UG,BBA,UG,2nd Year UG
+270,Armeen Shaikh,UAI04BBA2405,Female,School of Management UG,BBA,UG,3rd Year UG
+271,Aryamaan Abhijit Roy,UAI04BBA2406,Male,School of Management UG,BBA,UG,3rd Year UG
+272,Chettan Saine,UAI04BBA2427,Male,School of Management UG,BBA,UG,3rd Year UG
+273,Aayush Rajesh Chaudhari,UAI04BBA2502,Male,School of Management UG,BBA,UG,2nd Year UG
+274,Amogh Sudheesh,UAI04BBA2540,Male,School of Management UG,BBA,UG,2nd Year UG
+275,Dhruv Nitin Bhoir,UAI04BBA2407,Male,School of Management UG,BBA,UG,3rd Year UG
+276,Anish Jangid,UAI04BBA2505,Male,School of Management UG,BBA,UG,2nd Year UG
+277,Divyansh Vipinkumar Shukla,UAI04BBA2408,Male,School of Management UG,BBA,UG,3rd Year UG
+278,Farhin Semim,UAI04BBA2409,Female,School of Management UG,BBA,UG,3rd Year UG
+279,Anoush Thomas Binu,UAI04BBA2506,Male,School of Management UG,BBA,UG,2nd Year UG
+280,Hasti Jignesh Mavani,UAI04BBA2410,Female,School of Management UG,BBA,UG,3rd Year UG
+281,Asmi Bhupendra Palav,UAI04BBA2507,Female,School of Management UG,BBA,UG,2nd Year UG
+282,Krish Ladani,UAI04BBA2411,Male,School of Management UG,BBA,UG,3rd Year UG
+283,Mehul Manikandan Panicker,UAI04BBA2412,Male,School of Management UG,BBA,UG,3rd Year UG
+284,Dhiren Ranjit Singh,UAI04BBA2510,Male,School of Management UG,BBA,UG,2nd Year UG
+285,Mrityunjay Singh Rajawat,UAI04BBA2414,Male,School of Management UG,BBA,UG,3rd Year UG
+286,Raj Harishchandra Parab,UAI04BBA2415,Male,School of Management UG,BBA,UG,3rd Year UG
+287,Rodrigues Francis Sebastian,UAI04BBA2417,Male,School of Management UG,BBA,UG,3rd Year UG
+288,Sahib Khan,UAI04BBA2424,Male,School of Management UG,BBA,UG,3rd Year UG
+289,Sasmit Anand Kumavat,UAI04BBA2418,Male,School of Management UG,BBA,UG,3rd Year UG
+290,Shivam Mahto,UAI04BBA2421,Male,School of Management UG,BBA,UG,3rd Year UG
+291,Shravani Tanaji Nagtilak,UAI04BBA2419,Female,School of Management UG,BBA,UG,3rd Year UG
+292,Kalyani Vijay Mahajan,UAI04BBA2514,Female,School of Management UG,BBA,UG,2nd Year UG
+293,Kasturi Saha,UAI04BBA2515,Female,School of Management UG,BBA,UG,2nd Year UG
+294,Keya Khatiwala,UAI04BBA2516,Female,School of Management UG,BBA,UG,2nd Year UG
+295,Kushagra Dixit,UAI04BBA2517,Male,School of Management UG,BBA,UG,2nd Year UG
+296,Meet Anand Agrawal,UAI04BBA2518,Male,School of Management UG,BBA,UG,2nd Year UG
+297,Mrunal Gopal Gudadhe,UAI04BBA2519,Female,School of Management UG,BBA,UG,2nd Year UG
+298,Palak Nilesh Dedhia,UAI04BBA2523,Female,School of Management UG,BBA,UG,2nd Year UG
+299,Panika Nawale,UAI04BBA2524,Female,School of Management UG,BBA,UG,2nd Year UG
+300,Parth Vinod Khedikar,UAI04BBA2525,Male,School of Management UG,BBA,UG,2nd Year UG
+301,Prithvi Rakesh Parmar,UAI04BBA2526,Male,School of Management UG,BBA,UG,2nd Year UG
+302,Prithviraj jedhiya,UAI04BBA2527,Male,School of Management UG,BBA,UG,2nd Year UG
+303,Sara Ansari,UAI04BBA2529,Female,School of Management UG,BBA,UG,2nd Year UG
+304,Sarbani Majhi,UAI04BBA2530,Female,School of Management UG,BBA,UG,2nd Year UG
+305,Vaibhavi Sushma Nandkumar Salunke,UAI04BBA2420,Female,School of Management UG,BBA,UG,3rd Year UG
+306,Sukanya Hilam,UAI04BBA2533,Female,School of Management UG,BBA,UG,2nd Year UG
+307,Surbani Rajpal,UAI04BBA2534,Female,School of Management UG,BBA,UG,2nd Year UG
+308,Unnatti Papneja,UAI04BBA2535,Female,School of Management UG,BBA,UG,2nd Year UG
+309,Vatsal Phophalia,UAI04BBA2541,Male,School of Management UG,BBA,UG,2nd Year UG
+310,Vedant Patil,UAI04BBA2537,Male,School of Management UG,BBA,UG,2nd Year UG
+311,Vedika Katariya,UAI04BBA2538,Female,School of Management UG,BBA,UG,2nd Year UG
+312,Zimeon Sun,UAI04BBA2544,Male,School of Management UG,BBA,UG,2nd Year UG
+313,Aayush Anandkumar Mourya,UAI09BAM2503,Male,"School of Music, Sound & Cinematics",Music,UG,2nd Year UG
+314,Avinendra Palaria,UAI09BAM2501,Male,"School of Music, Sound & Cinematics",Music,UG,2nd Year UG
+315,Dawin Prakash,UAI08BTS2501,Male,"School of Music, Sound & Cinematics",Music,UG,2nd Year UG
+316,Emanuel Shaw,UAI08BTS2502,Male,"School of Music, Sound & Cinematics",Music,UG,2nd Year UG
+317,Gauri Kedar Paricharak,UAI08BTS2503,Female,"School of Music, Sound & Cinematics",Music,UG,2nd Year UG
+318,Ishaan Raj Sobti,UAI08BTS2504,Male,"School of Music, Sound & Cinematics",Music,UG,2nd Year UG
+319,Anuj Gore,UAI08BTS2404,Male,"School of Music, Sound & Cinematics",Music,UG,3rd Year UG
+320,Kaduthala Joanna,UAI08BTS2505,Female,"School of Music, Sound & Cinematics",Music,UG,2nd Year UG
+321,Kirtana Venkatesh,UAI08BTS2402,Female,"School of Music, Sound & Cinematics",Music,UG,3rd Year UG
+322,Priyanshu Pathak,UAI08BTS2506,Male,"School of Music, Sound & Cinematics",Music,UG,2nd Year UG
+323,Rajas Ashish Joshi,UAI08BTS2507,Male,"School of Music, Sound & Cinematics",Music,UG,2nd Year UG
+324,Maanya Sharma,UAI09BAM2401,Female,"School of Music, Sound & Cinematics",Music,UG,3rd Year UG
+325,Sai Somnath Panda,UAI08BTS2508,Male,"School of Music, Sound & Cinematics",Music,UG,2nd Year UG
+326,Siddharth Jain,UAI08BTS2509,Male,"School of Music, Sound & Cinematics",Music,UG,2nd Year UG
+327,Prabjyot Barad,UAI08BTS2403,Male,"School of Music, Sound & Cinematics",Music,UG,3rd Year UG
+328,Shlok Gupta,UAI09BAM2402,Male,"School of Music, Sound & Cinematics",Music,UG,3rd Year UG
+329,Vedant Sharma,UAI09BAM2403,Male,"School of Music, Sound & Cinematics",Music,UG,3rd Year UG
+330,Sudhamshu Dongre,UAI08BTS2510,Male,"School of Music, Sound & Cinematics",Music,UG,2nd Year UG
+331,Vedant Rajendra Kulkarni,UAI09BAM2502,Male,"School of Music, Sound & Cinematics",Music,UG,2nd Year UG
+332,Vidhaan Atul Choudhari,UAI08BTS2511,Male,"School of Music, Sound & Cinematics",Music,UG,2nd Year UG
+333,Vinayak Bajaj,UAI08BTS2512,Male,"School of Music, Sound & Cinematics",Music,UG,2nd Year UG
+334,Yash Gokul Patil,UAI08BTS2513,Male,"School of Music, Sound & Cinematics",Music,UG,2nd Year UG
+335,Arshia Agicha,UAI10BSP2401,Female,"School of Liberal Arts, Behavioural and Social Sciences",Psychology,UG,3rd Year UG
+336,Diya Kakde,UAI10BSP2402,Female,"School of Liberal Arts, Behavioural and Social Sciences",Psychology,UG,3rd Year UG
+337,Pari Hamirwasia,UAI10BSP2403,Female,"School of Liberal Arts, Behavioural and Social Sciences",Psychology,UG,3rd Year UG
+338,Adrika Sudhakar Srivastava,UAI10BSP2501,Female,"School of Liberal Arts, Behavioural and Social Sciences",Psychology,UG,2nd Year UG
+339,Anvesha Praful Jain,UAI10BSP2502,Female,"School of Liberal Arts, Behavioural and Social Sciences",Psychology,UG,2nd Year UG
+340,Arya Parikar,UAI10BSP2503,Male,"School of Liberal Arts, Behavioural and Social Sciences",Psychology,UG,2nd Year UG
+341,Sayali Dhumal,UAI10BSP2404,Female,"School of Liberal Arts, Behavioural and Social Sciences",Psychology,UG,3rd Year UG
+342,Hetvi Kinjar Sanghavi,UAI10BSP2505,Female,"School of Liberal Arts, Behavioural and Social Sciences",Psychology,UG,2nd Year UG
+343,Janhavi Pankajkumar Patil,UAI10BSP2506,Female,"School of Liberal Arts, Behavioural and Social Sciences",Psychology,UG,2nd Year UG
+344,Jiya Patel,UAI10BSP2507,Female,"School of Liberal Arts, Behavioural and Social Sciences",Psychology,UG,2nd Year UG
+345,Kaniyamaparambil Aaditya Girish,UAI10BSP2508,Male,"School of Liberal Arts, Behavioural and Social Sciences",Psychology,UG,2nd Year UG
+346,Sneha Raju Kankanwade,UAI10BSP2511,Female,"School of Liberal Arts, Behavioural and Social Sciences",Psychology,UG,2nd Year UG
+347,Tisha Dhrub Panda,UAI10BSP2512,Female,"School of Liberal Arts, Behavioural and Social Sciences",Psychology,UG,2nd Year UG
+348,Taqee Shaikh,UAI10BSP2405,Male,"School of Liberal Arts, Behavioural and Social Sciences",Psychology,UG,3rd Year UG
+349,Varun Zubin Pastakia,UAI10BSP2513,Male,"School of Liberal Arts, Behavioural and Social Sciences",Psychology,UG,2nd Year UG
+350,Yukta Jayant Kadam,UAI10BSP2514,Female,"School of Liberal Arts, Behavioural and Social Sciences",Psychology,UG,2nd Year UG
+351,Zaira Mohammedi Khan,UAI10BSP2515,Female,"School of Liberal Arts, Behavioural and Social Sciences",Psychology,UG,2nd Year UG
+352,Bhumi Bafna,UAI12BDS2501,Female,School of Design,Design,UG,2nd Year UG
+353,Khushi Varma,UAI12BDS2504,Female,School of Design,Design,UG,2nd Year UG
+354,Naveen Kumar,UAI12BDS2502,Male,School of Design,Design,UG,2nd Year UG
+355,Yashwi Kothari,UAI12BDS2503,Female,School of Design,Design,UG,2nd Year UG
+356,Aarav Pastay,UAI05BT12402,Male,School of AI & Future Technologies,AI & ML,UG,3rd Year UG
+357,Abdullah Shaikh,UAI05BT12403,Male,School of AI & Future Technologies,AI & ML,UG,3rd Year UG
+358,Aditya Pathak,UAI05BT22401,Male,School of AI & Future Technologies,AI & ML,UG,3rd Year UG
+359,Akhil Barman,UAI05BT12405,Male,School of AI & Future Technologies,AI & ML,UG,3rd Year UG
+360,Aksh Jain,UAI05BT22434,Male,School of AI & Future Technologies,AI & ML,UG,3rd Year UG
+361,Ali Asgar,UAI05BT12406,Male,School of AI & Future Technologies,AI & ML,UG,3rd Year UG
+362,Aniket Limje,UAI05BT12407,Male,School of AI & Future Technologies,AI & ML,UG,3rd Year UG
+363,Arnav Kumar,UAI05BT12408,Male,School of AI & Future Technologies,AI & ML,UG,3rd Year UG
+364,Aryan Mishra,UAI05BT12409,Male,School of AI & Future Technologies,AI & ML,UG,3rd Year UG
+365,Atharva Sarde,UAI05BT12410,Male,School of AI & Future Technologies,AI & ML,UG,3rd Year UG
+366,Awadhoot Warge,UAI05BT12441,Male,School of AI & Future Technologies,AI & ML,UG,3rd Year UG
+367,Abhishek Bhavsar,UAI05BTA2320,Male,School of AI & Future Technologies,AI & ML,UG,4th Year UG
+368,Arryaan Jain,UAI05BTA2309,Male,School of AI & Future Technologies,AI & ML,UG,4th Year UG
+369,Aryan Hitesh Jadav,UAI05BTA2301,Male,School of AI & Future Technologies,AI & ML,UG,4th Year UG
+370,Jay Ghanshayam Bhongale,UAI05BTA2312,Male,School of AI & Future Technologies,AI & ML,UG,4th Year UG
+371,Bharat Kariyappanavar,UAI05BT12411,Male,School of AI & Future Technologies,AI & ML,UG,3rd Year UG
+372,Aahaan Singh,UAI05BT22501,Male,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+373,Aaradhya Pawar,UAI05BT22530,Male,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+374,Abdul Raafay,UAI05BT12561,Male,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+375,Abdullah Nayeem,UAI05BT22562,Male,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+376,Abdullah Shah,UAI05BT12501,Male,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+377,Bhavya Pandey,UAI05BT12412,Female,School of AI & Future Technologies,AI & ML,UG,3rd Year UG
+378,Aditya Ajay Pandey,UAI06BTD2507,Male,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+379,Aditya Anand,UAI05BT12502,Male,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+380,Brajesh Kurkure,UAI05BT22440,Male,School of AI & Future Technologies,AI & ML,UG,3rd Year UG
+381,Aditya Hiteshbhai Kundaliya,UAI05BT12503,Male,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+382,Dhruv Kumar,UAI05BT12415,Male,School of AI & Future Technologies,AI & ML,UG,3rd Year UG
+383,Gauri Patil,UAI05BT12416,Female,School of AI & Future Technologies,AI & ML,UG,3rd Year UG
+384,Aditya Milind Jadhav,UAI05BT22502,Male,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+385,Agrim Jain,UAI05BT12504,Male,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+386,Ahinsa Biswal,UAI06BTD2504,Female,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+387,Aneya Vivek Suryawanshi,UAI05BT22558,Male,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+388,Angad Shravan Mishra,UAI05BT22523,Male,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+389,Anirudh Ajay Sharma,UAI05BT12505,Male,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+390,Harsh Khamkar,UAI06BTD2404,Male,School of AI & Future Technologies,AI & ML,UG,3rd Year UG
+391,Harshavardhan Marepalli,UAI05BT12425,Male,School of AI & Future Technologies,AI & ML,UG,3rd Year UG
+392,Ankur Nitin Patil,UAI05BT22504,Male,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+393,Ansh Amit Agrawal,UAI05BT12506,Male,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+394,Anuj Agrawal,UAI05BT22505,Male,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+395,Anuj Thakur,UAI05BT22506,Male,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+396,Himanshu Pathak,UAI05BT12417,Male,School of AI & Future Technologies,AI & ML,UG,3rd Year UG
+397,Iqra Aaisha Shaikh,UAI05BT12418,Female,School of AI & Future Technologies,AI & ML,UG,3rd Year UG
+398,Ishan Itkar,UAI05BT12442,Male,School of AI & Future Technologies,AI & ML,UG,3rd Year UG
+399,Anuj Tiwari,UAI05BT12507,Male,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+400,Anwesh Patnaik,UAI05BT12508,Male,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+401,Aryaman Singh,UAI05BT12509,Male,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+402,Jeel Nandha,UAI05BT12430,Male,School of AI & Future Technologies,AI & ML,UG,3rd Year UG
+403,Aryan Kumar Gentyala,UAI05BT12510,Male,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+404,Ashar Shaikh,UAI05BT12551,Male,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+405,Atharv Raghuraj Bhosale,UAI05BT22507,Male,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+406,Atharv Vithal Jadhav,UAI05BT12511,Male,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+407,Atharva Mangesh Thakur,UAI05BT22508,Male,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+408,Kanak Agrawal,UAI05BT12419,Female,School of AI & Future Technologies,AI & ML,UG,3rd Year UG
+409,Atharva Nerikar,UAI05BT22525,Male,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+410,Atik Asif Sheikh,UAI05BT12512,Male,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+411,Ayush Ashwin Mhatre,UAI05BT22563,Male,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+412,Ayush Mishra,UAI05BT12555,Male,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+413,Kaustubh Mate,UAI05BT22432,Male,School of AI & Future Technologies,AI & ML,UG,3rd Year UG
+414,Bhavya Jindal,UAI05BT22509,Male,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+415,Krishna Sevak,UAI05BT12421,Male,School of AI & Future Technologies,AI & ML,UG,3rd Year UG
+416,Chatta Karthik Sai,UAI05BT12513,Male,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+417,L.Tejaswini,UAI04BBA2426,Female,School of Management UG,BBA,UG,3rd Year UG
+418,Choudhari Purvesh Dinesh,UAI05BT22511,Male,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+419,Maddu Hemanth,UAI05BT12422,Male,School of AI & Future Technologies,AI & ML,UG,3rd Year UG
+420,Manish Saw,UAI05BT12424,Male,School of AI & Future Technologies,AI & ML,UG,3rd Year UG
+421,Minit Shetty,UAI06BTD2403,Male,School of AI & Future Technologies,AI & ML,UG,3rd Year UG
+422,Daksh Nitin Sonar,UAI05BT12514,Male,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+423,Dalvi Piyush Ankush,UAI05BT22512,Male,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+424,Darshil Sharma,UAI05BT12515,Male,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+425,Dev Aryan Jena,UAI05BT22513,Male,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+426,Dhairya Jesani,UAI05BT12521,Male,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+427,Dharay Gupta,UAI05BT22514,Male,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+428,Dhruv Rajeshbhai Maniya,UAI06BTD2501,Male,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+429,Dighe Nupoor Prashant,UAI05BT12516,Female,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+430,Dipak Patle,UAI05BT22529,Male,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+431,Divyansh Routray,UAI05BT22515,Male,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+432,Gaikwad Tanishka Liladhar,UAI05BT22555,Female,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+433,Gajula Hanshal,UAI05BT12517,Male,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+434,Mohd Zameer Siddiqui,UAI05BT12426,Male,School of AI & Future Technologies,AI & ML,UG,3rd Year UG
+435,GODAVARTHI PURNA SAI VENAKT,UAI05BT12518,Male,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+436,Gunisetty Eswar Suhas,UAI05BT12557,Male,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+437,Gunn Jain,UAI05BT12519,Female,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+438,Hemant Hari Haran,UAI05BT12526,Male,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+439,Hiren Jhurani,UAI05BT22517,Male,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+440,Hryday Jayesh Nachane,UAI05BT22524,Male,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+441,Ishika Vaswani,UAI05BT12520,Female,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+442,Janhavi Sameer Chavan,UAI05BT22561,Female,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+443,Jayesh Sachin Mandale,UAI05BT22519,Male,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+444,Kanak Rakesh Samediya,UAI05BT22537,Female,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+445,Khan Sana Faiz Akram,UAI05BT12523,Female,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+446,Koduri Venkata Durga Puneeth,UAI05BT12524,Male,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+447,Kolluru Nandan Sai,UAI05BT12525,Male,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+448,Krish Soni,UAI06BTD2502,Male,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+449,Kunal Rajendra Mhatre,UAI05BT12531,Male,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+450,Mrudula Gharat,UAI05BT12427,Female,School of AI & Future Technologies,AI & ML,UG,3rd Year UG
+451,Mudassar Khan,UAI05BT12428,Male,School of AI & Future Technologies,AI & ML,UG,3rd Year UG
+452,Munshi Rahim,UAI05BT12429,Male,School of AI & Future Technologies,AI & ML,UG,3rd Year UG
+453,Navdeep Singh,UAI05BT12431,Male,School of AI & Future Technologies,AI & ML,UG,3rd Year UG
+454,Neha Sherkhane,UAI05BT22433,Female,School of AI & Future Technologies,AI & ML,UG,3rd Year UG
+455,Nikhil Raj,UAI05BT12432,Male,School of AI & Future Technologies,AI & ML,UG,3rd Year UG
+456,Nikhil Shukla,UAI05BT12433,Male,School of AI & Future Technologies,AI & ML,UG,3rd Year UG
+457,Omesh Milind Kshatriya,UAI05BT22438,Male,School of AI & Future Technologies,AI & ML,UG,3rd Year UG
+458,Pranav Pawar,UAI05BT12435,Male,School of AI & Future Technologies,AI & ML,UG,3rd Year UG
+459,Prathamesh Shingote,UAI05BT12436,Male,School of AI & Future Technologies,AI & ML,UG,3rd Year UG
+460,Provish Kumar,UAI05BT12438,Male,School of AI & Future Technologies,AI & ML,UG,3rd Year UG
+461,Purva Thigale,UAI05BT12439,Female,School of AI & Future Technologies,AI & ML,UG,3rd Year UG
+462,Rachit Ritesh Kothadia,UAI05BT22437,Male,School of AI & Future Technologies,AI & ML,UG,3rd Year UG
+463,Rajguru Chiwate,UAI05BT12440,Male,School of AI & Future Technologies,AI & ML,UG,3rd Year UG
+464,Raman Dongare,UAI05BT22402,Male,School of AI & Future Technologies,AI & ML,UG,3rd Year UG
+465,Jiya Narendra Rathod,UAI05BTA2313,Female,School of AI & Future Technologies,AI & ML,UG,4th Year UG
+466,Ratnadeep Patil,UAI05BT22404,Male,School of AI & Future Technologies,AI & ML,UG,3rd Year UG
+467,Raunak shukla,UAI05BT22405,Male,School of AI & Future Technologies,AI & ML,UG,3rd Year UG
+468,Rayan Shaikh,UAI05BT22406,Male,School of AI & Future Technologies,AI & ML,UG,3rd Year UG
+469,Rishi Singh,UAI05BT22407,Male,School of AI & Future Technologies,AI & ML,UG,3rd Year UG
+470,Rounak Kumar,UAI05BT22408,Male,School of AI & Future Technologies,AI & ML,UG,3rd Year UG
+471,Rudra Pratap,UAI05BT22409,Male,School of AI & Future Technologies,AI & ML,UG,3rd Year UG
+472,Sahil Kharwa,UAI05BT22410,Male,School of AI & Future Technologies,AI & ML,UG,3rd Year UG
+473,Sandesh Halmadge,UAI05BT22411,Male,School of AI & Future Technologies,AI & ML,UG,3rd Year UG
+474,Md Amaan Oruj,UAI05BTA2303,Male,School of AI & Future Technologies,AI & ML,UG,4th Year UG
+475,Medere Caleb,UAI05BTA2319,Male,School of AI & Future Technologies,AI & ML,UG,4th Year UG
+476,Ojas Pashilkar,UAI05BTA2318,Male,School of AI & Future Technologies,AI & ML,UG,4th Year UG
+477,Radhe Shailesh Zanwar,UAI05BTA2304,Male,School of AI & Future Technologies,AI & ML,UG,4th Year UG
+478,Ravaliya Sanjana Bhimsibhai,UAI05BTA2314,Female,School of AI & Future Technologies,AI & ML,UG,4th Year UG
+479,Sandhya Kumari,UAI05BTA2316,Female,School of AI & Future Technologies,AI & ML,UG,4th Year UG
+480,Shlok Nambiar,UAI05BTA2317,Male,School of AI & Future Technologies,AI & ML,UG,4th Year UG
+481,Tanish Ahire,UAI05BTA2311,Male,School of AI & Future Technologies,AI & ML,UG,4th Year UG
+482,Sanket Deka,UAI05BT22413,Male,School of AI & Future Technologies,AI & ML,UG,3rd Year UG
+483,Shardul Narvekar,UAI05BT22414,Male,School of AI & Future Technologies,AI & ML,UG,3rd Year UG
+484,Shaunak Rane,UAI05BT22403,Male,School of AI & Future Technologies,AI & ML,UG,3rd Year UG
+485,Lalith Sai Nikhilesh,UAI05BT22547,Male,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+486,Madikonda Rohit Reddy,UAI05BT22521,Male,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+487,Madineni Jaswanth Venkata Chowdary,UAI05BT12527,Male,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+488,Manas Vivek Karve,UAI05BT22522,Male,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+489,Manya Mahabala Shetty,UAI06BTD2505,Female,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+490,Mayank Kadam,UAI05BT12528,Male,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+491,MD Tabarak Hasan,UAI05BT12529,Male,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+492,Meet Chordia,UAI05BT12530,Male,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+493,Mhatre Swaraj Bhagawan,UAI05BT12532,Male,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+494,Mohammad Meezan Mohammad Misbahuddin Khan,UAI05BT12522,Male,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+495,Moulik Godavarthi,UAI05BT12533,Male,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+496,Naman Rajesh Shah,UAI05BT12534,Male,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+497,NASRIN KARUMANCHI,UAI05BT12535,Female,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+498,Neha Arjun Rathod,UAI06BTD2503,Female,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+499,Nikhil Deshmukh,UAI05BT22564,Male,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+500,Niyati Agrawal,UAI05BT22526,Female,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+501,Shivam Thakur,UAI06BTD2406,Male,School of AI & Future Technologies,AI & ML,UG,3rd Year UG
+502,Shivshree Patil,UAI05BT22415,Female,School of AI & Future Technologies,AI & ML,UG,3rd Year UG
+503,Panduru Venkata Rohith,UAI05BT12556,Male,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+504,Shravani Karanjkar,UAI05BT22416,Female,School of AI & Future Technologies,AI & ML,UG,3rd Year UG
+505,Param Hiteshbhai Shah,UAI05BT22527,Male,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+506,Tanvi Vartak,UAI05BTA2308,Female,School of AI & Future Technologies,AI & ML,UG,4th Year UG
+507,Paras Bhimappa Pujari,UAI05BT12562,Male,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+508,Pari Mulwani,UAI05BT22528,Female,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+509,PARTH SWAPNIL KULKARNI,UAI05BT12536,Male,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+510,Potnuru Sujay,UAI05BT22531,Male,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+511,Potnuru Sunay,UAI05BT12538,Male,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+512,Prachi Rajesh Ghorpade,UAI05BT22532,Female,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+513,Prakhar Dewangan,UAI05BT22533,Male,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+514,Shreyan Markandey,UAI05BT22418,Male,School of AI & Future Technologies,AI & ML,UG,3rd Year UG
+515,Siddhakesh Lanjewar,UAI05BT22420,Male,School of AI & Future Technologies,AI & ML,UG,3rd Year UG
+516,Siddhi Shendge,UAI05BT22419,Female,School of AI & Future Technologies,AI & ML,UG,3rd Year UG
+517,Singawarapu Teja,UAI05BT22421,Male,School of AI & Future Technologies,AI & ML,UG,3rd Year UG
+518,Prakruti Utkarsh Malviya,UAI05BT12539,Female,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+519,Soham Parab,UAI05BT22422,Male,School of AI & Future Technologies,AI & ML,UG,3rd Year UG
+520,Pratik Sah,UAI05BT22534,Male,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+521,Sonia Shelke,UAI06BTD2401,Female,School of AI & Future Technologies,AI & ML,UG,3rd Year UG
+522,Prince Dhiren Khatri,UAI05BT12540,Male,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+523,Suryaansh Singh,UAI05BT22423,Male,School of AI & Future Technologies,AI & ML,UG,3rd Year UG
+524,Qunut Mohammed Hanif Kherani,UAI05BT12541,Female,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+525,Raushan Kumar Sharma,UAI05BT12542,Male,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+526,Utkarsh Patel,UAI05BTA2306,Male,School of AI & Future Technologies,AI & ML,UG,4th Year UG
+527,Ritik Singh,UAI05BT22535,Male,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+528,Riya Kumari,UAI05BT12563,Female,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+529,Rohan Rolaniya,UAI05BT12544,Male,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+530,Rudra Singh Gaur,UAI05BT12559,Male,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+531,Rudraksh Gupta,UAI05BT12545,Male,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+532,Rudraksh Gupta,UAI05BT12546,Male,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+533,Sagar Rajguru,UAI05BT22536,Male,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+534,SAHIL SANTOSH RUT,UAI05BT22559,Male,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+535,Saloni Rajkumar Wagh,UAI05BT22560,Female,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+536,Tahreem Khan,UAI05BT22424,Female,School of AI & Future Technologies,AI & ML,UG,3rd Year UG
+537,Samidha Patil,UAI05BT12537,Female,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+538,Sanskriti,UAI05BT22538,Female,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+539,Sanvi Sanjeev Chavan,UAI05BT12548,Female,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+540,SARODE PUSHPAK VIJAY,UAI05BT12549,Male,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+541,Sarthak Avinash Nigudkar,UAI05BT22539,Male,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+542,Saurav Jha,UAI05BT22540,Male,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+543,Saurav Kumar,UAI05BT12550,Male,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+544,Shivraj Virendrabhai Kamalia,UAI05BT22541,Male,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+545,Shreya Rajesh Kadam,UAI05BT12554,Female,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+546,Tanisha Somai,UAI05BT22436,Female,School of AI & Future Technologies,AI & ML,UG,3rd Year UG
+547,Tejas Adhiya,UAI05BT22425,Male,School of AI & Future Technologies,AI & ML,UG,3rd Year UG
+548,Shreya Sachin Panse,UAI05BT22543,Female,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+549,Shreyas Jena,UAI05BT22544,Male,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+550,Shriyash Raghavendra Bhagwat,UAI05BT12558,Male,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+551,Unnati Nighot,UAI06BTD2405,Female,School of AI & Future Technologies,AI & ML,UG,3rd Year UG
+552,SIBTAIN KHAN,UAI05BT22545,Male,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+553,Vedansh Mehrotra,UAI05BT22426,Male,School of AI & Future Technologies,AI & ML,UG,3rd Year UG
+554,Siddhi Shashikant Jadhav,UAI05BT22518,Female,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+555,Vedanshu Gatade,UAI05BT22427,Male,School of AI & Future Technologies,AI & ML,UG,3rd Year UG
+556,Vinit Deogade,UAI05BT22428,Male,School of AI & Future Technologies,AI & ML,UG,3rd Year UG
+557,Vorganti Loukya,UAI05BT22429,Female,School of AI & Future Technologies,AI & ML,UG,3rd Year UG
+558,Yash Mali,UAI05BT22430,Male,School of AI & Future Technologies,AI & ML,UG,3rd Year UG
+559,Simran Rajendra Pawar,UAI05BT22546,Female,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+560,Soyel Sobur Kutube,UAI06BTD2506,Male,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+561,Suyash Vilas Deokate,UAI05BT12552,Male,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+562,Talari Sandeep,UAI05BT22548,Male,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+563,Talisetty Mohan Ranga,UAI05BT22549,Male,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+564,Tanishq Gopal Sharma,UAI05BT22550,Male,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+565,Vallem Yashvi Reddy,UAI05BT22551,Female,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+566,Vedant Bhargav Shukla,UAI05BT22552,Male,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+567,Vedika Veeravalli,UAI05BT22553,Female,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+568,Vidhayank Singh Rolaniya,UAI05BT22554,Male,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+569,Vikas Meena,UAI05BT12564,Male,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+570,YASH SHARMA,UAI05BT12553,Male,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+571,Yash Pandit,UAI05BT22431,Male,School of AI & Future Technologies,AI & ML,UG,3rd Year UG
+572,Yuvraj Bhuvan Agrawal,UAI05BT22503,Male,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+573,Yash Sunil Sukhwani,UAI05BT22439,Male,School of AI & Future Technologies,AI & ML,UG,3rd Year UG
+574,Khushi Bhatia,UAI02MFC2511,Female,School of Management PG,MBA,PG,2nd Year PG
+575,Mahale Sujal Prashant,UAI05BT12567,Male,School of AI & Future Technologies,AI & ML,UG,2nd Year UG
+576,Saranya Manglesh Singh,UAI04BBA2430,Female,School of Management UG,BBA,UG,3rd Year UG
+577,Shivam Suman Gupta,UAI04BBA2428,Male,School of Management UG,BBA,UG,3rd Year UG
+578,Daksh Singhal,UAI04BBA2429,Male,School of Management UG,BBA,UG,3rd Year UG
+579,Aarya Kiran Thorat,UAI12BDS2601,Female,School of Design,Design,UG,1st Year UG
+580,Anuradha Suresh Kulkarni,UAI12BDS2602,Female,School of Design,Design,UG,1st Year UG
+581,Avika Maheshwari,UAI12BDS2603,Female,School of Design,Design,UG,1st Year UG
+582,Kanishka Agrawal,UAI12BDS2605,Female,School of Design,Design,UG,1st Year UG
+583,Komal Shaileshkumar Panchal,UAI12BDS2606,Female,School of Design,Design,UG,1st Year UG
+584,Lavanya Lilakant Borse,UAI12BDS2607,Female,School of Design,Design,UG,1st Year UG
+585,Madtis Megan Michael,,Female,School of Design,Design,UG,1st Year UG
+586,Nalanda Balkrishna Mahadeshwar,UAI12BDS2608,Female,School of Design,Design,UG,1st Year UG
+587,Priyanshi Vishal Shah,UAI12BDS2610,Female,School of Design,Design,UG,1st Year UG
+588,Rajat Balaji,UAI12BDS2611,Male,School of Design,Design,UG,1st Year UG
+589,Priyanshi Satra ,UAI12BDS2609,Female,School of Design,Design,UG,1st Year UG
+590,Shreya Gotipamul,UAI12BDS2612,Female,School of Design,Design,UG,1st Year UG
+591,Tamanna Runwal,UAI12BDS2613,Female,School of Design,Design,UG,1st Year UG
+592,Sai Najane,UAI12BDS2616,Male,School of Design,Design,UG,1st Year UG
+593,Veedika Y Singh,UAI12BDS2617,Female,School of Design,Design,UG,1st Year UG
+594,Veer Sambhus,UAI12BDS2615,Male,School of Design,Design,UG,1st Year UG
+595,Aadya Pandey,UAI02MBA26061,Female,School of Management PG,MBA,PG,1st Year PG
+596,Abdulkadir  Khan,UAI02MBA26001,Male,School of Management PG,MBA,PG,1st Year PG
+597,Abhishek Rana,UAI02MBD26002,Male,School of Management PG,MBA,PG,1st Year PG
+598,Abhishek Yadav,UAI02MBD26001,Male,School of Management PG,MBA,PG,1st Year PG
+599,Aditi Gurnani,UAI02MBA26059,Female,School of Management PG,MBA,PG,1st Year PG
+600,Pranav Kandpal,UAI02MFC26004,Male,School of Management PG,MBA,PG,1st Year PG
+601,Aditya Bhatt,UAI02MBD26003,Male,School of Management PG,MBA,PG,1st Year PG
+602,Sushant Das,UAI02MFC26008,Male,School of Management PG,MBA,PG,1st Year PG
+603,Adrika Gupta,UAI02MBA26002,Female,School of Management PG,MBA,PG,1st Year PG
+604,Aadi Verma,UAI02MFC26013,Male,School of Management PG,MBA,PG,1st Year PG
+605,Akaash Bade,UAI02MBD26004,Male,School of Management PG,MBA,PG,1st Year PG
+606,Akash Tiwari,UAI02MBD26005,Male,School of Management PG,MBA,PG,1st Year PG
+607,Ali Naqvi,UAI02MBD26006,Male,School of Management PG,MBA,PG,1st Year PG
+608,Aman Pawar,UAI02MBA26003,Male,School of Management PG,MBA,PG,1st Year PG
+609,Amit Sharma,UAI02MBD26069,Male,School of Management PG,MBA,PG,1st Year PG
+610,Ananya Neogi,UAI02MBA26057,Female,School of Management PG,MBA,PG,1st Year PG
+611,Ananyaa Soni,UAI02MBD26007,Female,School of Management PG,MBA,PG,1st Year PG
+612,Aniket Kumar,UAI02MBD26008,Male,School of Management PG,MBA,PG,1st Year PG
+613,Animesh Mehra,UAI02MBD26009,Male,School of Management PG,MBA,PG,1st Year PG
+614,Anjali Kumari,UAI02MBA26004,Female,School of Management PG,MBA,PG,1st Year PG
+615,Anjali Sharma,UAI02MBD26010,Female,School of Management PG,MBA,PG,1st Year PG
+616,Ankit Koley,UAI02MBA26005,Male,School of Management PG,MBA,PG,1st Year PG
+617,Ansh Chhari,UAI02MBD26082,Male,School of Management PG,MBA,PG,1st Year PG
+618,Anshika Agrawal,UAI02MBA26006,Female,School of Management PG,MBA,PG,1st Year PG
+619,Anshika Sharma,UAI02MBD26011,Female,School of Management PG,MBA,PG,1st Year PG
+620,Antas Trivedi,UAI02MBA26007,Male,School of Management PG,MBA,PG,1st Year PG
+621,Anuj Mundhra,UAI02MBD26070,Male,School of Management PG,MBA,PG,1st Year PG
+622,Anupama Singh,UAI02MBD26012,Female,School of Management PG,MBA,PG,1st Year PG
+623,Anushka Ghosh,UAI02MBA26009,Female,School of Management PG,MBA,PG,1st Year PG
+624,Anushka Gupta,UAI02MBD26013,Female,School of Management PG,MBA,PG,1st Year PG
+625,Anushka Jain,UAI02MBA26008,Female,School of Management PG,MBA,PG,1st Year PG
+626,Apoorva Singh,UAI02MBD26014,Female,School of Management PG,MBA,PG,1st Year PG
+627,Aradhya Vyas,UAI02MBA26010,Male,School of Management PG,MBA,PG,1st Year PG
+628,Aryan Dhanak,UAI02MBD26015,Male,School of Management PG,MBA,PG,1st Year PG
+629,Ashmita Agastas,UAI02MBD26016,Female,School of Management PG,MBA,PG,1st Year PG
+630,Atharva Ajay Sinha,UAI02MBD26086,Male,School of Management PG,MBA,PG,1st Year PG
+631,Avesh Kumawat,UAI02MBD26017,Male,School of Management PG,MBA,PG,1st Year PG
+632,Ayush Rawat,UAI02MBD26018,Male,School of Management PG,MBA,PG,1st Year PG
+633,Ayushi Srivastava,UAI02MBD26019,Female,School of Management PG,MBA,PG,1st Year PG
+634,Dimpy Khatri,UAI02MFC26001,Female,School of Management PG,MBA,PG,1st Year PG
+635,Bhavya Jain,UAI02MBD26020,Male,School of Management PG,MBA,PG,1st Year PG
+636,Bipasa Roy,UAI02MBD26021,Female,School of Management PG,MBA,PG,1st Year PG
+637,Christian Rojersbhai,UAI02MBD26022,Male,School of Management PG,MBA,PG,1st Year PG
+638,Darpan Jaroli,UAI02MBA26011,Male,School of Management PG,MBA,PG,1st Year PG
+639,Mansi Maheshwari,UAI02MFC26012,Female,School of Management PG,MBA,PG,1st Year PG
+640,Dhananjay Bakshi,UAI02MBA26012,Male,School of Management PG,MBA,PG,1st Year PG
+641,Dhanshri Shinde,UAI02MBD26023,Female,School of Management PG,MBA,PG,1st Year PG
+642,Dhrubajeet Mondal,UAI02MBD26024,Male,School of Management PG,MBA,PG,1st Year PG
+643,Digansh Upadhyaya,UAI02MBD26025,Male,School of Management PG,MBA,PG,1st Year PG
+644,E Aditya,UAI02MBD26091,Male,School of Management PG,MBA,PG,1st Year PG
+645,Gaurav Dubey,UAI02MBD26026,Male,School of Management PG,MBA,PG,1st Year PG
+646,Sakshi Sharma,UAI02MFC26006,Female,School of Management PG,MBA,PG,1st Year PG
+647,Gauri Kajla,UAI02MBA26013,Female,School of Management PG,MBA,PG,1st Year PG
+648,Gauri Rai,UAI02MBD26027,Female,School of Management PG,MBA,PG,1st Year PG
+649,Gayatri Hanumante,UAI02MBA26014,Female,School of Management PG,MBA,PG,1st Year PG
+650,Geetanjali Tiwari,UAI02MBD26028,Female,School of Management PG,MBA,PG,1st Year PG
+651,Harshit Chandaliya,UAI02MBA26016,Male,School of Management PG,MBA,PG,1st Year PG
+652,Hritiza Bandral,UAI02MBD26029,Female,School of Management PG,MBA,PG,1st Year PG
+653,Indrashis Dey,UAI02MBD26030,Male,School of Management PG,MBA,PG,1st Year PG
+654,Isha Thakkar,UAI02MBD26071,Female,School of Management PG,MBA,PG,1st Year PG
+655,Isha Verma,UAI02MBD26031,Female,School of Management PG,MBA,PG,1st Year PG
+656,Ishan Batra,UAI02MBD26032,Male,School of Management PG,MBA,PG,1st Year PG
+657,Ishita Agarwal,UAI02MBD26084,Female,School of Management PG,MBA,PG,1st Year PG
+658,Jalesh,UAI02MBD26073,Male,School of Management PG,MBA,PG,1st Year PG
+659,Tanu Kumari,UAI02MFC26009,Female,School of Management PG,MBA,PG,1st Year PG
+660,Jas Khoda,UAI02MBA26017,Male,School of Management PG,MBA,PG,1st Year PG
+661,Jayesh Punasiya,UAI02MBD26033,Male,School of Management PG,MBA,PG,1st Year PG
+662,Jusvin Saji,UAI02MBD26034,Male,School of Management PG,MBA,PG,1st Year PG
+663,Kadambari More,UAI02MBA26018,Female,School of Management PG,MBA,PG,1st Year PG
+664,Kanchan Sanjay Katariya,UAI02MBA26060,Female,School of Management PG,MBA,PG,1st Year PG
+665,Kapil Basera,UAI02MBD26035,Male,School of Management PG,MBA,PG,1st Year PG
+666,Kaustubh Datye,UAI02MBD26036,Male,School of Management PG,MBA,PG,1st Year PG
+667,Khushi Pareek,UAI02MBA26019,Female,School of Management PG,MBA,PG,1st Year PG
+668,Khushii Engineer,UAI02MBA26020,Female,School of Management PG,MBA,PG,1st Year PG
+669,Koushik Jana,UAI02MBD26037,Male,School of Management PG,MBA,PG,1st Year PG
+670,Krishna Kumar,UAI02MBD26085,Male,School of Management PG,MBA,PG,1st Year PG
+671,Kumari Sonali,UAI02MBA26052,Female,School of Management PG,MBA,PG,1st Year PG
+672,Kushagra Sharma,UAI02MBD26074,Male,School of Management PG,MBA,PG,1st Year PG
+673,Kushagri Gour,UAI02MBA26021,Female,School of Management PG,MBA,PG,1st Year PG
+674,Lakshitaa Jha,UAI02MBA26022,Female,School of Management PG,MBA,PG,1st Year PG
+675,Lavi Siroya,UAI02MBA26053,Male,School of Management PG,MBA,PG,1st Year PG
+676,Mahima Sachdeva,UAI02MBD26038,Female,School of Management PG,MBA,PG,1st Year PG
+677,Md Sahil ,UAI02MBD26039,Male,School of Management PG,MBA,PG,1st Year PG
+678,Md Sameer ,UAI02MBD26040,Male,School of Management PG,MBA,PG,1st Year PG
+679,Milind Santosh Mandrai,UAI02MBD26075,Male,School of Management PG,MBA,PG,1st Year PG
+680,Aayush Mohanka,UAI02MFC26011,Male,School of Management PG,MBA,PG,1st Year PG
+681,Mitali Joshi,UAI02MBD26041,Female,School of Management PG,MBA,PG,1st Year PG
+682,Mridu Joshi,UAI02MBD26042,Female,School of Management PG,MBA,PG,1st Year PG
+683,Naman Ruhela,UAI02MBD26043,Male,School of Management PG,MBA,PG,1st Year PG
+684,Nwankwo David Courage,,Male,School of Management PG,MBA,PG,1st Year PG
+685,Ojas Mandaogade,UAI02MBA26023,Male,School of Management PG,MBA,PG,1st Year PG
+686,Prabhu Prakash,UAI02MBA26024,Male,School of Management PG,MBA,PG,1st Year PG
+687,Pragati Agrawal,UAI02MBA26025,Female,School of Management PG,MBA,PG,1st Year PG
+688,Pranav Mishra,UAI02MBD26076,Male,School of Management PG,MBA,PG,1st Year PG
+689,Prayag Harkhani,UAI02MBA26015,Male,School of Management PG,MBA,PG,1st Year PG
+690,Prem Mohanty,UAI02MBD26044,Male,School of Management PG,MBA,PG,1st Year PG
+691,Prithviraj Gedam,UAI02MBD26045,Male,School of Management PG,MBA,PG,1st Year PG
+692,Priyanka Agrawal,UAI02MBA26054,Female,School of Management PG,MBA,PG,1st Year PG
+693,Priyanshi Gandhi,UAI02MBD26046,Female,School of Management PG,MBA,PG,1st Year PG
+694,Purvi Kothari,UAI02MBD26047,Female,School of Management PG,MBA,PG,1st Year PG
+695,Pushkar Pathak,UAI02MBD26048,Male,School of Management PG,MBA,PG,1st Year PG
+696,Rahul Goyal,UAI02MBD26079,Male,School of Management PG,MBA,PG,1st Year PG
+697,Raj Tiwari,UAI02MBD26049,Male,School of Management PG,MBA,PG,1st Year PG
+698,Ravi Ranjan,UAI02MBD26050,Male,School of Management PG,MBA,PG,1st Year PG
+699,Sahaj Jain,UAI02MFC26005,Male,School of Management PG,MBA,PG,1st Year PG
+700,Riddhi Bansal,UAI02MBA26026,Female,School of Management PG,MBA,PG,1st Year PG
+701,Mann Jain,UAI02MFC26003,Male,School of Management PG,MBA,PG,1st Year PG
+702,Riddhi Jain,UAI02MBA26027,Female,School of Management PG,MBA,PG,1st Year PG
+703,Riyas Mukherjee,UAI02MBA26028,Male,School of Management PG,MBA,PG,1st Year PG
+704,Rohit Sharma,UAI02MBA26058,Male,School of Management PG,MBA,PG,1st Year PG
+705,Ronak Agarwal,UAI02MBD26051,Male,School of Management PG,MBA,PG,1st Year PG
+706,Sahil Chowdhury,UAI02MBD26052,Male,School of Management PG,MBA,PG,1st Year PG
+707,Sairaj Naik,UAI02MBA26029,Male,School of Management PG,MBA,PG,1st Year PG
+708,Sakshi ,UAI02MBD26053,Female,School of Management PG,MBA,PG,1st Year PG
+709,Samyak Jain,UAI02MBA26030,Male,School of Management PG,MBA,PG,1st Year PG
+710,Sanchita Bidkar,UAI02MBA26031,Female,School of Management PG,MBA,PG,1st Year PG
+711,Saniya Sawant,UAI02MBD26054,Female,School of Management PG,MBA,PG,1st Year PG
+712,Sarang Manekar,UAI02MBA26032,Male,School of Management PG,MBA,PG,1st Year PG
+713,Sarvesh Bhoir,UAI02MBD26055,Male,School of Management PG,MBA,PG,1st Year PG
+714,Satyam Radhamohan Agrawal,UAI02MBD26081,Male,School of Management PG,MBA,PG,1st Year PG
+715,Sawant Sahil Sunil,UAI02MBA26065,Male,School of Management PG,MBA,PG,1st Year PG
+716,Sayali Sharad Kitukale,UAI02MBD26087,Female,School of Management PG,MBA,PG,1st Year PG
+717,Sejal Yadav,UAI02MBD26077,Female,School of Management PG,MBA,PG,1st Year PG
+718,Shesh Tiwari,UAI02MBD26080,Male,School of Management PG,MBA,PG,1st Year PG
+719,Shikhar Siroya,UAI02MBA26055,Male,School of Management PG,MBA,PG,1st Year PG
+720,Shivkumar Singh,UAI02MBA26033,Male,School of Management PG,MBA,PG,1st Year PG
+721,Shradha Singh,UAI02MBA26034,Female,School of Management PG,MBA,PG,1st Year PG
+722,Shreyans Dhulap,UAI02MBD26057,Male,School of Management PG,MBA,PG,1st Year PG
+723,Shriraj Indurkar,UAI02MBD26058,Male,School of Management PG,MBA,PG,1st Year PG
+724,Shruti Agarwal,UAI02MBD26059,Female,School of Management PG,MBA,PG,1st Year PG
+725,Shubham Chaurasia,UAI02MBD26078,Male,School of Management PG,MBA,PG,1st Year PG
+726,Siddharoodh Biradar,UAI02MBA26035,Male,School of Management PG,MBA,PG,1st Year PG
+727,Sonal Singh,UAI02MBA26036,Female,School of Management PG,MBA,PG,1st Year PG
+728,Sriram Seelam,UAI02MBD26056,Male,School of Management PG,MBA,PG,1st Year PG
+729,Srinivas Bommedi,UAI02MFC26007,Male,School of Management PG,MBA,PG,1st Year PG
+730,Srishti Gupta,UAI02MBA26037,Female,School of Management PG,MBA,PG,1st Year PG
+731,Srujan Deshmukh,UAI02MBD26060,Male,School of Management PG,MBA,PG,1st Year PG
+732,Subhankar Das,UAI02MBD26061,Male,School of Management PG,MBA,PG,1st Year PG
+733,Suhail Chaudhary,UAI02MBD26062,Male,School of Management PG,MBA,PG,1st Year PG
+734,Suhani Bairagi,UAI02MBA26038,Female,School of Management PG,MBA,PG,1st Year PG
+735,Suhas Deshpande,UAI02MBA26039,Male,School of Management PG,MBA,PG,1st Year PG
+736,Swagata Maji,UAI02MBA26040,Male,School of Management PG,MBA,PG,1st Year PG
+737,Swarangi Pawar,UAI02MBA26041,Female,School of Management PG,MBA,PG,1st Year PG
+738,Swarnadeep Sahu,UAI02MBD26063,Male,School of Management PG,MBA,PG,1st Year PG
+739,Swati Pandey,UAI02MBA26042,Female,School of Management PG,MBA,PG,1st Year PG
+740,Yash Lawande,UAI02MFC26010,Male,School of Management PG,MBA,PG,1st Year PG
+741,Tanisha Kadam,UAI02MBA26043,Female,School of Management PG,MBA,PG,1st Year PG
+742,Tanishka Hemlani,UAI02MBA26056,Female,School of Management PG,MBA,PG,1st Year PG
+743,Tanishq Vishwakarma,UAI02MBA26044,Male,School of Management PG,MBA,PG,1st Year PG
+744,Tanmaya Pradhan,UAI02MBA26045,Male,School of Management PG,MBA,PG,1st Year PG
+745,Torsa Ganguly,UAI02MBD26064,Female,School of Management PG,MBA,PG,1st Year PG
+746,Uday Parihar,UAI02MBA26046,Male,School of Management PG,MBA,PG,1st Year PG
+747,Vaaman Dubey,UAI02MBD26065,Male,School of Management PG,MBA,PG,1st Year PG
+748,Vansh Koli,UAI02MBA26047,Male,School of Management PG,MBA,PG,1st Year PG
+749,Vanshika Chaudhary,UAI02MBD26066,Female,School of Management PG,MBA,PG,1st Year PG
+750,Vedansh Arya,UAI02MBD26067,Male,School of Management PG,MBA,PG,1st Year PG
+751,Vidhi Giradkar,UAI02MBD26068,Female,School of Management PG,MBA,PG,1st Year PG
+752,Vipashyana Rajane,UAI02MBA26048,Female,School of Management PG,MBA,PG,1st Year PG
+753,Yakshi Goyal,UAI02MBA26049,Female,School of Management PG,MBA,PG,1st Year PG
+754,Yash Kothari,UAI02MBA26050,Male,School of Management PG,MBA,PG,1st Year PG
+755,Yashi Upadhyay,UAI02MBA26051,Female,School of Management PG,MBA,PG,1st Year PG
+756,Vishnupillai Kp,UAI02MBA26064,Male,School of Management PG,MBA,PG,1st Year PG
+757,Darshan Singh Gautam,UAI02MBA26063,Male,School of Management PG,MBA,PG,1st Year PG
+758,Vikas Kumar,UAI02MBD26090,Male,School of Management PG,MBA,PG,1st Year PG
+759,Samyo Ganguly,UAI02MBA26062,Male,School of Management PG,MBA,PG,1st Year PG
+760,Rutuja Surywanshi,UAI02MBD26089,Female,School of Management PG,MBA,PG,1st Year PG
+761,Yash Goutam,UAI02MBA26068,Male,School of Management PG,MBA,PG,1st Year PG
+762,Mahak Dhamecha,UAI02MBA26066,Female,School of Management PG,MBA,PG,1st Year PG
+763,Harshit Panjwani,UAI02MBA26067,Male,School of Management PG,MBA,PG,1st Year PG
+764,Rajat Sharma,UAI02MBD26092,Male,School of Management PG,MBA,PG,1st Year PG
+765,Suraj Borate,UAI02MBA26069,Male,School of Management PG,MBA,MBA,1st Year PG
+766,Arpit Agarwal,UAI04BBA2611,Male,School of Management UG,BBA,UG,1st Year UG
+767,Harsh Hastimal Mutha,UAI04BBA2620,Male,School of Management UG,BBA,UG,1st Year UG
+768,Aayan Asif Chiplunkar,UAI04BBA2603,Male,School of Management UG,BBA,UG,1st Year UG
+769,Sanjit Dilip Sahasrabudhe,UAI04BBA2645,Male,School of Management UG,BBA,UG,1st Year UG
+770,Kartavya Puneet Puri,UAI04BBA2624,Male,School of Management UG,BBA,UG,1st Year UG
+771,Moksh Gaurav Jain,UAI04BBA2631,Male,School of Management UG,BBA,UG,1st Year UG
+772,Bhavishya Mittal,UAI04BBA2614,Male,School of Management UG,BBA,UG,1st Year UG
+773,Mukti Vishal Kothari,UAI04BBA2633,Female,School of Management UG,BBA,UG,1st Year UG
+774,Byron Tokome,UAI04BBA2617,Male,School of Management UG,BBA,UG,1st Year UG
+775,Angad Dev Sethi,UAI04BBA2610,Male,School of Management UG,BBA,UG,1st Year UG
+776,Shreyansh Arora,UAI04BBA2648,Male,School of Management UG,BBA,UG,1st Year UG
+777,Rudra Dogra,UAI04BBA2643,Male,School of Management UG,BBA,UG,1st Year UG
+778,Mansha Roshan Jain,UAI04BBA2628,Female,School of Management UG,BBA,UG,1st Year UG
+779,Siddharth Dewangan,UAI04BBA2650,Male,School of Management UG,BBA,UG,1st Year UG
+780,Bhavya Mutreja,UAI04BBA2615,Female,School of Management UG,BBA,UG,1st Year UG
+781,Ishant Patel,UAI04BBA2621,Male,School of Management UG,BBA,UG,1st Year UG
+782,Mohammd Ismail Khan,UAI04BBA2622,Male,School of Management UG,BBA,UG,1st Year UG
+783,Krishnam Khurana,UAI04BBA2625,Male,School of Management UG,BBA,UG,1st Year UG
+784,Nishtha Patidar,UAI04BBA2635,Female,School of Management UG,BBA,UG,1st Year UG
+785,Shaikh Mohammed Ahmed Tanveer,UAI04BBA2605,Male,School of Management UG,BBA,UG,1st Year UG
+786,Pratiksha Ramnath Lawande,UAI04BBA2637,Female,School of Management UG,BBA,UG,1st Year UG
+787,Gollavilli Navya Sri Annapurna,UAI04BBA2634,Female,School of Management UG,BBA,UG,1st Year UG
+788,Mehul Sharma,UAI04BBA2630,Male,School of Management UG,BBA,UG,1st Year UG
+789,Akshit Gupta,UAI04BBA2607,Male,School of Management UG,BBA,UG,1st Year UG
+790,Palan Prem Jigneshbhai,UAI04BBA2638,Male,School of Management UG,BBA,UG,1st Year UG
+791,Tanushka Nitin Bhoir,UAI04BBA2653,Female,School of Management UG,BBA,UG,1st Year UG
+792,Aryan Pankaj Keshwani,UAI04BBA2612,Male,School of Management UG,BBA,UG,1st Year UG
+793,Akshita Jain,UAI04BBA2608,Female,School of Management UG,BBA,UG,1st Year UG
+794,Tanishka Prasad Wadkar,UAI04BBA2652,Female,School of Management UG,BBA,UG,1st Year UG
+795,Kharatmol Ramkrushna Ganesh,UAI04BBA2639,Male,School of Management UG,BBA,UG,1st Year UG
+796,Moksha Hemnani,UAI04BBA2632,Female,School of Management UG,BBA,UG,1st Year UG
+797,Thomas Rohit Abraham,UAI04BBA2641,Male,School of Management UG,BBA,UG,1st Year UG
+798,Rohan Rajesh Nair,UAI04BBA2640,Male,School of Management UG,BBA,UG,1st Year UG
+799,Brahmveer Singh Khurana,UAI04BBA2616,Male,School of Management UG,BBA,UG,1st Year UG
+800,Aaradhya Rakesh Rokade,UAI04BBA2601,Male,School of Management UG,BBA,UG,1st Year UG
+801,Sarthak Takne,UAI04BBA2646,Male,School of Management UG,BBA,UG,1st Year UG
+802,Shreyash Saxena,UAI04BBA2649,Male,School of Management UG,BBA,UG,1st Year UG
+803,Gargi Hareshwar Marle,UAI04BBA2619,Female,School of Management UG,BBA,UG,1st Year UG
+804,Meet Modi,UAI04BBA2629,Male,School of Management UG,BBA,UG,1st Year UG
+805,Aaryan Ashish Mokal,UAI04BBA2602,Male,School of Management UG,BBA,UG,1st Year UG
+806,Ruchi Rajpurohit,UAI04BBA2642,Female,School of Management UG,BBA,UG,1st Year UG
+807,S. Nathish,UAI04BBA2644,Male,School of Management UG,BBA,UG,1st Year UG
+808,Anen Lilly John,UAI04BBA2609,Female,School of Management UG,BBA,UG,1st Year UG
+809,Lavam Makharia,UAI04BBA2627,Male,School of Management UG,BBA,UG,1st Year UG
+810,Sukran Nirankari,UAI04BBA2651,Male,School of Management UG,BBA,UG,1st Year UG
+811,Sayyed Mohammad Faaiz Arshad,UAI04BBA2618,Male,School of Management UG,BBA,UG,1st Year UG
+812,Bhosle Krushna Shivaji,UAI10BSP2604,Male,"School of Liberal Arts, Behavioural and Social Sciences",Psychology,UG,1st Year UG
+813,Prisha Naresh Abwani,UAI10BSP2610,Female,"School of Liberal Arts, Behavioural and Social Sciences",Psychology,UG,1st Year UG
+814,Hiranmayee Raj Iyer,UAI10BSP2606,Female,"School of Liberal Arts, Behavioural and Social Sciences",Psychology,UG,1st Year UG
+815,Kavya Naresh Gorivale,UAI10BSP2608,Female,"School of Liberal Arts, Behavioural and Social Sciences",Psychology,UG,1st Year UG
+816,Anum Surani,UAI10BSP2601,Female,"School of Liberal Arts, Behavioural and Social Sciences",Psychology,UG,1st Year UG
+817,Aryan Amit Kulkarni,UAI10BSP2602,Male,"School of Liberal Arts, Behavioural and Social Sciences",Psychology,UG,1st Year UG
+818,Bhakti Manish Bulsara,UAI10BSP2603,Female,"School of Liberal Arts, Behavioural and Social Sciences",Psychology,UG,1st Year UG
+819,Mazi Poonam Raju,UAI10BSP2609,Female,"School of Liberal Arts, Behavioural and Social Sciences",Psychology,UG,1st Year UG
+820,Shaili Soni,UAI10BSP2612,Female,"School of Liberal Arts, Behavioural and Social Sciences",Psychology,UG,1st Year UG
+821,Disha Ashish Mehta,UAI10BSP2605,Female,"School of Liberal Arts, Behavioural and Social Sciences",Psychology,UG,1st Year UG
+822,Vibhor Gupta,UAI10BSP2613,Male,"School of Liberal Arts, Behavioural and Social Sciences",Psychology,UG,1st Year UG
+823,Jeet Baliram Mhatre,UAI10BSP2607,Male,"School of Liberal Arts, Behavioural and Social Sciences",Psychology,UG,1st Year UG
+824,Ananya Reddy Dhanaghari,UAI04BBA2655,Female,School of Management UG,BBA,UG,1st Year UG
+825,Shilpa Malu Maha,UAI04BBA2654,Female,School of Management UG,BBA,UG,1st Year UG
+826,Naveli Athnere,UAI10BSP261,Female,"School of Liberal Arts, Behavioural and Social Sciences",Psychology,UG,1st Year UG
+827,Anant Mishra,UAI04BBA2656,Male,School of Management UG,BBA,UG,1st Year UG
+828,Diksha Rupesh Jain,UAI10BSP2615,Female,"School of Liberal Arts, Behavioural and Social Sciences",Psychology,UG,1st Year UG
+829,Rohith Rajesh,,Male,School of AI & Future Technologies,AI & ML,UG,1st Year UG
+830,Aryan Midha,,Male,"School of Music, Sound & Cinematics",Music,UG,1st Year UG
+831,Isaiah Abraham,,Male,"School of Music, Sound & Cinematics",Music,UG,1st Year UG
+832,Yashwardhan Dilip Iyer,,Male,School of AI & Future Technologies,AI & ML,UG,1st Year UG
+833,Jeevan Baranidharan,,Male,"School of Music, Sound & Cinematics",Music,UG,1st Year UG
+834,Aryan Jain,,Male,School of AI & Future Technologies,AI & ML,UG,1st Year UG
+835,Rajeshwari Rajendra Patil,,Female,School of AI & Future Technologies,AI & ML,UG,1st Year UG
+836,Neel Amit Malvankar,,Male,School of AI & Future Technologies,AI & ML,UG,1st Year UG
+837,Aathyanthan M M,,Male,"School of Music, Sound & Cinematics",Music,UG,1st Year UG
+838,Pordwal Rishabh Akshay,,Male,School of AI & Future Technologies,AI & ML,UG,1st Year UG
+839,Kallepelli Sathwik,,Male,"School of Music, Sound & Cinematics",Music,UG,1st Year UG
+840,Kumar Swapnil Mahato,,Male,"School of Music, Sound & Cinematics",Music,UG,1st Year UG
+841,Prakarsh Singh,,Male,School of AI & Future Technologies,AI & ML,UG,1st Year UG
+842,Shreyas Jain,,Male,School of AI & Future Technologies,AI & ML,UG,1st Year UG
+843,Kaustubh Bhattacharya,,Male,School of AI & Future Technologies,AI & ML,UG,1st Year UG
+844,Mokshee Jain,,Female,School of AI & Future Technologies,AI & ML,UG,1st Year UG
+845,Vidit Rajan Kava,,Male,"School of Music, Sound & Cinematics",Music,UG,1st Year UG
+846,Arpit Choubey,,Male,"School of Music, Sound & Cinematics",Music,UG,1st Year UG
+847,Divyajyot Kaur,,Female,"School of Music, Sound & Cinematics",Music,UG,1st Year UG
+848,Abhash Chandrakar,,Male,"School of Music, Sound & Cinematics",Music,UG,1st Year UG
+849,Abdul Nafay,,Male,School of AI & Future Technologies,AI & ML,UG,1st Year UG
+850,Adarsh Rangarajan,,Male,School of AI & Future Technologies,AI & ML,UG,1st Year UG
+851,Vedang Vaibhav Shinde,,Male,"School of Music, Sound & Cinematics",Music,UG,1st Year UG
+852,Yugeen Mukund Nandgaonkar,,Male,"School of Music, Sound & Cinematics",Music,UG,1st Year UG
+853,Shubh Jain,,Male,School of AI & Future Technologies,AI & ML,UG,1st Year UG
+854,Mahi Roshan Jain,,Female,School of AI & Future Technologies,AI & ML,UG,1st Year UG
+855,Vardaan Singh,,Male,School of AI & Future Technologies,AI & ML,UG,1st Year UG
+856,Nachiketa Sanjay Mandal,,Male,School of AI & Future Technologies,AI & ML,UG,1st Year UG
+857,Vino Venggan,,Male,School of AI & Future Technologies,AI & ML,UG,1st Year UG
+858,Priyansh Bhatt,,Male,"School of Music, Sound & Cinematics",Music,UG,1st Year UG
+859,Agneev Singh,,Male,"School of Music, Sound & Cinematics",Music,UG,1st Year UG
+860,Josh Joseph Prince,,Male,School of AI & Future Technologies,AI & ML,UG,1st Year UG
+861,Soham Ganesh Jogi,,Male,"School of Music, Sound & Cinematics",Music,UG,1st Year UG
+862,Ashaz Asif Khan,,Male,School of AI & Future Technologies,AI & ML,UG,1st Year UG
+863,Vaibhav Sanjay Mishra,,Male,School of AI & Future Technologies,AI & ML,UG,1st Year UG
+864,Bonala Vedavyas Reddy,,Male,School of AI & Future Technologies,AI & ML,UG,1st Year UG
+865,Aaron,,Male,School of AI & Future Technologies,AI & ML,UG,1st Year UG
+866,Daniel Dilip Sardar,,Male,"School of Music, Sound & Cinematics",Music,UG,1st Year UG
+867,Harshil Mitul Zaveri,,Male,School of AI & Future Technologies,AI & ML,UG,1st Year UG
+868,Diwas Pant,,Male,"School of Music, Sound & Cinematics",Music,UG,1st Year UG
+869,Manthan Rathi,,Male,School of AI & Future Technologies,AI & ML,UG,1st Year UG
+870,Ajinkya Bhatkande,,Male,School of AI & Future Technologies,AI & ML,UG,1st Year UG
+871,Shinde Kaustubh Sanjay,,Male,School of AI & Future Technologies,AI & ML,UG,1st Year UG
+872,Khanvilkar Arnav Pradeep,,Male,School of AI & Future Technologies,AI & ML,UG,1st Year UG
+873,Muhammedanas Vasimahmed Khatri,,Male,School of AI & Future Technologies,AI & ML,UG,1st Year UG
+874,Shresth Shivkumar Gupta,,Male,School of AI & Future Technologies,AI & ML,UG,1st Year UG
+875,Chougle Yusuf,,Male,School of AI & Future Technologies,AI & ML,UG,1st Year UG
+876,Aashita Prashant Singh,,Female,School of AI & Future Technologies,AI & ML,UG,1st Year UG
+877,Abhishek Jethwa,,Male,School of AI & Future Technologies,AI & ML,UG,1st Year UG
+878,Akshata Mahendra Kamble,,Female,School of AI & Future Technologies,AI & ML,UG,1st Year UG
+879,Aarush Gangwal,,Male,School of AI & Future Technologies,AI & ML,UG,1st Year UG
+880,Yug Viral Sukhanandi,,Male,School of AI & Future Technologies,AI & ML,UG,1st Year UG
+881,Rudra Prashant Vichare,,Male,School of AI & Future Technologies,AI & ML,UG,1st Year UG
+882,Tanishka Milind Patil,,Female,School of AI & Future Technologies,AI & ML,UG,1st Year UG
+883,Udaiyan Dubey,,Male,"School of Music, Sound & Cinematics",Music,UG,1st Year UG
+884,Ahir Niyant Nitin,,Male,School of AI & Future Technologies,AI & ML,UG,1st Year UG
+885,Daksh Atit Jariwala,,Male,School of AI & Future Technologies,AI & ML,UG,1st Year UG
+886,Harshal Rajput,,Male,"School of Music, Sound & Cinematics",Music,UG,1st Year UG
+887,Harsh Subhash Murkute,,Male,School of AI & Future Technologies,AI & ML,UG,1st Year UG
+888,Pratham Vilas Khandagale,,Male,School of AI & Future Technologies,AI & ML,UG,1st Year UG
+889,Daksh Rajesh Khandagale,,Male,School of AI & Future Technologies,AI & ML,UG,1st Year UG
+890,Bhavishya Sharma,,Male,School of AI & Future Technologies,AI & ML,UG,1st Year UG
+891,Gaurika Rai,,Female,School of AI & Future Technologies,AI & ML,UG,1st Year UG
+892,Harsh Janardan Dudhawade,,Male,School of AI & Future Technologies,AI & ML,UG,1st Year UG
+893,Vaishnavi Pooniwala,,Female,"School of Music, Sound & Cinematics",Music,UG,1st Year UG
+894,Nameet Vishal Jaisal,,Male,School of AI & Future Technologies,AI & ML,UG,1st Year UG
+895,Poonam Keshav Bodhale,,Female,School of AI & Future Technologies,AI & ML,UG,1st Year UG
+896,Penchala Shreya Naidu,,Female,School of AI & Future Technologies,AI & ML,UG,1st Year UG
+897,Sara Amar Koli,,Female,School of AI & Future Technologies,AI & ML,UG,1st Year UG
+898,Daksh Singh Jhala,,Male,School of AI & Future Technologies,AI & ML,UG,1st Year UG
+899,Suyash Deokate,,Male,School of AI & Future Technologies,AI & ML,UG,1st Year UG
+900,Maanya Srivastava,,Female,School of AI & Future Technologies,AI & ML,UG,1st Year UG
+901,Kunal Mallesh Chalwadi,,Male,School of AI & Future Technologies,AI & ML,UG,1st Year UG
+902,Joshua Udoka Eze,,Male,School of AI & Future Technologies,AI & ML,UG,1st Year UG
+903,Arnav Ajay Sinha,,Male,School of AI & Future Technologies,AI & ML,UG,1st Year UG
+904,Yash Venkatesh Perumandla,,Male,School of AI & Future Technologies,AI & ML,UG,1st Year UG
+905,Manasi Pawar,,Female,School of AI & Future Technologies,AI & ML,UG,1st Year UG
+906,Naik Mansi Shivaji,,Female,School of AI & Future Technologies,AI & ML,UG,1st Year UG
+907,Arushi Jayeshkumar Matkar,,Female,School of AI & Future Technologies,AI & ML,UG,1st Year UG
+908,Sudarshan Suresh Burud,,Male,School of AI & Future Technologies,AI & ML,UG,1st Year UG
+909,Ansh Ruhela,,Male,School of AI & Future Technologies,AI & ML,UG,1st Year UG
+910,Aaditya Raj Dhalwan,,Male,"School of Music, Sound & Cinematics",Music,UG,1st Year UG
+911,Mohd Sami Ahtramuddin Shaikh,,Male,School of AI & Future Technologies,AI & ML,UG,1st Year UG
+912,Md Talha,,Male,School of AI & Future Technologies,AI & ML,UG,1st Year UG
+913,Isheet Kavdia,,Male,School of AI & Future Technologies,AI & ML,UG,1st Year UG
+914,Saple Parth Santosh,,Male,School of AI & Future Technologies,AI & ML,UG,1st Year UG
+915,Subhrajit Bishwajit Chawly,,Male,School of AI & Future Technologies,AI & ML,UG,1st Year UG
+916,Praise Anurag Nirmal,,Male,"School of Music, Sound & Cinematics",Music,UG,1st Year UG
+917,Parth Kiran Pikale,,Male,School of AI & Future Technologies,AI & ML,UG,1st Year UG
+918,Mukne Parth Rakesh,,Male,School of AI & Future Technologies,AI & ML,UG,1st Year UG
+919,Mukne Yash Rakesh,,Male,School of AI & Future Technologies,AI & ML,UG,1st Year UG
+920,Mukne Vansh Rakesh,,Male,School of AI & Future Technologies,AI & ML,UG,1st Year UG
+921,Vedshruti Marathe,,Female,School of AI & Future Technologies,AI & ML,UG,1st Year UG
+922,Dhanush Arya Ravishankar Vemula,,Male,School of AI & Future Technologies,AI & ML,UG,1st Year UG
+923,Vinit Nitin Shelar,,Male,School of AI & Future Technologies,AI & ML,UG,1st Year UG
+924,Subhanksha Indresh Kumar Gupta,,Female,School of AI & Future Technologies,AI & ML,UG,1st Year UG
+925,Karne Nupur Manish,,Female,School of AI & Future Technologies,AI & ML,UG,1st Year UG
+926,Padullaparty Rithvik,,Male,School of AI & Future Technologies,AI & ML,UG,1st Year UG
+927,Lakshant Kolekar,,Male,School of AI & Future Technologies,AI & ML,UG,1st Year UG
