@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import { OFFICIAL_EVENTS, OfficialEvent, SubEvent, EventPodiumResult } from '@/lib/eventsData';
 
@@ -207,12 +208,36 @@ export default function EventResultsBlock({
                   {res.category}
                 </p>
                 <h4 className="font-display text-xl sm:text-2xl font-black uppercase text-white leading-snug">
-                  {res.participantName}
+                  {res.studentId ? (
+                    <Link
+                      href={`/athlete/${res.studentId}`}
+                      className="hover:text-[#D4AF37] transition-colors hover:underline inline-flex items-center gap-1.5 group"
+                    >
+                      <span>{res.participantName}</span>
+                      <span className="material-symbols-outlined text-sm opacity-50 group-hover:opacity-100 transition-opacity">
+                        open_in_new
+                      </span>
+                    </Link>
+                  ) : (
+                    res.participantName
+                  )}
                 </h4>
                 {res.partnerName && (
                   <p className="font-sans text-xs font-semibold text-white/80 mt-1 flex items-center gap-1.5">
                     <span className="text-[#D4AF37]">&</span>
-                    <span>{res.partnerName}</span>
+                    {res.partnerStudentId ? (
+                      <Link
+                        href={`/athlete/${res.partnerStudentId}`}
+                        className="hover:text-[#D4AF37] transition-colors hover:underline inline-flex items-center gap-1 group"
+                      >
+                        <span>{res.partnerName}</span>
+                        <span className="material-symbols-outlined text-xs opacity-50 group-hover:opacity-100 transition-opacity">
+                          open_in_new
+                        </span>
+                      </Link>
+                    ) : (
+                      <span>{res.partnerName}</span>
+                    )}
                   </p>
                 )}
               </div>

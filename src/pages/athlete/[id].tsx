@@ -4,535 +4,382 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import Layout from "@/components/Layout";
 import CinematicBackground from "@/components/cinema/CinematicBackground";
-import SectionHeading from "@/components/cinema/SectionHeading";
 import Reveal from "@/components/cinema/Reveal";
-import { getAthleteAnalytics } from "@/lib/analytics";
-import { getRankings, getMaleRankings, getFemaleRankings } from "@/lib/rankings";
-import { prisma } from "@/lib/prisma";
+import { getStudentProfile, StudentProfileData } from "@/lib/tournamentEngine";
 
 export async function getServerSideProps({ params }: any) {
   const { id } = params;
 
   try {
-    const analytics = await getAthleteAnalytics(id);
+    const profile = getStudentProfile(id);
 
-    if (!analytics) {
+    if (!profile) {
       return { notFound: true };
-    }
-
-    const [globalRankings, maleRankings, femaleRankings] = await Promise.all([
-      getRankings(),
-      getMaleRankings(),
-      getFemaleRankings()
-    ]);
-
-    const globalRank: string | number = globalRankings.find(a => a.id === id)?.rank || '-';
-    let categoryRank: string | number = '-';
-    if (analytics.student.gender === 'MALE') {
-      categoryRank = maleRankings.find(a => a.id === id)?.rank || '-';
-    } else if (analytics.student.gender === 'FEMALE') {
-      categoryRank = femaleRankings.find(a => a.id === id)?.rank || '-';
     }
 
     return {
       props: {
-        analytics: JSON.parse(JSON.stringify(analytics)),
-        globalRank,
-        categoryRank,
+        profile: JSON.parse(JSON.stringify(profile)),
       },
     };
   } catch (error) {
-    console.error("Failed to fetch athlete analytics:", error);
+    console.error("Failed to fetch student profile:", error);
     return { notFound: true };
   }
 }
 
-interface AthleteAnalytics {
-  student: {
-    id: string;
-    name: string;
-    rollNumber: string;
-    className: string;
-    house: string | null;
-    gender: string | null;
-    photoUrl: string | null;
-    school: { name: string; code: string; color: string | null } | null;
-    department: { name: string; code: string } | null;
-    sport: { name: string; icon: string | null } | null;
-  };
-  totalPoints: number;
-  eventsCount: number;
-  medals: { gold: number; silver: number; bronze: number };
-  podiums: number;
-  wins: number;
-  participationRate: number;
-  withdrawals: number;
-  chartData: Array<{
-    date: string;
-    points: number;
-    earned: number;
-    event: string;
-    position: number | null;
-  }>;
-  sportBreakdown: Array<{ name: string; points: number }>;
-  eventHistory: Array<{
-    eventName: string;
-    eventDate: string;
-    points: number;
-    position: number | null;
-    sport: string;
-  }>;
-  awards: Array<{
-    id: string;
-    name: string;
-    description: string | null;
-    year: number;
-    awardCategory: { name: string } | null;
-  }>;
-}
-
-export default function AthleteProfile({ analytics, globalRank, categoryRank }: { analytics: AthleteAnalytics, globalRank: number | string, categoryRank: number | string }) {
-  const { student, totalPoints, eventsCount, medals, podiums, wins, participationRate, withdrawals, chartData, sportBreakdown, eventHistory, awards } = analytics;
-
-  const getParticipationLabel = (rate: number) => {
-    if (rate >= 90) return { label: "ELITE PARTICIPATION", color: "#D4AF37" };
-    if (rate >= 75) return { label: "HIGH", color: "#3B82F6" };
-    if (rate >= 50) return { label: "MODERATE", color: "#F59E0B" };
-    return { label: "LOW", color: "#EF4444" };
-  };
-
-  const participation = getParticipationLabel(participationRate);
+export default function AthleteProfilePage({ profile }: { profile: StudentProfileData }) {
+  const { student, ranks, leaderStatus, pointsBreakdown, participationHistory, hasEvents } = profile;
 
   return (
-    <Layout title={`${student.name} | Athlete Profile — UAI Sports`}>
+    <Layout title={`${student.name} — Student Athlete Profile | UAI Sports`}>
       <Head>
         <meta name="theme-color" content="#0a0a0a" />
       </Head>
       <CinematicBackground tone="story" />
 
-      <div className="relative z-10 w-full min-h-screen pt-32 pb-24 px-5 md:px-10">
-        <div className="mx-auto max-w-[1400px]">
-          {/* Hero Section */}
-          <Reveal className="mb-16">
-            <div className="flex flex-col md:flex-row items-center gap-8">
-              <div className="relative">
-                <div className="h-32 w-32 shrink-0 overflow-hidden rounded-full border-2 border-[#D4AF37]/30">
-                  {student.photoUrl ? (
-                    <img
-                      src={student.photoUrl}
-                      alt={student.name}
-                      className="h-full w-full object-cover"
-                    />
-                  ) : (
-                    <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#333] to-[#111]">
-                      <span className="font-display text-4xl font-bold text-white/30">
-                        {student.name
-                          .split(" ")
-                          .map((n) => n[0])
-                          .join("")}
-                      </span>
-                    </div>
-                  )}
-                </div>
-                <div className="absolute -bottom-2 -right-2 rounded-full border-2 border-[#060606] bg-[#D4AF37] px-3 py-1 font-display text-sm font-bold text-black" title="Category Rank">
-                  #{categoryRank}
-                </div>
-              </div>
-
-              <div className="text-center md:text-left">
-                <p className="font-sans text-xs font-semibold uppercase tracking-[0.4em] text-[#D4AF37] mb-2">
-                  Athlete Performance Intelligence
-                </p>
-                <h1 className="font-display text-4xl md:text-6xl font-black uppercase text-white">
-                  {student.name}
-                </h1>
-                <div className="mt-2 flex flex-wrap items-center gap-3 justify-center md:justify-start">
-                  <span className="font-sans text-xs text-white/50">
-                    {student.rollNumber}
-                  </span>
-                  <span className="w-1 h-1 rounded-full bg-white/30" />
-                  <span className="font-sans text-xs text-white/50">
-                    {student.department?.name || student.className}
-                  </span>
-                  <span className="w-1 h-1 rounded-full bg-white/30" />
-                  <span className="font-sans text-xs text-white/50">
-                    {student.school?.name}
-                  </span>
-                  <span className="w-1 h-1 rounded-full bg-white/30" />
-                  <span className="font-sans text-xs text-white/50">
-                    {student.gender === "MALE" ? "Sportsman" : student.gender === "FEMALE" ? "Sportswoman" : "Athlete"}
-                  </span>
-                </div>
-              </div>
-            </div>
-          </Reveal>
-
-          {/* Stats Grid */}
-          <Reveal delay={0.2} className="mb-16">
-            <SectionHeading
-              kicker="Performance Overview"
-              title="Athlete Intelligence"
-              align="center"
-            />
-          </Reveal>
-
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-16">
-            <StatCard value={totalPoints} label="Total Points" accent />
-            <StatCard value={eventsCount} label="Events" />
-            <StatCard value={medals.gold} label="Gold Medals" />
-            <StatCard value={podiums} label="Podiums" />
+      <div className="relative z-10 w-full min-h-screen pt-28 pb-24 px-4 sm:px-6 md:px-10">
+        <div className="mx-auto max-w-[1200px]">
+          {/* Navigation Breadcrumb */}
+          <div className="flex items-center gap-2 text-xs font-sans text-white/50 uppercase tracking-widest mb-8">
+            <Link href="/athletes" className="hover:text-[#D4AF37] transition-colors flex items-center gap-1">
+              <span className="material-symbols-outlined text-sm">arrow_back</span>
+              <span>Athletes Roster</span>
+            </Link>
+            <span>/</span>
+            <Link href="/leaderboard" className="hover:text-[#D4AF37] transition-colors">
+              Leaderboard
+            </Link>
+            <span>/</span>
+            <span className="text-white/80 font-bold">{student.name}</span>
           </div>
 
-          {/* Participation Rate */}
-          <Reveal delay={0.3} className="mb-16">
-            <div className="rounded-2xl border border-white/10 bg-[#111]/60 p-5 sm:p-8 backdrop-blur-sm">
-              <h3 className="font-display text-sm font-bold uppercase text-white/40 mb-6 tracking-widest">
-                Participation Rate
-              </h3>
-              <div className="flex flex-col sm:flex-row items-center gap-4 sm:gap-6">
-                <div className="flex-1 w-full">
-                  <div className="relative h-6 w-full rounded-full bg-white/[0.05] overflow-hidden">
-                    <motion.div
-                      className="h-full rounded-full"
-                      style={{
-                        width: `${participationRate}%`,
-                        background: `linear-gradient(90deg, ${participation.color}, ${participation.color}80)`,
-                      }}
-                      initial={{ width: 0 }}
-                      animate={{ width: `${participationRate}%` }}
-                      transition={{ duration: 1.5, ease: "easeOut" }}
-                    />
+          {/* Hero Profile Card */}
+          <Reveal className="mb-10">
+            <div className="relative rounded-3xl border border-white/10 bg-[#0d0d10]/90 backdrop-blur-xl p-6 sm:p-8 md:p-10 shadow-2xl overflow-hidden">
+              {/* Golden Background Flare for Leaders */}
+              {leaderStatus.isLeader && (
+                <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-bl from-[#D4AF37]/15 via-transparent to-transparent pointer-events-none rounded-full blur-3xl" />
+              )}
+
+              <div className="relative z-10 flex flex-col md:flex-row items-center md:items-start gap-6 sm:gap-8 text-center md:text-left">
+                {/* Avatar */}
+                <div className="relative shrink-0">
+                  <div className={`h-28 w-28 sm:h-32 sm:w-32 rounded-3xl overflow-hidden border-2 ${leaderStatus.isOverallLeader ? 'border-[#D4AF37] ring-4 ring-[#D4AF37]/30 shadow-[0_0_30px_rgba(212,175,55,0.4)]' : 'border-white/20'} bg-[#1a1a24] flex items-center justify-center`}>
+                    {student.photoUrl ? (
+                      <img src={student.photoUrl} alt={student.name} className="h-full w-full object-cover" />
+                    ) : (
+                      <span className="font-display text-4xl sm:text-5xl font-black text-white/30">
+                        {student.name.split(" ").map((n) => n[0]).join("")}
+                      </span>
+                    )}
                   </div>
-                  <div className="mt-3 flex justify-between">
-                    <span className="font-sans text-xs text-white/40">0%</span>
-                    <span className="font-sans text-xs text-white/40">50%</span>
-                    <span className="font-sans text-xs text-white/40">100%</span>
+                  {leaderStatus.isOverallLeader ? (
+                    <span className="absolute -bottom-2.5 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full bg-[#D4AF37] text-black text-[10px] font-black uppercase tracking-widest shadow-lg whitespace-nowrap">
+                      👑 LEADER
+                    </span>
+                  ) : leaderStatus.isGenderLeader ? (
+                    <span className="absolute -bottom-2.5 left-1/2 -translate-x-1/2 px-2.5 py-0.5 rounded-full bg-slate-200 text-black text-[9px] font-black uppercase tracking-widest whitespace-nowrap">
+                      TOP GENDER
+                    </span>
+                  ) : null}
+                </div>
+
+                {/* Main Information */}
+                <div className="flex-1 min-w-0">
+                  <div className="flex flex-wrap items-center justify-center md:justify-start gap-2 mb-2">
+                    <span className="font-mono text-xs px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-white/70">
+                      {student.rollNumber}
+                    </span>
+                    <span
+                      className={`px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider ${
+                        student.gender === "MALE"
+                          ? "bg-blue-500/10 text-blue-400 border border-blue-500/20"
+                          : "bg-pink-500/10 text-pink-400 border border-pink-500/20"
+                      }`}
+                    >
+                      {student.gender === "MALE" ? "Sportsman" : "Sportswoman"}
+                    </span>
+                    <span className="px-2.5 py-1 rounded-md bg-[#D4AF37]/10 border border-[#D4AF37]/25 text-[#D4AF37] text-[10px] font-bold uppercase tracking-wider">
+                      {student.house || "Phoenix House"}
+                    </span>
                   </div>
-                </div>
-                <div className="text-center">
-                  <span
-                    className="font-display text-3xl font-bold"
-                    style={{ color: participation.color }}
-                  >
-                    {participationRate}%
-                  </span>
-                  <p
-                    className="font-sans text-xs uppercase tracking-widest mt-1"
-                    style={{ color: participation.color }}
-                  >
-                    {participation.label}
-                  </p>
-                </div>
-              </div>
-              <div className="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 text-center">
-                <div>
-                  <span className="font-display text-xl font-bold text-white">
-                    {eventsCount}
-                  </span>
-                  <p className="font-sans text-[10px] uppercase tracking-widest text-white/40">
-                    Events Participated
-                  </p>
-                </div>
-                <div>
-                  <span className="font-display text-xl font-bold text-white">
-                    {eventsCount - withdrawals}
-                  </span>
-                  <p className="font-sans text-[10px] uppercase tracking-widest text-white/40">
-                    Completed
-                  </p>
-                </div>
-                <div>
-                  <span className="font-display text-xl font-bold text-white">
-                    {withdrawals}
-                  </span>
-                  <p className="font-sans text-[10px] uppercase tracking-widest text-white/40">
-                    Withdrawals
-                  </p>
-                </div>
-                <div>
-                  <span className="font-display text-xl font-bold text-[#D4AF37]">
-                    {wins}
-                  </span>
-                  <p className="font-sans text-[10px] uppercase tracking-widest text-white/40">
-                    Wins
-                  </p>
-                </div>
-              </div>
-            </div>
-          </Reveal>
 
-          {/* Performance Grid: Chart + Sport Breakdown */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 mb-16">
-            {/* Points Over Time Chart */}
-            <Reveal>
-              <div className="rounded-2xl border border-white/10 bg-[#111]/60 p-5 sm:p-6 md:p-8 backdrop-blur-sm">
-                <h3 className="font-display text-sm font-bold uppercase text-white/40 mb-6 tracking-widest">
-                  Points Over Time
-                </h3>
-                <div className="h-64 overflow-hidden">
-                  {chartData.length > 0 ? (
-                    <LineChart data={chartData} />
-                  ) : (
-                    <div className="flex h-full items-center justify-center text-white/30">
-                      No data available
-                    </div>
-                  )}
-                </div>
-              </div>
-            </Reveal>
+                  <h1 className="font-display text-3xl sm:text-5xl font-black uppercase text-white tracking-tight">
+                    {student.name}
+                  </h1>
 
-            {/* Sport Breakdown */}
-            <Reveal delay={0.2}>
-              <div className="rounded-2xl border border-white/10 bg-[#111]/60 p-5 sm:p-6 md:p-8 backdrop-blur-sm">
-                <h3 className="font-display text-sm font-bold uppercase text-white/40 mb-6 tracking-widest">
-                  Sport Breakdown
-                </h3>
-                <div className="space-y-4">
-                  {sportBreakdown.map((sport, i) => (
-                    <div key={sport.name} className="flex items-center gap-3 sm:gap-4">
-                      <span className="font-display text-sm font-bold text-white/40 w-5 sm:w-6 shrink-0">
-                        {i + 1}
-                      </span>
-                      <span className="font-sans text-xs sm:text-sm font-medium text-white min-w-[80px] sm:min-w-[120px] truncate">
-                        {sport.name}
-                      </span>
-                      <div className="flex-1 h-2 rounded-full bg-white/[0.05] overflow-hidden">
-                        <motion.div
-                          className="h-full rounded-full bg-[#D4AF37]"
-                          initial={{ width: 0 }}
-                          animate={{
-                            width: `${(sport.points / totalPoints) * 100}%`,
-                          }}
-                          transition={{ duration: 1, delay: i * 0.1 }}
-                        />
-                      </div>
-                      <span className="font-display text-xs sm:text-sm font-bold text-[#D4AF37] w-12 sm:w-16 text-right shrink-0">
-                        {sport.points}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </Reveal>
-          </div>
+                  <p className="mt-2 font-sans text-xs sm:text-sm text-white/60">
+                    <strong className="text-white">{student.school.name}</strong> • {student.year} • {student.department || student.program}
+                  </p>
 
-          {/* Event History */}
-          <Reveal delay={0.4}>
-            <SectionHeading
-              kicker="Event History"
-              title="Performance Timeline"
-              sub="Every competition, every result, every point earned."
-            />
-          </Reveal>
-
-          <div className="mt-12 space-y-4">
-            {eventHistory.map((entry, i) => (
-              <Reveal key={`${entry.eventName}-${i}`} delay={i * 0.05}>
-                <div className="relative rounded-xl border border-white/[0.04] bg-[#111]/40 p-4 md:p-6 group hover:border-white/[0.1] hover:bg-[#111] transition-all">
-                  <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-                    <div className="flex items-center gap-4">
-                      <div
-                        className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full font-display text-lg font-black ${
-                          entry.position === 1
-                            ? "bg-[#D4AF37] text-black"
-                            : entry.position === 2
-                            ? "bg-[#C0C0C0] text-black"
-                            : entry.position === 3
-                            ? "bg-[#CD7F32] text-black"
-                            : "bg-white/10 text-white/40"
-                        }`}
-                      >
-                        {entry.position || "?"}
-                      </div>
+                  {/* Leader Spotlight Banner */}
+                  {leaderStatus.autoGeneratedHeadline && (
+                    <div className="mt-4 p-3.5 rounded-xl bg-gradient-to-r from-[#D4AF37]/20 via-[#1f1a0e] to-transparent border border-[#D4AF37]/40 flex items-start gap-2.5 text-left">
+                      <span className="text-xl shrink-0">👑</span>
                       <div>
-                        <h4 className="font-display text-lg font-bold uppercase text-white">
-                          {entry.eventName}
-                        </h4>
-                        <p className="font-sans text-xs text-white/40">
-                          {new Date(entry.eventDate).toLocaleDateString(undefined, {
-                            year: "numeric",
-                            month: "long",
-                            day: "numeric",
-                          })}
+                        <span className="block font-sans text-[10px] uppercase font-black tracking-widest text-[#D4AF37]">
+                          Championship Leader Status
+                        </span>
+                        <p className="font-sans text-xs sm:text-sm font-semibold text-white/95 mt-0.5 leading-snug">
+                          {leaderStatus.autoGeneratedHeadline}
                         </p>
                       </div>
                     </div>
-
-                    <div className="flex items-center gap-6">
-                      <div className="text-center">
-                        <span className="font-display text-xl font-bold text-[#D4AF37]">
-                          +{entry.points}
-                        </span>
-                        <p className="font-sans text-[10px] uppercase tracking-widest text-white/40">
-                          Points
-                        </p>
-                      </div>
-                      <div className="text-center">
-                        <span className="font-sans text-xs uppercase tracking-widest text-white/40">
-                          {entry.sport}
-                        </span>
-                      </div>
-                    </div>
-                  </div>
+                  )}
                 </div>
-              </Reveal>
-            ))}
-
-            {eventHistory.length === 0 && (
-              <div className="text-center py-20 text-white/30 font-sans text-sm uppercase tracking-widest">
-                No event history available for this season.
               </div>
-            )}
+
+              {/* 3-Tier Standing Ranks Bar (Step 3: Overall, Gender, Batch Views) */}
+              <div className="mt-8 pt-6 border-t border-white/10 grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
+                {/* 1. Overall Rank */}
+                <div className="bg-black/40 border border-white/10 rounded-2xl p-4 text-center">
+                  <span className="font-sans text-[10px] uppercase tracking-widest text-white/40 block mb-1">
+                    University Overall Rank
+                  </span>
+                  <div className="flex items-center justify-center gap-1.5">
+                    {ranks.overall === 1 && <span className="text-lg">👑</span>}
+                    <span className={`font-display text-2xl sm:text-3xl font-black ${ranks.overall === 1 ? 'text-[#D4AF37]' : 'text-white'}`}>
+                      #{ranks.overall}
+                    </span>
+                  </div>
+                  <span className="font-sans text-[10px] text-white/40 block mt-0.5">
+                    out of 927 campus students
+                  </span>
+                </div>
+
+                {/* 2. Gender Category Rank */}
+                <div className="bg-black/40 border border-white/10 rounded-2xl p-4 text-center">
+                  <span className="font-sans text-[10px] uppercase tracking-widest text-white/40 block mb-1">
+                    {student.gender === 'MALE' ? "Men's Category Rank" : "Women's Category Rank"}
+                  </span>
+                  <div className="flex items-center justify-center gap-1.5">
+                    {ranks.gender === 1 && <span className="text-lg">🥇</span>}
+                    <span className={`font-display text-2xl sm:text-3xl font-black ${ranks.gender === 1 ? 'text-[#D4AF37]' : 'text-white'}`}>
+                      #{ranks.gender}
+                    </span>
+                  </div>
+                  <span className="font-sans text-[10px] text-white/40 block mt-0.5">
+                    out of {ranks.genderTotal} {student.gender === 'MALE' ? 'sportsmen' : 'sportswomen'}
+                  </span>
+                </div>
+
+                {/* 3. Batch / School Rank */}
+                <div className="bg-black/40 border border-white/10 rounded-2xl p-4 text-center">
+                  <span className="font-sans text-[10px] uppercase tracking-widest text-white/40 block mb-1">
+                    Batch / School Rank
+                  </span>
+                  <div className="flex items-center justify-center gap-1.5">
+                    {ranks.batch === 1 && <span className="text-lg">🏆</span>}
+                    <span className={`font-display text-2xl sm:text-3xl font-black ${ranks.batch === 1 ? 'text-[#D4AF37]' : 'text-white'}`}>
+                      #{ranks.batch}
+                    </span>
+                  </div>
+                  <span className="font-sans text-[10px] text-white/40 block mt-0.5">
+                    in {student.school.short} ({ranks.batchTotal})
+                  </span>
+                </div>
+              </div>
+            </div>
+          </Reveal>
+
+          {/* Quick Stats: Points & Medals */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-10">
+            <div className="rounded-2xl border border-white/10 bg-[#0c0c0e]/80 p-5 text-center">
+              <span className="block font-display text-3xl sm:text-4xl font-black text-[#D4AF37]">
+                {student.totalPoints}
+              </span>
+              <span className="font-sans text-[10px] uppercase tracking-widest text-white/40">Total Points</span>
+            </div>
+            <div className="rounded-2xl border border-white/10 bg-[#0c0c0e]/80 p-5 text-center">
+              <span className="block font-display text-3xl sm:text-4xl font-bold text-white">
+                {student.eventsCount}
+              </span>
+              <span className="font-sans text-[10px] uppercase tracking-widest text-white/40">Events Participated</span>
+            </div>
+            <div className="rounded-2xl border border-white/10 bg-[#0c0c0e]/80 p-5 text-center">
+              <div className="flex items-center justify-center gap-1.5 font-display text-2xl sm:text-3xl font-black text-[#D4AF37]">
+                <span>🥇</span>
+                <span>{student.medals.gold}</span>
+              </div>
+              <span className="font-sans text-[10px] uppercase tracking-widest text-[#D4AF37]/70">Gold Medals</span>
+            </div>
+            <div className="rounded-2xl border border-white/10 bg-[#0c0c0e]/80 p-5 text-center">
+              <div className="flex items-center justify-center gap-2 font-display text-xl sm:text-2xl font-bold text-white">
+                <span className="text-slate-200">🥈{student.medals.silver}</span>
+                <span className="text-amber-600">🥉{student.medals.bronze}</span>
+              </div>
+              <span className="font-sans text-[10px] uppercase tracking-widest text-white/40">Podium Medals</span>
+            </div>
           </div>
 
-          {/* Awards */}
-          {awards && awards.length > 0 && (
-            <Reveal delay={0.5} className="mt-16">
-              <SectionHeading
-                kicker="Awards"
-                title="Recognition"
-                sub="Honors and achievements earned."
-              />
-              <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-6">
-                {awards.map((award) => (
-                  <div
-                    key={award.id}
-                    className="rounded-2xl border border-[#D4AF37]/20 bg-[#D4AF37]/5 p-6"
-                  >
-                    <h3 className="font-display text-xl font-bold uppercase text-[#D4AF37]">
-                      {award.name}
-                    </h3>
-                    {award.awardCategory && (
-                      <p className="font-sans text-xs uppercase tracking-widest text-white/40 mt-1">
-                        {award.awardCategory.name}
-                      </p>
-                    )}
-                    {award.description && (
-                      <p className="font-sans text-sm text-white/60 mt-2">
-                        {award.description}
-                      </p>
-                    )}
-                  </div>
-                ))}
+          {/* "How They Got Here" Points Breakdown (Step 3 Requirement) */}
+          <Reveal className="mb-10">
+            <div className="rounded-3xl border border-[#D4AF37]/30 bg-gradient-to-br from-[#12110c] via-[#0c0c0e] to-black p-6 sm:p-8 backdrop-blur-md shadow-2xl">
+              <div className="flex items-center gap-2.5 mb-4">
+                <span className="material-symbols-outlined text-[#D4AF37] text-xl">calculate</span>
+                <div>
+                  <h3 className="font-display text-lg sm:text-xl font-bold uppercase text-white">
+                    How They Got Here — Points Breakdown
+                  </h3>
+                  <p className="font-sans text-xs text-white/50">
+                    Transparent mathematical audit tracing all cumulative points back to verified event results.
+                  </p>
+                </div>
               </div>
-            </Reveal>
-          )}
+
+              {pointsBreakdown.items.length > 0 ? (
+                <div className="space-y-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                    {pointsBreakdown.items.map((item, idx) => (
+                      <div
+                        key={idx}
+                        className="p-3.5 rounded-xl bg-black/50 border border-white/10 flex items-center justify-between"
+                      >
+                        <div className="min-w-0 pr-2">
+                          <span className="font-display text-xs font-bold uppercase text-white block truncate">
+                            {item.eventTitle}
+                          </span>
+                          <span className="font-sans text-[10px] text-white/50 block">
+                            {item.note || item.positionText}
+                          </span>
+                        </div>
+                        <span className="px-2.5 py-1 rounded-md bg-[#D4AF37]/20 border border-[#D4AF37]/40 text-[#D4AF37] font-display text-sm font-black shrink-0">
+                          +{item.pointsAwarded} PTS
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Equation Bar */}
+                  <div className="mt-4 p-4 rounded-xl bg-black/60 border border-white/10 font-mono text-xs text-[#D4AF37] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <span className="text-white/70">Formula Equation:</span>
+                    <span className="font-bold">{pointsBreakdown.equationText}</span>
+                  </div>
+                </div>
+              ) : (
+                <div className="py-6 text-center text-white/40 font-sans text-xs uppercase tracking-widest bg-black/40 rounded-xl border border-white/5">
+                  No competitive points recorded yet. Points scheme: 1st = 5 PTS, 2nd = 3 PTS, 3rd = 1 PT.
+                </div>
+              )}
+            </div>
+          </Reveal>
+
+          {/* Full Participation History Table (Step 3 Requirement) */}
+          <Reveal>
+            <div className="rounded-3xl border border-white/10 bg-[#0c0c0e]/90 backdrop-blur-md overflow-hidden shadow-2xl">
+              <div className="flex items-center justify-between px-6 py-5 border-b border-white/10 bg-black/40">
+                <div className="flex items-center gap-3">
+                  <span className="material-symbols-outlined text-[#D4AF37]">history</span>
+                  <div>
+                    <h3 className="font-display text-lg sm:text-xl font-bold uppercase text-white">
+                      Participation History
+                    </h3>
+                    <p className="font-sans text-xs text-white/40">
+                      Every tournament, sub-event, match outcome, and point earned.
+                    </p>
+                  </div>
+                </div>
+                <Link
+                  href="/events"
+                  className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/5 hover:bg-white/10 text-white/70 hover:text-white text-xs font-sans font-bold uppercase tracking-wider transition-colors border border-white/10"
+                >
+                  <span>All Events</span>
+                  <span className="material-symbols-outlined text-sm">arrow_forward</span>
+                </Link>
+              </div>
+
+              {hasEvents ? (
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left border-collapse">
+                    <thead>
+                      <tr className="border-b border-white/10 bg-black/50 font-sans text-[10px] uppercase tracking-widest text-white/40 font-bold">
+                        <th className="py-3.5 px-6">Event / Sub-Event</th>
+                        <th className="py-3.5 px-6">Sport</th>
+                        <th className="py-3.5 px-6">Date & Venue</th>
+                        <th className="py-3.5 px-6 text-center">Result</th>
+                        <th className="py-3.5 px-6 text-center">Medal</th>
+                        <th className="py-3.5 px-6 text-center">Points</th>
+                        <th className="py-3.5 px-6 text-right">Event Link</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-white/5 font-sans text-xs">
+                      {participationHistory.map((item, idx) => (
+                        <tr key={idx} className="hover:bg-white/[0.03] transition-colors">
+                          <td className="py-4 px-6">
+                            <span className="font-display text-sm font-bold uppercase text-white block">
+                              {item.eventName}
+                            </span>
+                            <span className="font-sans text-[10px] text-white/40 block mt-0.5">
+                              {item.note}
+                            </span>
+                          </td>
+                          <td className="py-4 px-6 text-white/70">
+                            {item.sport}
+                          </td>
+                          <td className="py-4 px-6 text-white/50 text-[11px]">
+                            <div>{item.date}</div>
+                            <div className="text-white/30 text-[10px]">{item.venue}</div>
+                          </td>
+                          <td className="py-4 px-6 text-center">
+                            <span
+                              className={`px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${
+                                item.points > 0
+                                  ? 'bg-[#D4AF37]/15 text-[#D4AF37] border border-[#D4AF37]/30'
+                                  : 'bg-white/5 text-white/50 border border-white/10'
+                              }`}
+                            >
+                              {item.result}
+                            </span>
+                          </td>
+                          <td className="py-4 px-6 text-center font-display text-sm">
+                            {item.medal === 'GOLD' && <span title="Gold Medal">🥇 GOLD</span>}
+                            {item.medal === 'SILVER' && <span title="Silver Medal">🥈 SILVER</span>}
+                            {item.medal === 'BRONZE' && <span title="Bronze Medal">🥉 BRONZE</span>}
+                            {item.medal === 'NONE' && <span className="text-white/20">—</span>}
+                          </td>
+                          <td className="py-4 px-6 text-center font-display text-base font-bold text-[#D4AF37]">
+                            {item.points > 0 ? `+${item.points} PTS` : '0 PTS'}
+                          </td>
+                          <td className="py-4 px-6 text-right">
+                            <Link
+                              href={item.eventLink}
+                              className="inline-flex items-center gap-1 text-[11px] text-[#D4AF37] hover:underline font-bold uppercase tracking-wider"
+                            >
+                              <span>View Draw</span>
+                              <span className="material-symbols-outlined text-sm">arrow_forward</span>
+                            </Link>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              ) : (
+                /* Step 3: Students with no participation show "No events yet" */
+                <div className="py-20 px-6 text-center">
+                  <span className="material-symbols-outlined text-4xl text-white/20 mb-3 block">event_busy</span>
+                  <h4 className="font-display text-lg font-bold uppercase text-white/70">
+                    No Events Yet
+                  </h4>
+                  <p className="mt-1 font-sans text-xs text-white/40 max-w-md mx-auto">
+                    {student.name} is verified on the active UAI campus roster and eligible to participate in upcoming tournaments.
+                  </p>
+                  <div className="mt-6">
+                    <Link
+                      href="/events"
+                      className="px-5 py-2.5 rounded-full bg-[#D4AF37]/10 hover:bg-[#D4AF37]/20 border border-[#D4AF37]/30 text-[#D4AF37] text-xs font-sans font-bold uppercase tracking-wider transition-colors inline-flex items-center gap-2"
+                    >
+                      <span className="material-symbols-outlined text-sm">stadium</span>
+                      <span>Browse Upcoming Events</span>
+                    </Link>
+                  </div>
+                </div>
+              )}
+            </div>
+          </Reveal>
         </div>
       </div>
     </Layout>
-  );
-}
-
-function StatCard({ value, label, accent = false }: { value: number; label: string; accent?: boolean }) {
-  return (
-    <div className="flex flex-col items-center justify-center text-center rounded-2xl border border-white/[0.06] bg-white/[0.02] px-6 py-8">
-      <span
-        className={`font-display text-4xl font-bold tabular-nums ${
-          accent ? "text-[#D4AF37] drop-shadow-[0_0_15px_rgba(212,175,55,0.3)]" : "text-white"
-        }`}
-      >
-        {value}
-      </span>
-      <span className="mt-3 font-sans text-[10px] font-semibold uppercase tracking-[0.3em] text-white/40">
-        {label}
-      </span>
-    </div>
-  );
-}
-
-// Simple SVG Line Chart
-function LineChart({ data }: { data: Array<{ date: string; points: number }> }) {
-  const maxPoints = Math.max(...data.map((d) => d.points), 1);
-  const chartHeight = 200;
-  const chartWidth = 500;
-  const padding = 34;
-
-  const points = data.map((d, i) => {
-    const x = padding + (i / Math.max(data.length - 1, 1)) * (chartWidth - padding * 2);
-    const y = chartHeight - (d.points / maxPoints) * (chartHeight - padding * 2);
-    return { x, y };
-  });
-
-  const pathD = points
-    .map((p, i) => `${i === 0 ? "M" : "L"} ${p.x} ${p.y}`)
-    .join(" ");
-
-  return (
-    <svg
-      width="100%"
-      height={chartHeight}
-      viewBox={`0 0 ${chartWidth} ${chartHeight}`}
-      className="overflow-hidden w-full h-full"
-    >
-      {/* Grid lines */}
-      {[0, 25, 50, 75, 100].map((pct) => (
-        <line
-          key={pct}
-          x1={padding}
-          y1={chartHeight - padding - (pct / 100) * (chartHeight - padding * 2)}
-          x2={chartWidth - padding}
-          y2={chartHeight - padding - (pct / 100) * (chartHeight - padding * 2)}
-          stroke="rgba(255,255,255,0.05)"
-          strokeWidth="1"
-        />
-      ))}
-
-      {/* Line */}
-      <motion.path
-        d={pathD}
-        fill="none"
-        stroke="#D4AF37"
-        strokeWidth="2"
-        initial={{ pathLength: 0 }}
-        animate={{ pathLength: 1 }}
-        transition={{ duration: 1.5, ease: "easeOut" }}
-      />
-
-      {/* Points */}
-      {points.map((p, i) => (
-        <motion.circle
-          key={i}
-          cx={p.x}
-          cy={p.y}
-          r="4"
-          fill="#D4AF37"
-          initial={{ opacity: 0, scale: 0 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ delay: 0.5 + i * 0.05 }}
-        />
-      ))}
-
-      {/* Y-axis labels */}
-      {[0, 25, 50, 75, 100].map((pct) => {
-        const val = Math.round((pct / 100) * maxPoints);
-        return (
-          <text
-            key={pct}
-            x={padding - 8}
-            y={chartHeight - padding - (pct / 100) * (chartHeight - padding * 2) + 4}
-            className="fill-white/30 font-sans text-[10px]"
-            textAnchor="end"
-          >
-            {val}
-          </text>
-        );
-      })}
-
-      {/* X-axis labels */}
-      {data.map((d, i) => {
-        const x = padding + (i / Math.max(data.length - 1, 1)) * (chartWidth - padding * 2);
-        return (
-          <text
-            key={i}
-            x={x}
-            y={chartHeight - padding + 15}
-            className="fill-white/30 font-sans text-[10px]"
-            textAnchor="middle"
-          >
-            {d.date}
-          </text>
-        );
-      })}
-    </svg>
   );
 }

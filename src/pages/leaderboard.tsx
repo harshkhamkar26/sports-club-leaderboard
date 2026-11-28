@@ -273,68 +273,74 @@ function PodiumCard({ athlete, rank, delay }: { athlete: any, rank: number, dela
       initial={{ opacity: 0, y: 40 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.8, delay, type: 'spring', damping: 20 }}
-      className={`relative w-full rounded-3xl overflow-hidden border bg-[#111] group flex flex-col justify-end ${heightClass} ${rankBorder} ${glowClass}`}
+      className="w-full"
     >
-      {/* Crown / Top Badge */}
-      {isFirst && (
-        <div className="absolute top-4 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#D4AF37] text-black font-sans text-[10px] font-black tracking-widest uppercase shadow-[0_0_20px_rgba(212,175,55,0.7)]">
-          <span>👑</span> CURRENT LEADER
-        </div>
-      )}
-      {isSecond && (
-        <div className="absolute top-4 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-200 text-black font-sans text-[9px] font-black tracking-widest uppercase">
-          <span>🥈</span> 2ND OVERALL
-        </div>
-      )}
-      {isThird && (
-        <div className="absolute top-4 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-600 text-white font-sans text-[9px] font-black tracking-widest uppercase">
-          <span>🥉</span> 3RD OVERALL
-        </div>
-      )}
-
-      {/* Background Image */}
-      <div className="absolute inset-0 pointer-events-none">
-        <img 
-          src={athlete.photoUrl || `https://images.unsplash.com/photo-${isFirst ? '1552674605-db6ffd4facb5' : isSecond ? '1519861531473-9200262188bf' : '1546519638-68e109498ffc'}?q=80&w=800&auto=format&fit=crop`} 
-          alt={athlete.name}
-          className="w-full h-full object-cover object-top opacity-50 grayscale mix-blend-luminosity group-hover:grayscale-0 group-hover:opacity-80 transition-all duration-700"
-        />
-        <div className={`absolute inset-0 bg-gradient-to-t from-black via-black/80 to-transparent`} />
-      </div>
-
-      <div className="relative z-10 p-5 sm:p-6 flex flex-col items-center text-center">
-        <span className={`font-display text-4xl sm:text-5xl md:text-7xl font-black ${rankColor} drop-shadow-lg mb-1 sm:mb-2`}>
-          {rank}
-        </span>
-        <h3 className="font-display text-xl sm:text-2xl font-bold uppercase text-white tracking-wide mb-1">
-          {athlete.name}
-        </h3>
-        <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.2em] text-white/50 mb-2">
-          {athlete.className} • {athlete.school?.name?.replace('School of ', '')}
-        </p>
-
-        {/* Recent Award on Podium Card */}
-        {athlete.recentAwards && athlete.recentAwards.length > 0 && (
-          <span className="mb-3 px-2.5 py-0.5 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37]/30 text-[#D4AF37] font-sans text-[9px] font-bold uppercase tracking-wider truncate max-w-full">
-            🏆 {athlete.recentAwards[0]}
-          </span>
+      <Link
+        href={`/athlete/${athlete.id}`}
+        className={`relative w-full rounded-3xl overflow-hidden border bg-[#111] group flex flex-col justify-end cursor-pointer block transition-transform duration-300 hover:scale-[1.02] ${heightClass} ${rankBorder} ${glowClass}`}
+      >
+        {/* Crown / Top Badge */}
+        {isFirst && (
+          <div className="absolute top-4 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#D4AF37] text-black font-sans text-[10px] font-black tracking-widest uppercase shadow-[0_0_20px_rgba(212,175,55,0.7)]">
+            <span>👑</span> CURRENT LEADER
+          </div>
+        )}
+        {isSecond && (
+          <div className="absolute top-4 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-200 text-black font-sans text-[9px] font-black tracking-widest uppercase">
+            <span>🥈</span> 2ND OVERALL
+          </div>
+        )}
+        {isThird && (
+          <div className="absolute top-4 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-600 text-white font-sans text-[9px] font-black tracking-widest uppercase">
+            <span>🥉</span> 3RD OVERALL
+          </div>
         )}
 
-        <div className="w-full grid grid-cols-2 gap-2 border-t border-white/10 pt-4">
-          <div>
-            <div className={`font-display text-xl sm:text-2xl font-black ${isFirst ? 'text-[#D4AF37]' : 'text-white'}`}>{athlete.totalPoints}</div>
-            <div className="font-sans text-[9px] uppercase tracking-widest text-white/40">Points</div>
-          </div>
-          <div>
-            <div className="font-display text-xl sm:text-2xl font-bold text-white">{athlete.eventsCount || 1}</div>
-            <div className="font-sans text-[9px] uppercase tracking-widest text-white/40">Events</div>
+        {/* Background Image */}
+        <div className="absolute inset-0 pointer-events-none">
+          <img 
+            src={athlete.photoUrl || `https://images.unsplash.com/photo-${isFirst ? '1552674605-db6ffd4facb5' : isSecond ? '1519861531473-9200262188bf' : '1546519638-68e109498ffc'}?q=80&w=800&auto=format&fit=crop`} 
+            alt={athlete.name}
+            className="w-full h-full object-cover object-top opacity-50 grayscale mix-blend-luminosity group-hover:grayscale-0 group-hover:opacity-80 transition-all duration-700"
+          />
+          <div className={`absolute inset-0 bg-gradient-to-t from-black via-black/80 to-transparent`} />
+        </div>
+
+        <div className="relative z-10 p-5 sm:p-6 flex flex-col items-center text-center">
+          <span className={`font-display text-4xl sm:text-5xl md:text-7xl font-black ${rankColor} drop-shadow-lg mb-1 sm:mb-2`}>
+            {rank}
+          </span>
+          <h3 className="font-display text-xl sm:text-2xl font-bold uppercase text-white tracking-wide mb-1 group-hover:text-[#D4AF37] transition-colors flex items-center gap-1.5">
+            <span>{athlete.name}</span>
+            <span className="material-symbols-outlined text-sm opacity-0 group-hover:opacity-100 transition-opacity">open_in_new</span>
+          </h3>
+          <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.2em] text-white/50 mb-2">
+            {athlete.className} • {athlete.school?.name?.replace('School of ', '')}
+          </p>
+
+          {/* Recent Award on Podium Card */}
+          {athlete.recentAwards && athlete.recentAwards.length > 0 && (
+            <span className="mb-3 px-2.5 py-0.5 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37]/30 text-[#D4AF37] font-sans text-[9px] font-bold uppercase tracking-wider truncate max-w-full">
+              🏆 {athlete.recentAwards[0]}
+            </span>
+          )}
+
+          <div className="w-full grid grid-cols-2 gap-2 border-t border-white/10 pt-4">
+            <div>
+              <div className={`font-display text-xl sm:text-2xl font-black ${isFirst ? 'text-[#D4AF37]' : 'text-white'}`}>{athlete.totalPoints}</div>
+              <div className="font-sans text-[9px] uppercase tracking-widest text-white/40">Points</div>
+            </div>
+            <div>
+              <div className="font-display text-xl sm:text-2xl font-bold text-white">{athlete.eventsCount || 1}</div>
+              <div className="font-sans text-[9px] uppercase tracking-widest text-white/40">Events</div>
+            </div>
           </div>
         </div>
-      </div>
-      
-      {isFirst && (
-        <div className="absolute top-0 inset-x-0 h-32 bg-gradient-to-b from-[#D4AF37]/20 to-transparent pointer-events-none mix-blend-overlay" />
-      )}
+        
+        {isFirst && (
+          <div className="absolute top-0 inset-x-0 h-32 bg-gradient-to-b from-[#D4AF37]/20 to-transparent pointer-events-none mix-blend-overlay" />
+        )}
+      </Link>
     </motion.div>
   );
 }
