@@ -1,5 +1,29 @@
-const studentsData = require('../data/students.json');
-const eventRecordsData = require('../data/event_records.json');
+let studentsData: any;
+let eventRecordsData: any;
+
+try {
+  studentsData = require('../data/students.json');
+} catch {
+  try {
+    const fs = require('fs');
+    const path = require('path');
+    studentsData = JSON.parse(fs.readFileSync(path.resolve(process.cwd(), 'src/data/students.json'), 'utf-8'));
+  } catch {
+    studentsData = [];
+  }
+}
+
+try {
+  eventRecordsData = require('../data/event_records.json');
+} catch {
+  try {
+    const fs = require('fs');
+    const path = require('path');
+    eventRecordsData = JSON.parse(fs.readFileSync(path.resolve(process.cwd(), 'src/data/event_records.json'), 'utf-8'));
+  } catch {
+    eventRecordsData = { events: [] };
+  }
+}
 
 export interface StudentMaster {
   id: string;
