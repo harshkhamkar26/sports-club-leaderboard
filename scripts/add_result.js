@@ -1,87 +1,79 @@
 #!/usr/bin/env node
 
 /**
- * UAI Sports Club — Result Recorder & Synchronizer
- * 
+ * UAI Sports Club — Automated Result Synchronizer
+ * Single command to add or update tournament results with:
+ *   - Main Event and Sub-Event grouping
+ *   - 1st to 4th placement matching (10, 7, 5, 3 PTS)
+ *   - Participant list recording (+1 PT participation credit)
+ *   - Strict student ID verification against master records
+ *   - Reading point values dynamically from src/config/scoringConfig.json
+ *
  * Usage:
- *   node scripts/add_result.js --event "Table Tennis Championship" --first "Bhavya Jindal" --second "Akhil Barman" --third "Sahil S"
- * 
- * Flags:
- *   --event      Event name (e.g. "Basketball Finals", "Chess Blitz")
- *   --parent     Optional parent event (e.g. "Carnival")
- *   --sport      Optional sport name (defaults to Badminton, Pool, Cricket, or Multi-Sport)
- *   --first      1st Place Name (+5 PTS, Gold)
- *   --second     2nd Place Name (+3 PTS, Silver)
- *   --third      3rd Place Name (+1 PT, Bronze)
- *   --venue      Optional venue
- *   --date       Optional date
- *   --dry-run    Simulate matching without saving
+ *   node scripts/add_result.js --main-event "Carnival" --sub-event "Table Tennis" \
+ *     --first "Bhavya Jindal" --second "Akhil Barman" --third "Janhavi Patil" --fourth "Sahil S" \
+ *     --participants "Bhavya Jindal, Akhil Barman, Janhavi Patil, Sahil S, Akash Tiwari, Pushkar Pathak"
  */
 
 const fs = require('fs');
 const path = require('path');
 
+const configPath = path.join(__dirname, '../src/config/scoringConfig.json');
 const studentsPath = path.join(__dirname, '../src/data/students.json');
-const eventsPath = path.join(__dirname, '../src/data/event_records.json');
+const mainEventsPath = path.join(__dirname, '../src/data/main_events.json');
+const subEventsPath = path.join(__dirname, '../src/data/event_records.json');
 
+const config = JSON.parse(fs.readFileSync(configPath, 'utf8'));
 const students = JSON.parse(fs.readFileSync(studentsPath, 'utf8'));
-const events = JSON.parse(fs.readFileSync(eventsPath, 'utf8'));
+const mainEvents = JSON.parse(fs.readFileSync(mainEventsPath, 'utf8'));
+const subEvents = JSON.parse(fs.readFileSync(subEventsPath, 'utf8'));
 
-// Helper to normalize strings for robust fuzzy matching
+// Normalization helper
 function norm(str) {
   return String(str || '').toLowerCase().replace(/[^a-z0-9]/g, '');
 }
 
-function matchStudent(queryName, genderHint = null) {
+// Student matching engine
+function matchStudent(queryName) {
   const q = String(queryName || '').trim();
   if (!q) return { matched: null, candidates: [], status: 'EMPTY' };
 
   const qn = norm(q);
 
-  // 1. Exact match on full name
-  const exact = students.filter(s => s.name.toLowerCase() === q.toLowerCase());
+  // 1. Direct ID / Roll Number match
+  const idMatch = students.filter(
+    (s) => s.id.toLowerCase() === q.toLowerCase() || (s.rollNumber && s.rollNumber.toLowerCase() === q.toLowerCase())
+  );
+  if (idMatch.length === 1) return { matched: idMatch[0], candidates: idMatch, status: 'ID_MATCH' };
+
+  // 2. Exact full name match
+  const exact = students.filter((s) => s.name.toLowerCase() === q.toLowerCase());
   if (exact.length === 1) return { matched: exact[0], candidates: exact, status: 'EXACT' };
-  if (exact.length > 1) {
-    if (genderHint) {
-      const gMatch = exact.filter(s => s.gender === genderHint);
-      if (gMatch.length === 1) return { matched: gMatch[0], candidates: gMatch, status: 'EXACT_GENDER' };
-    }
-    return { matched: null, candidates: exact, status: 'AMBIGUOUS' };
-  }
+  if (exact.length > 1) return { matched: null, candidates: exact, status: 'AMBIGUOUS' };
 
-  // 2. Normalized full match (ignoring spaces, punctuation)
-  const normMatches = students.filter(s => norm(s.name) === qn);
-  if (normMatches.length === 1) return { matched: normMatches[0], candidates: normMatches, status: 'NORM' };
+  // 3. Normalized full match
+  const normMatch = students.filter((s) => norm(s.name) === qn);
+  if (normMatch.length === 1) return { matched: normMatch[0], candidates: normMatch, status: 'NORM' };
 
-  // 3. Match by Roll Number / Registration ID
-  const rollMatch = students.filter(s => s.rollNumber.toLowerCase() === q.toLowerCase() || (s.registrationId && s.registrationId.toLowerCase() === q.toLowerCase()));
-  if (rollMatch.length === 1) return { matched: rollMatch[0], candidates: rollMatch, status: 'ROLL_MATCH' };
-
-  // 4. Token containment (all words in query must exist in student name)
-  const tokens = q.toLowerCase().split(/\s+/).filter(t => t.length > 1);
-  const tokenMatches = students.filter(s => {
+  // 4. Token containment (all words in query exist in student name)
+  const tokens = q.toLowerCase().split(/\s+/).filter((t) => t.length > 1);
+  const tokenMatches = students.filter((s) => {
     const sLower = s.name.toLowerCase();
-    return tokens.every(tok => sLower.includes(tok));
+    return tokens.every((tok) => sLower.includes(tok));
   });
 
   if (tokenMatches.length === 1) return { matched: tokenMatches[0], candidates: tokenMatches, status: 'TOKEN_MATCH' };
-  if (tokenMatches.length > 1) {
-    if (genderHint) {
-      const gMatch = tokenMatches.filter(s => s.gender === genderHint);
-      if (gMatch.length === 1) return { matched: gMatch[0], candidates: gMatch, status: 'TOKEN_GENDER' };
-    }
-    return { matched: null, candidates: tokenMatches, status: 'AMBIGUOUS' };
-  }
+  if (tokenMatches.length > 1) return { matched: null, candidates: tokenMatches, status: 'AMBIGUOUS' };
 
-  // 5. Partial suggestions
-  const partials = students.filter(s => {
-    return tokens.some(tok => s.name.toLowerCase().includes(tok));
-  }).slice(0, 5);
+  // 5. Partial matches
+  const partials = students
+    .filter((s) => tokens.some((tok) => s.name.toLowerCase().includes(tok)))
+    .slice(0, 5);
 
   return { matched: null, candidates: partials, status: 'NOT_FOUND' };
 }
 
-// Parse CLI Arguments
+// Parse CLI Flags
 const args = process.argv.slice(2);
 const params = {};
 for (let i = 0; i < args.length; i++) {
@@ -93,124 +85,161 @@ for (let i = 0; i < args.length; i++) {
   }
 }
 
-if (!params.event || !params.first || !params.second || !params.third) {
+if (!params['main-event'] || !params['sub-event'] || !params.first || !params.second) {
   console.log(`
 ======================================================================
-  UAI SPORTS CLUB — AUTOMATED RESULT ADDER
+  UAI SPORTS CLUB — AUTOMATED RESULT RECORDER (SCORING CONFIG SYNC)
 ======================================================================
 Usage:
-  node scripts/add_result.js --event "<Event Name>" --first "<1st Place Name>" --second "<2nd Place Name>" --third "<3rd Place Name>"
+  node scripts/add_result.js \\
+    --main-event "<Main Event Name>" \\
+    --sub-event "<Sub-Event Name>" \\
+    --first "<1st Place Name/ID>" \\
+    --second "<2nd Place Name/ID>" \\
+    [--third "<3rd Place Name/ID>"] \\
+    [--fourth "<4th Place Name/ID>"] \\
+    [--participants "<Name1, Name2, Name3...>"] \\
+    [--dry-run]
 
-Options:
-  --parent     Parent Championship (e.g. "Carnival")
-  --sport      Sport (e.g. "Badminton", "Table Tennis", "Chess", "Cricket")
-  --venue      Venue name (default: "UAI Sports Arena")
-  --date       Date string (default: "February 2026")
-  --dry-run    Validate matching without writing changes
+Point Scale (from src/config/scoringConfig.json):
+  1st = ${config.first.points} PTS (Gold)
+  2nd = ${config.second.points} PTS (Silver)
+  3rd = ${config.third.points} PTS (Bronze)
+  4th = ${config.fourth.points} PTS
+  Participation = ${config.participation.points} PT
 ======================================================================
 `);
   process.exit(1);
 }
 
-const eventName = params.event;
-const firstQuery = params.first;
-const secondQuery = params.second;
-const thirdQuery = params.third;
+const mainEventQuery = String(params['main-event']).trim();
+const subEventName = String(params['sub-event']).trim();
 const isDryRun = !!params['dry-run'];
 
-console.log(`\nProcessing result for: "${eventName}"`);
+console.log(`\nProcessing result for: "${mainEventQuery} > ${subEventName}"`);
 console.log('--------------------------------------------------');
 
-// Match 1st Place
-const m1 = matchStudent(firstQuery);
-// Match 2nd Place
-const m2 = matchStudent(secondQuery);
-// Match 3rd Place
-const m3 = matchStudent(thirdQuery);
+// 1. Resolve or Create Main Event
+let mainEventSlug = norm(mainEventQuery);
+let existingMain = mainEvents.find(
+  (m) => m.id === mainEventSlug || m.name.toLowerCase() === mainEventQuery.toLowerCase()
+);
+
+if (!existingMain) {
+  console.log(`[+] Registering new Main Event: "${mainEventQuery}"`);
+  existingMain = {
+    id: mainEventSlug,
+    name: mainEventQuery,
+    sport: params.sport || 'Championship Tournament',
+    icon: 'military_tech',
+    date: params.date || 'Season 2026–2027',
+    venue: params.venue || 'UAI Sports Arena',
+    summary: params.summary || `Official campus championship for ${mainEventQuery}.`,
+  };
+  mainEvents.push(existingMain);
+} else {
+  mainEventSlug = existingMain.id;
+  console.log(`[✔] Main Event resolved: ${existingMain.name} (${existingMain.id})`);
+}
+
+// 2. Resolve Placements
+const placesToMatch = [
+  { pos: 1, query: params.first, tier: config.first },
+  { pos: 2, query: params.second, tier: config.second },
+  { pos: 3, query: params.third, tier: config.third },
+  { pos: 4, query: params.fourth, tier: config.fourth },
+].filter((p) => p.query);
 
 let hasError = false;
+const resolvedPlacements = [];
+const placedIds = new Set();
 
-function reportMatch(place, query, m) {
-  if (m.matched) {
-    console.log(`[✔] ${place} Place: "${query}" matched -> ${m.matched.name} (${m.matched.rollNumber}, ${m.matched.school.short})`);
-  } else if (m.status === 'AMBIGUOUS') {
+placesToMatch.forEach((p) => {
+  const match = matchStudent(p.query);
+  if (match.matched) {
+    if (placedIds.has(match.matched.id)) {
+      console.error(`[✖] RULE VIOLATION: Student ${match.matched.name} (${match.matched.id}) placed multiple times!`);
+      hasError = true;
+    }
+    placedIds.add(match.matched.id);
+    console.log(`[✔] ${p.pos}. ${match.matched.name} (${match.matched.rollNumber}, ${match.matched.school.short}) -> +${p.tier.points} PTS [${p.tier.medal}]`);
+    resolvedPlacements.push({
+      position: p.pos,
+      studentIds: [match.matched.id],
+      note: `${subEventName} ${p.pos === 1 ? 'Champion' : p.pos === 2 ? 'Runner-Up' : p.pos === 3 ? '3rd Place' : '4th Place'}`,
+    });
+  } else if (match.status === 'AMBIGUOUS') {
     hasError = true;
-    console.error(`[✖] AMBIGUOUS: Multiple students match "${query}" for ${place} place:`);
-    m.candidates.forEach(c => console.error(`    - ${c.name} (${c.rollNumber}, ${c.school.name}, ${c.year})`));
-    console.error(`    Please specify by full official name or Registration ID.`);
+    console.error(`[✖] AMBIGUOUS: Multiple students match "${p.query}":`);
+    match.candidates.forEach((c) => console.error(`    - ${c.name} (${c.rollNumber}, ${c.school.name})`));
   } else {
     hasError = true;
-    console.error(`[✖] NOT FOUND: No student matches "${query}" for ${place} place.`);
-    if (m.candidates.length > 0) {
-      console.error(`    Did you mean:`);
-      m.candidates.forEach(c => console.error(`    - ${c.name} (${c.rollNumber}, ${c.school.short})`));
+    console.error(`[✖] NOT FOUND: No student matches "${p.query}".`);
+    if (match.candidates.length > 0) {
+      console.error(`    Suggestions:`);
+      match.candidates.forEach((c) => console.error(`    - ${c.name} (${c.rollNumber})`));
     }
   }
-}
+});
 
-reportMatch('1st (Gold, 5 PTS)', firstQuery, m1);
-reportMatch('2nd (Silver, 3 PTS)', secondQuery, m2);
-reportMatch('3rd (Bronze, 1 PT)', thirdQuery, m3);
+// 3. Resolve Additional Participants
+const participantSet = new Set(placedIds);
+if (params.participants) {
+  const pList = String(params.participants)
+    .split(/[,;\n]+/)
+    .map((s) => s.trim())
+    .filter(Boolean);
+
+  pList.forEach((pName) => {
+    const match = matchStudent(pName);
+    if (match.matched) {
+      participantSet.add(match.matched.id);
+    } else {
+      console.warn(`[!] Warning: Unmatched participant name: "${pName}" (skipped)`);
+    }
+  });
+}
 
 if (hasError) {
-  console.error('\n[ABORTED] Could not unambiguously match all athletes. No files modified.');
+  console.error('\n[ABORTED] Could not match all athletes. No files were modified.');
   process.exit(1);
 }
 
-// Check for same student in multiple positions in one event
-const studentIds = [m1.matched.id, m2.matched.id, m3.matched.id];
-const uniqueIds = new Set(studentIds);
-if (uniqueIds.size < studentIds.length) {
-  console.error('\n[ABORTED] Rule violation: The same student cannot be placed in two positions in the same event!');
-  process.exit(1);
-}
+// 4. Update or Insert Sub-Event
+const subEventSlug = `${mainEventSlug}-${norm(subEventName)}`;
+let existingSub = subEvents.find((s) => s.id === subEventSlug || (s.parentEventId === mainEventSlug && s.name.toLowerCase() === subEventName.toLowerCase()));
 
-// Generate Event Record
-const eventSlug = eventName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
-let existingEvent = events.find(e => e.id === eventSlug || e.name.toLowerCase() === eventName.toLowerCase());
-
-if (existingEvent) {
-  console.log(`\nUpdating existing event: ${existingEvent.id}`);
-  existingEvent.placements = [
-    { position: 1, medal: 'GOLD', points: 5, studentIds: [m1.matched.id], note: `${eventName} Champion` },
-    { position: 2, medal: 'SILVER', points: 3, studentIds: [m2.matched.id], note: `${eventName} Runner-Up` },
-    { position: 3, medal: 'BRONZE', points: 1, studentIds: [m3.matched.id], note: `${eventName} 3rd Place` },
-  ];
-  const participantSet = new Set(existingEvent.participantStudentIds || []);
-  studentIds.forEach(id => participantSet.add(id));
-  existingEvent.participantStudentIds = Array.from(participantSet);
+if (existingSub) {
+  console.log(`\n[✔] Updating existing Sub-Event: ${existingSub.id}`);
+  existingSub.placements = resolvedPlacements;
+  const mergedParticipants = new Set([...existingSub.participantStudentIds, ...participantSet]);
+  existingSub.participantStudentIds = Array.from(mergedParticipants);
 } else {
-  console.log(`\nCreating new event record: ${eventSlug}`);
-  const newEvent = {
-    id: eventSlug,
-    name: eventName,
-    parentEvent: params.parent || null,
-    sport: params.sport || 'Multi-Sport',
+  console.log(`\n[+] Creating new Sub-Event record: ${subEventSlug}`);
+  const newSub = {
+    id: subEventSlug,
+    parentEventId: mainEventSlug,
+    name: subEventName,
+    sport: params.sport || existingMain.sport,
     division: params.division || 'Open',
-    date: params.date || 'February 2026',
-    venue: params.venue || 'UAI Sports Arena',
-    summary: params.summary || `Official campus championship tournament for ${eventName}. Points awarded: 1st = 5 PTS, 2nd = 3 PTS, 3rd = 1 PT.`,
-    scoringScheme: { gold: 5, silver: 3, bronze: 1, participation: 0 },
-    placements: [
-      { position: 1, medal: 'GOLD', points: 5, studentIds: [m1.matched.id], note: `${eventName} Champion` },
-      { position: 2, medal: 'SILVER', points: 3, studentIds: [m2.matched.id], note: `${eventName} Runner-Up` },
-      { position: 3, medal: 'BRONZE', points: 1, studentIds: [m3.matched.id], note: `${eventName} 3rd Place` },
-    ],
-    participantStudentIds: studentIds,
+    date: params.date || existingMain.date,
+    venue: params.venue || existingMain.venue,
+    summary: params.summary || `Official championship draw for ${subEventName}.`,
+    placements: resolvedPlacements,
+    participantStudentIds: Array.from(participantSet),
   };
-  events.push(newEvent);
+  subEvents.push(newSub);
 }
 
 if (isDryRun) {
-  console.log('\n[DRY RUN] Completed validation successfully. No changes written.');
+  console.log('\n[DRY RUN] All validation checks passed successfully. No disk changes were written.');
   process.exit(0);
 }
 
-fs.writeFileSync(eventsPath, JSON.stringify(events, null, 2), 'utf8');
-console.log('\n[SUCCESS] Updated src/data/event_records.json successfully!');
-console.log('Points, medals, ranks, and leaderboards across all pages have automatically synchronized.');
-console.log('--------------------------------------------------');
-console.log(`  🥇 1st: ${m1.matched.name} (+5 PTS)`);
-console.log(`  🥈 2nd: ${m2.matched.name} (+3 PTS)`);
-console.log(`  🥉 3rd: ${m3.matched.name} (+1 PT)`);
-console.log('--------------------------------------------------\n');
+// Save Files
+fs.writeFileSync(mainEventsPath, JSON.stringify(mainEvents, null, 2), 'utf8');
+fs.writeFileSync(subEventsPath, JSON.stringify(subEvents, null, 2), 'utf8');
+
+console.log('\n[SUCCESS] Updated main_events.json and event_records.json successfully!');
+console.log(`Total participants registered in sub-event: ${participantSet.size}`);
+console.log('Leaderboards, student profiles, and tournament standings have automatically synchronized.');

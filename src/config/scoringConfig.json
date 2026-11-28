@@ -1,0 +1,32 @@
+{
+  "first": {
+    "position": 1,
+    "points": 10,
+    "medal": "GOLD",
+    "label": "1st Place (Champion)"
+  },
+  "second": {
+    "position": 2,
+    "points": 7,
+    "medal": "SILVER",
+    "label": "2nd Place (Runner-Up)"
+  },
+  "third": {
+    "position": 3,
+    "points": 5,
+    "medal": "BRONZE",
+    "label": "3rd Place (Podium)"
+  },
+  "fourth": {
+    "position": 4,
+    "points": 3,
+    "medal": "NONE",
+    "label": "4th Place"
+  },
+  "participation": {
+    "position": 0,
+    "points": 1,
+    "medal": "NONE",
+    "label": "Tournament Participation"
+  }
+}

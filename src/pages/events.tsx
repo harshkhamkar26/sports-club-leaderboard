@@ -43,11 +43,11 @@ export default function EventsPage() {
                 <span className="material-symbols-outlined text-sm">leaderboard</span>
               </Link>
               <Link
-                href="/live"
+                href="/athletes"
                 className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-6 py-2.5 font-sans text-xs font-bold uppercase tracking-wider text-white hover:border-[#D4AF37]/50 hover:text-[#D4AF37] transition-all"
               >
-                <span>Live TV Broadcast</span>
-                <span className="h-2 w-2 rounded-full bg-red-500 animate-ping" />
+                <span>Campus Athlete Roster</span>
+                <span className="material-symbols-outlined text-sm">group</span>
               </Link>
             </div>
           </Reveal>
@@ -64,26 +64,26 @@ export default function EventsPage() {
             </div>
             <div className="p-5 rounded-2xl border border-white/10 bg-white/[0.02] text-center">
               <span className="font-display text-3xl sm:text-4xl font-black text-white block">
-                04
+                08
               </span>
               <span className="font-sans text-[10px] uppercase tracking-widest text-white/50">
-                Disciplines / Sub-Events
+                Championship Sub-Events
               </span>
             </div>
             <div className="p-5 rounded-2xl border border-white/10 bg-white/[0.02] text-center">
               <span className="font-display text-3xl sm:text-4xl font-black text-[#D4AF37] block">
-                150+
+                240+
               </span>
               <span className="font-sans text-[10px] uppercase tracking-widest text-white/50">
                 Student Athletes
               </span>
             </div>
             <div className="p-5 rounded-2xl border border-white/10 bg-white/[0.02] text-center">
-              <span className="font-display text-3xl sm:text-4xl font-black text-emerald-400 block">
-                5 / 3 / 1
+              <span className="font-display text-2xl sm:text-3xl font-black text-emerald-400 block">
+                10 / 7 / 5 / 3 / 1
               </span>
               <span className="font-sans text-[10px] uppercase tracking-widest text-white/50">
-                Points Scale (1st / 2nd / 3rd)
+                Points Scale (1st–4th & Part)
               </span>
             </div>
           </div>
@@ -96,7 +96,7 @@ export default function EventsPage() {
             <EventResultsBlock />
           </div>
 
-          {/* Official Draw Summary Showcase */}
+          {/* Official Match Draws Progression */}
           <section className="mt-24 p-6 sm:p-10 rounded-3xl border border-white/10 bg-gradient-to-br from-[#071224]/90 to-black/90 backdrop-blur-xl">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8 pb-6 border-b border-white/10">
               <div>
@@ -114,169 +114,211 @@ export default function EventsPage() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
               {/* Men's Singles Draw Box */}
-              <div id="shuttle-showdown-ms" className="scroll-mt-32 rounded-2xl border border-white/10 bg-white/[0.02] p-5">
-                <div className="flex items-center justify-between mb-3 text-xs">
-                  <span className="font-bold text-[#D4AF37] uppercase tracking-wider">Men's Singles Draw</span>
-                  <span className="text-white/40">Round of 64</span>
-                </div>
-                <div className="space-y-2 text-xs">
-                  <div className="flex items-center justify-between p-2 rounded-lg bg-[#D4AF37]/15 border border-[#D4AF37]/30 font-bold text-white">
-                    <span>🥇 Champion</span>
-                    <Link href="/athlete/UAI02MBA2535" className="text-[#D4AF37] hover:underline">
-                      Sahil S (+5 PTS)
-                    </Link>
+              <div id="shuttle-showdown-ms" className="scroll-mt-32 rounded-2xl border border-white/10 bg-white/[0.02] p-5 flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center justify-between mb-3 text-xs">
+                    <span className="font-bold text-[#D4AF37] uppercase tracking-wider">Men's Singles Draw</span>
+                    <span className="text-white/40">Round of 64</span>
                   </div>
-                  <div className="flex items-center justify-between p-2 rounded-lg bg-white/5 text-slate-300">
-                    <span>🥈 Runner-Up</span>
-                    <Link href="/athlete/UAI-SR-0050" className="text-slate-200 hover:underline">
-                      Siddhu (+3 PTS)
-                    </Link>
-                  </div>
-                  <div className="flex items-center justify-between p-2 rounded-lg bg-white/5 text-amber-500">
-                    <span>🥉 Semifinalists</span>
-                    <span className="text-amber-400">
-                      <Link href="/athlete/UAI05BT12406" className="hover:underline">Akash</Link> & <Link href="/athlete/UAI-SR-0052" className="hover:underline">Vatsal</Link> (+1 PT)
-                    </span>
+                  <div className="space-y-2 text-xs">
+                    <div className="flex items-center justify-between p-2 rounded-lg bg-[#D4AF37]/15 border border-[#D4AF37]/30 font-bold text-white">
+                      <span>🥇 Champion</span>
+                      <Link href="/athlete/UAI02MBA2535" className="text-[#D4AF37] hover:underline">
+                        Sahil S (+10 PTS)
+                      </Link>
+                    </div>
+                    <div className="flex items-center justify-between p-2 rounded-lg bg-white/5 text-slate-300">
+                      <span>🥈 Runner-Up</span>
+                      <Link href="/athlete/UAI02MBA26035" className="text-slate-200 hover:underline">
+                        Siddhu (+7 PTS)
+                      </Link>
+                    </div>
+                    <div className="flex items-center justify-between p-2 rounded-lg bg-white/5 text-amber-500">
+                      <span>🥉 3rd Place</span>
+                      <Link href="/athlete/UAI02MBD26005" className="text-amber-400 hover:underline">
+                        Akash Tiwari (+5 PTS)
+                      </Link>
+                    </div>
+                    <div className="flex items-center justify-between p-2 rounded-lg bg-white/5 text-indigo-400">
+                      <span>🎖️ 4th Place</span>
+                      <Link href="/athlete/UAI04BBA2541" className="text-indigo-300 hover:underline">
+                        Vatsal (+3 PTS)
+                      </Link>
+                    </div>
                   </div>
                 </div>
               </div>
 
               {/* Women's Singles Draw Box */}
-              <div id="shuttle-showdown-ws" className="scroll-mt-32 rounded-2xl border border-white/10 bg-white/[0.02] p-5">
-                <div className="flex items-center justify-between mb-3 text-xs">
-                  <span className="font-bold text-[#D4AF37] uppercase tracking-wider">Women's Singles Draw</span>
-                  <span className="text-white/40">Round of 16</span>
-                </div>
-                <div className="space-y-2 text-xs">
-                  <div className="flex items-center justify-between p-2 rounded-lg bg-[#D4AF37]/15 border border-[#D4AF37]/30 font-bold text-white">
-                    <span>🥇 Champion</span>
-                    <Link href="/athlete/UAI10BSP2506" className="text-[#D4AF37] hover:underline">
-                      Janhavi Patil (+5 PTS)
-                    </Link>
+              <div id="shuttle-showdown-ws" className="scroll-mt-32 rounded-2xl border border-white/10 bg-white/[0.02] p-5 flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center justify-between mb-3 text-xs">
+                    <span className="font-bold text-[#D4AF37] uppercase tracking-wider">Women's Singles Draw</span>
+                    <span className="text-white/40">Round of 16</span>
                   </div>
-                  <div className="flex items-center justify-between p-2 rounded-lg bg-white/5 text-slate-300">
-                    <span>🥈 Runner-Up</span>
-                    <Link href="/athlete/UAI02MBA2515" className="text-slate-200 hover:underline">
-                      Harshi Meghana (+3 PTS)
-                    </Link>
-                  </div>
-                  <div className="flex items-center justify-between p-2 rounded-lg bg-white/5 text-amber-500">
-                    <span>🥉 Semifinalists</span>
-                    <span className="text-amber-400">
-                      <Link href="/athlete/UAI03BD12534" className="hover:underline">Pari</Link> & <Link href="/athlete/UAI02BB25244" className="hover:underline">Sonal</Link> (+1 PT)
-                    </span>
+                  <div className="space-y-2 text-xs">
+                    <div className="flex items-center justify-between p-2 rounded-lg bg-[#D4AF37]/15 border border-[#D4AF37]/30 font-bold text-white">
+                      <span>🥇 Champion</span>
+                      <Link href="/athlete/UAI10BSP2506" className="text-[#D4AF37] hover:underline">
+                        Janhavi Patil (+10 PTS)
+                      </Link>
+                    </div>
+                    <div className="flex items-center justify-between p-2 rounded-lg bg-white/5 text-slate-300">
+                      <span>🥈 Runner-Up</span>
+                      <Link href="/athlete/UAI02BI12533" className="text-slate-200 hover:underline">
+                        Harshi Meghana (+7 PTS)
+                      </Link>
+                    </div>
+                    <div className="flex items-center justify-between p-2 rounded-lg bg-white/5 text-amber-500">
+                      <span>🥉 3rd Place</span>
+                      <Link href="/athlete/UAI10BSP2403" className="text-amber-400 hover:underline">
+                        Pari Hamirwasia (+5 PTS)
+                      </Link>
+                    </div>
+                    <div className="flex items-center justify-between p-2 rounded-lg bg-white/5 text-indigo-400">
+                      <span>🎖️ 4th Place</span>
+                      <Link href="/athlete/UAI02MBA26036" className="text-indigo-300 hover:underline">
+                        Sonal Singh (+3 PTS)
+                      </Link>
+                    </div>
                   </div>
                 </div>
               </div>
 
               {/* Men's Doubles Draw Box */}
-              <div id="shuttle-showdown-md" className="scroll-mt-32 rounded-2xl border border-white/10 bg-white/[0.02] p-5">
-                <div className="flex items-center justify-between mb-3 text-xs">
-                  <span className="font-bold text-[#D4AF37] uppercase tracking-wider">Men's Doubles Draw</span>
-                  <span className="text-white/40">Round of 32</span>
-                </div>
-                <div className="space-y-2 text-xs">
-                  <div className="flex items-center justify-between p-2 rounded-lg bg-[#D4AF37]/15 border border-[#D4AF37]/30 font-bold text-white">
-                    <span>🥇 Champions</span>
-                    <span className="text-[#D4AF37]">
-                      <Link href="/athlete/UAI05BT12405" className="hover:underline">Akhil</Link> & <Link href="/athlete/UAI05BT22509" className="hover:underline">Bhavya</Link> (+5 PTS)
-                    </span>
+              <div id="shuttle-showdown-md" className="scroll-mt-32 rounded-2xl border border-white/10 bg-white/[0.02] p-5 flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center justify-between mb-3 text-xs">
+                    <span className="font-bold text-[#D4AF37] uppercase tracking-wider">Men's Doubles Draw</span>
+                    <span className="text-white/40">Round of 32</span>
                   </div>
-                  <div className="flex items-center justify-between p-2 rounded-lg bg-white/5 text-slate-300">
-                    <span>🥈 Runners-Up</span>
-                    <span className="text-slate-200">
-                      <Link href="/athlete/UAI02BB25114" className="hover:underline">Adish</Link> & <Link href="/athlete/UAI02BB25232" className="hover:underline">Shreyansh</Link> (+3 PTS)
-                    </span>
-                  </div>
-                  <div className="flex items-center justify-between p-2 rounded-lg bg-white/5 text-amber-500">
-                    <span>🥉 Semifinalists</span>
-                    <span className="text-amber-400">
-                      <Link href="/athlete/UAI05BT12429" className="hover:underline">Krishna</Link> & <Link href="/athlete/UAI05BT12457" className="hover:underline">Sushant</Link> (+1 PT)
-                    </span>
+                  <div className="space-y-2 text-xs">
+                    <div className="flex items-center justify-between p-2 rounded-lg bg-[#D4AF37]/15 border border-[#D4AF37]/30 font-bold text-white">
+                      <span>🥇 Champions</span>
+                      <span className="text-[#D4AF37]">
+                        <Link href="/athlete/UAI05BT12405" className="hover:underline">Akhil</Link> & <Link href="/athlete/UAI05BT22509" className="hover:underline">Bhavya</Link> (+10 PTS)
+                      </span>
+                    </div>
+                    <div className="flex items-center justify-between p-2 rounded-lg bg-white/5 text-slate-300">
+                      <span>🥈 Runners-Up</span>
+                      <span className="text-slate-200">
+                        <Link href="/athlete/UAI02MFC2547" className="hover:underline">Adish</Link> & <Link href="/athlete/UAI04BBA2648" className="hover:underline">Shreyansh</Link> (+7 PTS)
+                      </span>
+                    </div>
+                    <div className="flex items-center justify-between p-2 rounded-lg bg-white/5 text-amber-500">
+                      <span>🥉 3rd Place</span>
+                      <span className="text-amber-400">
+                        <Link href="/athlete/UAI05BT12421" className="hover:underline">Krishna</Link> & <Link href="/athlete/UAI02MFC26008" className="hover:underline">Sushant</Link> (+5 PTS)
+                      </span>
+                    </div>
+                    <div className="flex items-center justify-between p-2 rounded-lg bg-white/5 text-indigo-400">
+                      <span>🎖️ 4th Place</span>
+                      <span className="text-indigo-300">
+                        <Link href="/athlete/UAI04BBA2541" className="hover:underline">Vatsal</Link> & <Link href="/athlete/UAI02MBD26085" className="hover:underline">Krishna K</Link> (+3 PTS)
+                      </span>
+                    </div>
                   </div>
                 </div>
               </div>
 
               {/* Women's Doubles Draw Box */}
-              <div id="shuttle-showdown-wd" className="scroll-mt-32 rounded-2xl border border-white/10 bg-white/[0.02] p-5">
-                <div className="flex items-center justify-between mb-3 text-xs">
-                  <span className="font-bold text-[#D4AF37] uppercase tracking-wider">Women's Doubles Draw</span>
-                  <span className="text-white/40">Quarterfinals Draw</span>
-                </div>
-                <div className="space-y-2 text-xs">
-                  <div className="flex items-center justify-between p-2 rounded-lg bg-[#D4AF37]/15 border border-[#D4AF37]/30 font-bold text-white">
-                    <span>🥇 Champions</span>
-                    <span className="text-[#D4AF37]">
-                      <Link href="/athlete/UAI10BSP2506" className="hover:underline">Janhavi</Link> & <Link href="/athlete/UAI02BB25154" className="hover:underline">Gauri</Link> (+5 PTS)
-                    </span>
+              <div id="shuttle-showdown-wd" className="scroll-mt-32 rounded-2xl border border-white/10 bg-white/[0.02] p-5 flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center justify-between mb-3 text-xs">
+                    <span className="font-bold text-[#D4AF37] uppercase tracking-wider">Women's Doubles Draw</span>
+                    <span className="text-white/40">Quarterfinals Draw</span>
                   </div>
-                  <div className="flex items-center justify-between p-2 rounded-lg bg-white/5 text-slate-300">
-                    <span>🥈 Runners-Up</span>
-                    <span className="text-slate-200">
-                      <Link href="/athlete/UAI02MBD26029" className="hover:underline">Hritiza</Link> & <Link href="/athlete/UAI02MBA2525" className="hover:underline">Mohi</Link> (+3 PTS)
-                    </span>
-                  </div>
-                  <div className="flex items-center justify-between p-2 rounded-lg bg-white/5 text-amber-500">
-                    <span>🥉 Semifinalists</span>
-                    <span className="text-amber-400">
-                      <Link href="/athlete/UAI02MBA2542" className="hover:underline">Siri</Link> & <Link href="/athlete/UAI02MBA2515" className="hover:underline">Harshi</Link> (+1 PT)
-                    </span>
+                  <div className="space-y-2 text-xs">
+                    <div className="flex items-center justify-between p-2 rounded-lg bg-[#D4AF37]/15 border border-[#D4AF37]/30 font-bold text-white">
+                      <span>🥇 Champions</span>
+                      <span className="text-[#D4AF37]">
+                        <Link href="/athlete/UAI10BSP2506" className="hover:underline">Janhavi</Link> & <Link href="/athlete/UAI08BTS2503" className="hover:underline">Gauri</Link> (+10 PTS)
+                      </span>
+                    </div>
+                    <div className="flex items-center justify-between p-2 rounded-lg bg-white/5 text-slate-300">
+                      <span>🥈 Runners-Up</span>
+                      <span className="text-slate-200">
+                        <Link href="/athlete/UAI02MBD26029" className="hover:underline">Hritiza</Link> & <Link href="/athlete/UAI02BI12529" className="hover:underline">Mohi</Link> (+7 PTS)
+                      </span>
+                    </div>
+                    <div className="flex items-center justify-between p-2 rounded-lg bg-white/5 text-amber-500">
+                      <span>🥉 3rd Place</span>
+                      <span className="text-amber-400">
+                        <Link href="/athlete/UAI02BI12525" className="hover:underline">Siri</Link> & <Link href="/athlete/UAI02BI12533" className="hover:underline">Harshi</Link> (+5 PTS)
+                      </span>
+                    </div>
+                    <div className="flex items-center justify-between p-2 rounded-lg bg-white/5 text-indigo-400">
+                      <span>🎖️ 4th Place</span>
+                      <span className="text-indigo-300">
+                        <Link href="/athlete/UAI02MBA26031" className="hover:underline">Sanchita</Link> & <Link href="/athlete/UAI02MBA26027" className="hover:underline">Riddhi</Link> (+3 PTS)
+                      </span>
+                    </div>
                   </div>
                 </div>
               </div>
 
               {/* Mixed Doubles Draw Box */}
-              <div id="shuttle-showdown-xd" className="scroll-mt-32 rounded-2xl border border-white/10 bg-white/[0.02] p-5">
-                <div className="flex items-center justify-between mb-3 text-xs">
-                  <span className="font-bold text-[#D4AF37] uppercase tracking-wider">Mixed Doubles Draw</span>
-                  <span className="text-white/40">Round of 16</span>
-                </div>
-                <div className="space-y-2 text-xs">
-                  <div className="flex items-center justify-between p-2 rounded-lg bg-[#D4AF37]/15 border border-[#D4AF37]/30 font-bold text-white">
-                    <span>🥇 Champions</span>
-                    <span className="text-[#D4AF37]">
-                      <Link href="/athlete/UAI02MBD26029" className="hover:underline">Hritiza</Link> & <Link href="/athlete/UAI05BT22509" className="hover:underline">Bhavya</Link> (+5 PTS)
-                    </span>
+              <div id="shuttle-showdown-xd" className="scroll-mt-32 rounded-2xl border border-white/10 bg-white/[0.02] p-5 flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center justify-between mb-3 text-xs">
+                    <span className="font-bold text-[#D4AF37] uppercase tracking-wider">Mixed Doubles Draw</span>
+                    <span className="text-white/40">Round of 16</span>
                   </div>
-                  <div className="flex items-center justify-between p-2 rounded-lg bg-white/5 text-slate-300">
-                    <span>🥈 Runners-Up</span>
-                    <span className="text-slate-200">
-                      <Link href="/athlete/UAI02BB25197" className="hover:underline">Palak</Link> & <Link href="/athlete/UAI05BT12445" className="hover:underline">Sandeep</Link> (+3 PTS)
-                    </span>
-                  </div>
-                  <div className="flex items-center justify-between p-2 rounded-lg bg-white/5 text-amber-500">
-                    <span>🥉 Semifinalists</span>
-                    <span className="text-amber-400">
-                      <Link href="/athlete/UAI02BB25134" className="hover:underline">Anushka</Link> & <Link href="/athlete/UAI02BB25249" className="hover:underline">Uday</Link> (+1 PT)
-                    </span>
+                  <div className="space-y-2 text-xs">
+                    <div className="flex items-center justify-between p-2 rounded-lg bg-[#D4AF37]/15 border border-[#D4AF37]/30 font-bold text-white">
+                      <span>🥇 Champions</span>
+                      <span className="text-[#D4AF37]">
+                        <Link href="/athlete/UAI02MBD26029" className="hover:underline">Hritiza</Link> & <Link href="/athlete/UAI05BT22509" className="hover:underline">Bhavya</Link> (+10 PTS)
+                      </span>
+                    </div>
+                    <div className="flex items-center justify-between p-2 rounded-lg bg-white/5 text-slate-300">
+                      <span>🥈 Runners-Up</span>
+                      <span className="text-slate-200">
+                        <Link href="/athlete/UAI04BBA2523" className="hover:underline">Palak</Link> & <Link href="/athlete/UAI05BT22548" className="hover:underline">Sandeep</Link> (+7 PTS)
+                      </span>
+                    </div>
+                    <div className="flex items-center justify-between p-2 rounded-lg bg-white/5 text-amber-500">
+                      <span>🥉 3rd Place</span>
+                      <span className="text-amber-400">
+                        <Link href="/athlete/UAI02MBA26009" className="hover:underline">Anushka</Link> & <Link href="/athlete/UAI02MBA26046" className="hover:underline">Uday</Link> (+5 PTS)
+                      </span>
+                    </div>
+                    <div className="flex items-center justify-between p-2 rounded-lg bg-white/5 text-indigo-400">
+                      <span>🎖️ 4th Place</span>
+                      <span className="text-indigo-300">
+                        <Link href="/athlete/UAI02BI12533" className="hover:underline">Harshi</Link> & <Link href="/athlete/UAI05BT22430" className="hover:underline">Yash</Link> (+3 PTS)
+                      </span>
+                    </div>
                   </div>
                 </div>
               </div>
 
               {/* Carnival Box */}
-              <div id="carnival" className="scroll-mt-32 rounded-2xl border border-white/10 bg-white/[0.02] p-5">
-                <div className="flex items-center justify-between mb-3 text-xs">
-                  <span className="font-bold text-[#D4AF37] uppercase tracking-wider">Carnival Multi-Sport</span>
-                  <span className="text-emerald-400">3 Sub-Events</span>
-                </div>
-                <div className="space-y-2 text-xs">
-                  <div className="flex items-center justify-between p-2 rounded-lg bg-white/5 text-white">
-                    <span>🏸 Badminton (1st)</span>
-                    <span className="text-[#D4AF37] font-bold">
-                      <Link href="/athlete/UAI05BT22509" className="hover:underline">Bhavya</Link> & <Link href="/athlete/UAI05BT12405" className="hover:underline">Akhil</Link> (+5)
-                    </span>
+              <div id="carnival" className="scroll-mt-32 rounded-2xl border border-white/10 bg-white/[0.02] p-5 flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center justify-between mb-3 text-xs">
+                    <span className="font-bold text-[#D4AF37] uppercase tracking-wider">Carnival Multi-Sport</span>
+                    <span className="text-emerald-400">3 Sub-Events</span>
                   </div>
-                  <div className="flex items-center justify-between p-2 rounded-lg bg-white/5 text-white">
-                    <span>🎱 Pool (1st)</span>
-                    <Link href="/athlete/UAI02MBA2530" className="text-[#D4AF37] font-bold hover:underline">
-                      Param Shah (+5)
-                    </Link>
-                  </div>
-                  <div className="flex items-center justify-between p-2 rounded-lg bg-white/5 text-white">
-                    <span>🏏 Box Cricket (1st)</span>
-                    <span className="text-[#D4AF37] font-bold">
-                      Shivam's Strikers (<Link href="/athlete/UAI05BT12451" className="hover:underline">Capt. Shivam</Link>)
-                    </span>
+                  <div className="space-y-2 text-xs">
+                    <div className="flex items-center justify-between p-2 rounded-lg bg-white/5 text-white">
+                      <span>🏸 Badminton (1st)</span>
+                      <span className="text-[#D4AF37] font-bold">
+                        <Link href="/athlete/UAI05BT22509" className="hover:underline">Bhavya</Link> & <Link href="/athlete/UAI05BT12405" className="hover:underline">Akhil</Link> (+10)
+                      </span>
+                    </div>
+                    <div className="flex items-center justify-between p-2 rounded-lg bg-white/5 text-white">
+                      <span>🎱 Pool (1st)</span>
+                      <Link href="/athlete/UAI05BT22527" className="text-[#D4AF37] font-bold hover:underline">
+                        Param Shah (+10)
+                      </Link>
+                    </div>
+                    <div className="flex items-center justify-between p-2 rounded-lg bg-white/5 text-white">
+                      <span>🏏 Box Cricket (1st)</span>
+                      <span className="text-[#D4AF37] font-bold">
+                        Shivam's Strikers (<Link href="/athlete/UAI04BBA2428" className="hover:underline">Capt. Shivam</Link>) (+10)
+                      </span>
+                    </div>
                   </div>
                 </div>
               </div>

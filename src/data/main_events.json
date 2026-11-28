@@ -1,0 +1,20 @@
+[
+  {
+    "id": "shuttle-showdown",
+    "name": "Shuttle Showdown",
+    "sport": "Badminton",
+    "icon": "sports_tennis",
+    "date": "October 24–26, 2026",
+    "venue": "UAI Main Indoor Sports Complex, Karjat",
+    "summary": "Universal AI University's premier collegiate badminton championship featuring 5 championship divisions testing agility, endurance, and technical court mastery across singles, doubles, and mixed brackets."
+  },
+  {
+    "id": "carnival",
+    "name": "Carnival",
+    "sport": "Multi-Sport Festival",
+    "icon": "festival",
+    "date": "November 12–15, 2026",
+    "venue": "UAI Campus Arena, Billiards Lounge & Floodlit Turf",
+    "summary": "Universal AI University's marquee multi-sport festival bringing together 150+ competitors across three dynamic sporting disciplines: Badminton Doubles, 8-Ball Pool, and Stadium Box Cricket."
+  }
+]

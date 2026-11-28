@@ -1,24 +1,16 @@
 [
   {
     "id": "shuttle-showdown-ms",
-    "name": "Shuttle Showdown — Men's Singles",
-    "parentEvent": "Shuttle Showdown",
+    "parentEventId": "shuttle-showdown",
+    "name": "Men's Singles",
     "sport": "Badminton",
     "division": "Men's Singles",
-    "date": "February 2026",
-    "venue": "UAI Main Indoor Sports Complex",
+    "date": "October 24, 2026",
+    "venue": "UAI Main Indoor Sports Complex, Karjat",
     "summary": "High-intensity singles tournament featuring 32 competitors in a single-elimination bracket. Sahil S fought through four rounds, overcoming Siddhu 21-17, 21-19 in a marathon championship final.",
-    "scoringScheme": {
-      "gold": 5,
-      "silver": 3,
-      "bronze": 1,
-      "participation": 0
-    },
     "placements": [
       {
         "position": 1,
-        "medal": "GOLD",
-        "points": 5,
         "studentIds": [
           "UAI02MBA2535"
         ],
@@ -26,8 +18,6 @@
       },
       {
         "position": 2,
-        "medal": "SILVER",
-        "points": 3,
         "studentIds": [
           "UAI02MBA26035"
         ],
@@ -35,33 +25,30 @@
       },
       {
         "position": 3,
-        "medal": "BRONZE",
-        "points": 1,
         "studentIds": [
-          "UAI02MBD26005",
+          "UAI02MBD26005"
+        ],
+        "note": "Men's Singles Semifinalist (Podium)"
+      },
+      {
+        "position": 4,
+        "studentIds": [
           "UAI04BBA2541"
         ],
-        "note": "Men's Singles Semifinalists"
+        "note": "Men's Singles Semifinalist (4th Place)"
       }
     ],
     "participantStudentIds": [
-      "UAI08BTS2503",
       "UAI02MGM2508",
-      "UAI-SR-0895",
       "UAI-SR-0914",
       "UAI04BBA2612",
-      "UAI08BTS2505",
       "UAI05BT22509",
       "UAI02MBA26001",
       "UAI04BBA2625",
       "UAI04BBA2617",
       "UAI05BT12503",
-      "UAI02BI12525",
-      "UAI02MBA26021",
       "UAI02MBD26058",
       "UAI02MBD26026",
-      "UAI02MBD26031",
-      "UAI02BI12529",
       "UAI02MBA26035",
       "UAI05BT12557",
       "UAI-SR-0887",
@@ -72,10 +59,8 @@
       "UAI02MBA26028",
       "UAI05BT22430",
       "UAI04BBA2629",
-      "UAI10BSP2506",
       "UAI02MFC26005",
       "UAI02BI12510",
-      "UAI05BT12412",
       "UAI05BT12405",
       "UAI-SR-0920",
       "UAI02MBD26004",
@@ -84,9 +69,7 @@
       "UAI05BT12540",
       "UAI05BT22536",
       "UAI04BBA2656",
-      "UAI-SR-0896",
       "UAI02MBA26015",
-      "UAI10BSP2603",
       "UAI05BT12421",
       "UAI05BT22548",
       "UAI04BBA2627",
@@ -97,10 +80,8 @@
       "UAI02MBA26058",
       "UAI-SR-0839",
       "UAI02MBD26034",
-      "UAI05BT22551",
       "UAI05BT12525",
       "UAI04BBA2648",
-      "UAI02MBD26007",
       "UAI02MBD26005",
       "UAI02MBD26015",
       "UAI02MBA26045"
@@ -108,24 +89,16 @@
   },
   {
     "id": "shuttle-showdown-ws",
-    "name": "Shuttle Showdown — Women's Singles",
-    "parentEvent": "Shuttle Showdown",
+    "parentEventId": "shuttle-showdown",
+    "name": "Women's Singles",
     "sport": "Badminton",
     "division": "Women's Singles",
-    "date": "February 2026",
-    "venue": "UAI Main Indoor Sports Complex",
-    "summary": "Masterful baseline play and razor-sharp drop shots characterized the Women's Singles bracket. Janhavi Patil dominated the court, securing gold in straight sets 21-14, 21-16.",
-    "scoringScheme": {
-      "gold": 5,
-      "silver": 3,
-      "bronze": 1,
-      "participation": 0
-    },
+    "date": "October 24, 2026",
+    "venue": "UAI Main Indoor Sports Complex, Karjat",
+    "summary": "Fierce singles competition highlighting precise drop shots and lightning court coverage. Janhavi Patil dominated her way to the title, defeating Harshi Meghana in the final.",
     "placements": [
       {
         "position": 1,
-        "medal": "GOLD",
-        "points": 5,
         "studentIds": [
           "UAI10BSP2506"
         ],
@@ -133,8 +106,6 @@
       },
       {
         "position": 2,
-        "medal": "SILVER",
-        "points": 3,
         "studentIds": [
           "UAI02BI12533"
         ],
@@ -142,97 +113,50 @@
       },
       {
         "position": 3,
-        "medal": "BRONZE",
-        "points": 1,
         "studentIds": [
-          "UAI10BSP2403",
+          "UAI10BSP2403"
+        ],
+        "note": "Women's Singles Semifinalist (Podium)"
+      },
+      {
+        "position": 4,
+        "studentIds": [
           "UAI02MBA26036"
         ],
-        "note": "Women's Singles Semifinalists"
+        "note": "Women's Singles Semifinalist (4th Place)"
       }
     ],
     "participantStudentIds": [
       "UAI08BTS2503",
-      "UAI02MGM2508",
       "UAI-SR-0895",
-      "UAI-SR-0914",
-      "UAI04BBA2612",
       "UAI08BTS2505",
-      "UAI05BT22509",
-      "UAI02MBA26001",
-      "UAI04BBA2625",
-      "UAI04BBA2617",
-      "UAI05BT12503",
       "UAI02BI12525",
       "UAI02MBA26021",
-      "UAI02MBD26058",
-      "UAI02MBD26026",
       "UAI02MBD26031",
       "UAI02BI12529",
-      "UAI02MBA26035",
-      "UAI05BT12557",
-      "UAI-SR-0887",
-      "UAI02MBD26017",
-      "UAI02MBA26046",
-      "UAI05BT12556",
-      "UAI02MBA26028",
       "UAI02BI12533",
-      "UAI05BT22430",
-      "UAI04BBA2629",
       "UAI10BSP2506",
-      "UAI02MFC26005",
-      "UAI02BI12510",
       "UAI05BT12412",
-      "UAI05BT12405",
-      "UAI-SR-0920",
-      "UAI02MBD26004",
-      "UAI02MGM2557",
-      "UAI02MBD26048",
-      "UAI05BT12540",
-      "UAI05BT22536",
-      "UAI04BBA2656",
       "UAI-SR-0896",
-      "UAI02MBA26015",
       "UAI10BSP2403",
       "UAI10BSP2603",
-      "UAI05BT12421",
-      "UAI05BT22548",
-      "UAI04BBA2627",
       "UAI02MBA26036",
-      "UAI-SR-0918",
-      "UAI04BBA2518",
-      "UAI02MBD26044",
-      "UAI02MBA26058",
-      "UAI-SR-0839",
-      "UAI02MBD26034",
       "UAI05BT22551",
-      "UAI05BT12525",
-      "UAI04BBA2648",
-      "UAI02MBD26007",
-      "UAI02MBD26015",
-      "UAI02MBA26045"
+      "UAI02MBD26007"
     ]
   },
   {
     "id": "shuttle-showdown-md",
-    "name": "Shuttle Showdown — Men's Doubles",
-    "parentEvent": "Shuttle Showdown",
+    "parentEventId": "shuttle-showdown",
+    "name": "Men's Doubles",
     "sport": "Badminton",
     "division": "Men's Doubles",
-    "date": "February 2026",
-    "venue": "UAI Main Indoor Sports Complex",
-    "summary": "Explosive smash-and-net rallies in the 16-team Men's Doubles tournament. Akhil Barman & Bhavya Jindal combined aggressive court coverage to secure championship gold.",
-    "scoringScheme": {
-      "gold": 5,
-      "silver": 3,
-      "bronze": 1,
-      "participation": 0
-    },
+    "date": "October 25, 2026",
+    "venue": "UAI Main Indoor Sports Complex, Karjat",
+    "summary": "Electrifying collegiate doubles clashes. Akhil Barman and Bhavya Jindal paired seamlessly to take gold over runners-up Adish Ajmera and Shreyansh Arora.",
     "placements": [
       {
         "position": 1,
-        "medal": "GOLD",
-        "points": 5,
         "studentIds": [
           "UAI05BT12405",
           "UAI05BT22509"
@@ -241,8 +165,6 @@
       },
       {
         "position": 2,
-        "medal": "SILVER",
-        "points": 3,
         "studentIds": [
           "UAI02MFC2547",
           "UAI04BBA2648"
@@ -251,33 +173,32 @@
       },
       {
         "position": 3,
-        "medal": "BRONZE",
-        "points": 1,
         "studentIds": [
           "UAI05BT12421",
           "UAI02MFC26008"
         ],
-        "note": "Men's Doubles Semifinalists"
+        "note": "Men's Doubles Semifinalists (Podium)"
+      },
+      {
+        "position": 4,
+        "studentIds": [
+          "UAI04BBA2541",
+          "UAI02MBD26085"
+        ],
+        "note": "Men's Doubles Semifinalists (4th Place)"
       }
     ],
     "participantStudentIds": [
-      "UAI08BTS2503",
       "UAI02MGM2508",
-      "UAI-SR-0895",
       "UAI-SR-0914",
       "UAI04BBA2612",
-      "UAI08BTS2505",
       "UAI05BT22509",
       "UAI02MBA26001",
       "UAI04BBA2625",
       "UAI04BBA2617",
       "UAI05BT12503",
-      "UAI02BI12525",
-      "UAI02MBA26021",
       "UAI02MBD26058",
       "UAI02MBD26026",
-      "UAI02MBD26031",
-      "UAI02BI12529",
       "UAI02MBA26035",
       "UAI05BT12557",
       "UAI-SR-0887",
@@ -287,10 +208,8 @@
       "UAI02MBA26028",
       "UAI05BT22430",
       "UAI04BBA2629",
-      "UAI10BSP2506",
       "UAI02MFC26005",
       "UAI02BI12510",
-      "UAI05BT12412",
       "UAI05BT12405",
       "UAI-SR-0920",
       "UAI02MBD26004",
@@ -300,10 +219,8 @@
       "UAI05BT12540",
       "UAI05BT22536",
       "UAI04BBA2656",
-      "UAI-SR-0896",
       "UAI02MBA26015",
       "UAI02MFC26008",
-      "UAI10BSP2603",
       "UAI05BT12421",
       "UAI05BT22548",
       "UAI04BBA2627",
@@ -313,34 +230,26 @@
       "UAI02MBA26058",
       "UAI-SR-0839",
       "UAI02MBD26034",
-      "UAI05BT22551",
       "UAI05BT12525",
       "UAI04BBA2648",
-      "UAI02MBD26007",
       "UAI02MBD26015",
-      "UAI02MBA26045"
+      "UAI02MBA26045",
+      "UAI04BBA2541",
+      "UAI02MBD26085"
     ]
   },
   {
     "id": "shuttle-showdown-wd",
-    "name": "Shuttle Showdown — Women's Doubles",
-    "parentEvent": "Shuttle Showdown",
+    "parentEventId": "shuttle-showdown",
+    "name": "Women's Doubles",
     "sport": "Badminton",
     "division": "Women's Doubles",
-    "date": "February 2026",
-    "venue": "UAI Main Indoor Sports Complex",
-    "summary": "Synchronized teamwork and clinical tactical execution led Janhavi Patil & Gauri Paricharak to the Women's Doubles title over runners-up Hritiza Bandral & Mohi Jain.",
-    "scoringScheme": {
-      "gold": 5,
-      "silver": 3,
-      "bronze": 1,
-      "participation": 0
-    },
+    "date": "October 25, 2026",
+    "venue": "UAI Main Indoor Sports Complex, Karjat",
+    "summary": "High-speed doubles showdown. Janhavi Patil and Gauri Paricharak triumphed in a thrilling championship showdown against Hritiza Bandral and Mohi Jain.",
     "placements": [
       {
         "position": 1,
-        "medal": "GOLD",
-        "points": 5,
         "studentIds": [
           "UAI10BSP2506",
           "UAI08BTS2503"
@@ -349,8 +258,6 @@
       },
       {
         "position": 2,
-        "medal": "SILVER",
-        "points": 3,
         "studentIds": [
           "UAI02MBD26029",
           "UAI02BI12529"
@@ -359,96 +266,53 @@
       },
       {
         "position": 3,
-        "medal": "BRONZE",
-        "points": 1,
         "studentIds": [
           "UAI02BI12525",
           "UAI02BI12533"
         ],
-        "note": "Women's Doubles Semifinalists"
+        "note": "Women's Doubles Semifinalists (Podium)"
+      },
+      {
+        "position": 4,
+        "studentIds": [
+          "UAI02MBA26031",
+          "UAI02MBA26027"
+        ],
+        "note": "Women's Doubles Semifinalists (4th Place)"
       }
     ],
     "participantStudentIds": [
       "UAI08BTS2503",
-      "UAI02MGM2508",
       "UAI-SR-0895",
-      "UAI-SR-0914",
-      "UAI04BBA2612",
       "UAI08BTS2505",
-      "UAI05BT22509",
-      "UAI02MBA26001",
-      "UAI04BBA2625",
-      "UAI04BBA2617",
-      "UAI05BT12503",
       "UAI02BI12525",
       "UAI02MBA26021",
-      "UAI02MBD26058",
-      "UAI02MBD26026",
       "UAI02MBD26031",
       "UAI02BI12529",
-      "UAI02MBA26035",
-      "UAI05BT12557",
-      "UAI-SR-0887",
-      "UAI02MBD26017",
-      "UAI02MBA26046",
-      "UAI05BT12556",
-      "UAI02MBA26028",
       "UAI02BI12533",
-      "UAI05BT22430",
-      "UAI04BBA2629",
       "UAI10BSP2506",
-      "UAI02MFC26005",
-      "UAI02BI12510",
       "UAI05BT12412",
-      "UAI05BT12405",
-      "UAI-SR-0920",
-      "UAI02MBD26004",
-      "UAI02MGM2557",
-      "UAI02MBD26048",
-      "UAI05BT12540",
-      "UAI05BT22536",
-      "UAI04BBA2656",
       "UAI-SR-0896",
-      "UAI02MBA26015",
       "UAI10BSP2603",
-      "UAI05BT12421",
-      "UAI05BT22548",
-      "UAI04BBA2627",
-      "UAI-SR-0918",
-      "UAI04BBA2518",
-      "UAI02MBD26044",
-      "UAI02MBA26058",
-      "UAI-SR-0839",
-      "UAI02MBD26034",
       "UAI05BT22551",
-      "UAI05BT12525",
-      "UAI04BBA2648",
       "UAI02MBD26007",
       "UAI02MBD26029",
-      "UAI02MBD26015",
-      "UAI02MBA26045"
+      "UAI02MBA26031",
+      "UAI02MBA26027"
     ]
   },
   {
     "id": "shuttle-showdown-xd",
-    "name": "Shuttle Showdown — Mixed Doubles",
-    "parentEvent": "Shuttle Showdown",
+    "parentEventId": "shuttle-showdown",
+    "name": "Mixed Doubles",
     "sport": "Badminton",
     "division": "Mixed Doubles",
-    "date": "February 2026",
-    "venue": "UAI Main Indoor Sports Complex",
-    "summary": "Thrilling mixed doubles action marked by relentless fast-paced defense. Hritiza Bandral & Bhavya Jindal forged an unstoppable partnership to capture gold in straight games.",
-    "scoringScheme": {
-      "gold": 5,
-      "silver": 3,
-      "bronze": 1,
-      "participation": 0
-    },
+    "date": "October 26, 2026",
+    "venue": "UAI Main Indoor Sports Complex, Karjat",
+    "summary": "Tactical excellence in mixed court partnerships. Hritiza Bandral and Bhavya Jindal claimed the mixed doubles title over Palak Dedhia and Talari Sandeep.",
     "placements": [
       {
         "position": 1,
-        "medal": "GOLD",
-        "points": 5,
         "studentIds": [
           "UAI02MBD26029",
           "UAI05BT22509"
@@ -457,8 +321,6 @@
       },
       {
         "position": 2,
-        "medal": "SILVER",
-        "points": 3,
         "studentIds": [
           "UAI04BBA2523",
           "UAI05BT22548"
@@ -467,13 +329,19 @@
       },
       {
         "position": 3,
-        "medal": "BRONZE",
-        "points": 1,
         "studentIds": [
           "UAI02MBA26009",
           "UAI02MBA26046"
         ],
-        "note": "Mixed Doubles Semifinalists"
+        "note": "Mixed Doubles Semifinalists (Podium)"
+      },
+      {
+        "position": 4,
+        "studentIds": [
+          "UAI02BI12533",
+          "UAI05BT22430"
+        ],
+        "note": "Mixed Doubles Semifinalists (4th Place)"
       }
     ],
     "participantStudentIds": [
@@ -535,29 +403,22 @@
       "UAI02MBD26007",
       "UAI02MBD26029",
       "UAI02MBD26015",
-      "UAI02MBA26045"
+      "UAI02MBA26045",
+      "UAI02BI12533"
     ]
   },
   {
     "id": "carnival-badminton",
-    "name": "Carnival — Badminton",
-    "parentEvent": "Carnival",
+    "parentEventId": "carnival",
+    "name": "Carnival: Badminton",
     "sport": "Badminton",
-    "division": "Doubles",
-    "date": "February 2026",
-    "venue": "UAI Main Indoor Sports Complex",
-    "summary": "High-octane campus festival badminton showdown featuring competitive doubles fixtures. The dynamic duo of Bhavya Jindal & Akhil Barman clinched the crown in an edge-of-the-seat 3-set finale.",
-    "scoringScheme": {
-      "gold": 5,
-      "silver": 3,
-      "bronze": 1,
-      "participation": 0
-    },
+    "division": "Doubles Championship",
+    "date": "November 12, 2026",
+    "venue": "Main Sports Complex",
+    "summary": "Festival doubles competition featuring top-tier team chemistry and lightning rallies.",
     "placements": [
       {
         "position": 1,
-        "medal": "GOLD",
-        "points": 5,
         "studentIds": [
           "UAI05BT22509",
           "UAI05BT12405"
@@ -566,8 +427,6 @@
       },
       {
         "position": 2,
-        "medal": "SILVER",
-        "points": 3,
         "studentIds": [
           "UAI02MFC2547",
           "UAI04BBA2648"
@@ -576,13 +435,19 @@
       },
       {
         "position": 3,
-        "medal": "BRONZE",
-        "points": 1,
         "studentIds": [
           "UAI05BT12421",
           "UAI02MFC26008"
         ],
-        "note": "Carnival Badminton 3rd Place"
+        "note": "Carnival Badminton Semifinalists (Podium)"
+      },
+      {
+        "position": 4,
+        "studentIds": [
+          "UAI02MBA26011",
+          "UAI02MBD26048"
+        ],
+        "note": "Carnival Badminton 4th Place"
       }
     ],
     "participantStudentIds": [
@@ -643,52 +508,47 @@
       "UAI04BBA2648",
       "UAI02MBD26007",
       "UAI02MBD26015",
-      "UAI02MBA26045"
+      "UAI02MBA26045",
+      "UAI02MBA26011"
     ]
   },
   {
     "id": "carnival-pool",
-    "name": "Carnival — 8-Ball Pool",
-    "parentEvent": "Carnival",
-    "sport": "Pool",
-    "division": "Singles",
-    "date": "February 2026",
-    "venue": "Student Recreational Clubhouse",
-    "summary": "Precision cues, tactical banking, and nerve-testing pressure defined the 8-Ball Pool tournament. Param Shah demonstrated surgical pot accuracy through every round to capture individual gold.",
-    "scoringScheme": {
-      "gold": 5,
-      "silver": 3,
-      "bronze": 1,
-      "participation": 0
-    },
+    "parentEventId": "carnival",
+    "name": "Carnival: 8-Ball Pool",
+    "sport": "Pool (Billiards)",
+    "division": "Open Singles Knockout",
+    "date": "November 13, 2026",
+    "venue": "Student Activity Center — Billiards Lounge",
+    "summary": "Tactical green-baize showdown with potting consistency and cue ball mastery.",
     "placements": [
       {
         "position": 1,
-        "medal": "GOLD",
-        "points": 5,
         "studentIds": [
           "UAI05BT22527"
         ],
-        "note": "8-Ball Pool Champion"
+        "note": "Pool Champion (Gold Medalist)"
       },
       {
         "position": 2,
-        "medal": "SILVER",
-        "points": 3,
         "studentIds": [
           "UAI02MBA26007"
         ],
-        "note": "8-Ball Pool Runner-Up"
+        "note": "Pool Runner-Up (Silver Medalist)"
       },
       {
         "position": 3,
-        "medal": "BRONZE",
-        "points": 1,
         "studentIds": [
-          "UAI02MBA26011",
+          "UAI02MBA26011"
+        ],
+        "note": "Pool 3rd Place (Bronze Medalist)"
+      },
+      {
+        "position": 4,
+        "studentIds": [
           "UAI02MBD26048"
         ],
-        "note": "8-Ball Pool Joint Bronze Medalists"
+        "note": "Pool 4th Place"
       }
     ],
     "participantStudentIds": [
@@ -747,47 +607,42 @@
     ]
   },
   {
-    "id": "carnival-cricket",
-    "name": "Carnival — Box Cricket",
-    "parentEvent": "Carnival",
+    "id": "carnival-box-cricket",
+    "parentEventId": "carnival",
+    "name": "Carnival: Box Cricket",
     "sport": "Box Cricket",
-    "division": "Team Championship",
-    "date": "February 2026",
-    "venue": "Floodlit Campus Sports Turf",
-    "summary": "Rapid-fire 6-a-side box cricket filled with clutch run-chases, tight death overs, and electric fielding under lights. Shivam's Strikers emerged victorious after defending 14 runs in a dramatic final over.",
-    "scoringScheme": {
-      "gold": 5,
-      "silver": 3,
-      "bronze": 1,
-      "participation": 0
-    },
+    "division": "8-a-side Turf League",
+    "date": "November 14–15, 2026",
+    "venue": "UAI Campus Floodlit Turf",
+    "summary": "High-voltage gully cricket under stadium floodlights with thrilling finishes.",
     "placements": [
       {
         "position": 1,
-        "medal": "GOLD",
-        "points": 5,
         "studentIds": [
           "UAI04BBA2428"
         ],
-        "note": "Winning Captain — Shivam's Strikers"
+        "note": "Box Cricket Champions (Gold)"
       },
       {
         "position": 2,
-        "medal": "SILVER",
-        "points": 3,
         "studentIds": [
-          "UAI02BI12562"
+          "UAI02MBA2534"
         ],
-        "note": "Runner-Up Captain — Rishav's Royals"
+        "note": "Box Cricket Runners-Up (Silver)"
       },
       {
         "position": 3,
-        "medal": "BRONZE",
-        "points": 1,
         "studentIds": [
           "UAI02MBD26017"
         ],
-        "note": "3rd Place Captain — Avesh's All-Stars"
+        "note": "Box Cricket 3rd Place (Bronze)"
+      },
+      {
+        "position": 4,
+        "studentIds": [
+          "UAI02MBD26049"
+        ],
+        "note": "Box Cricket 4th Place"
       }
     ],
     "participantStudentIds": [
@@ -906,7 +761,8 @@
       "UAI02MBA26062",
       "UAI02MBD26005",
       "UAI02MBA2502",
-      "UAI02MFC26013"
+      "UAI02MFC26013",
+      "UAI02MBA2534"
     ]
   }
 ]
