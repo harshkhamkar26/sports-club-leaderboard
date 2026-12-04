@@ -15,17 +15,17 @@ export default function ThankYou() {
             <span className="material-symbols-outlined text-5xl text-[#D4AF37]">check_circle</span>
           </div>
           
-          <h1 className="font-display text-5xl md:text-7xl font-black uppercase text-white tracking-tight drop-shadow-2xl mb-4">
+          <h1 className="font-display text-5xl md:text-7xl font-black uppercase text-[var(--text-primary)] tracking-tight drop-shadow-2xl mb-4">
             Thank You
           </h1>
           
-          <p className="font-sans text-xl text-white/70 mb-10 max-w-md mx-auto">
+          <p className="font-sans text-xl text-[var(--text-primary)] mb-10 max-w-md mx-auto">
             Your submission has been received. Our team will review it and get back to you shortly.
           </p>
           
           <Link 
             href="/"
-            className="inline-flex items-center gap-2 bg-[#D4AF37] text-black font-sans text-sm font-bold uppercase tracking-widest px-8 py-4 rounded-full hover:bg-white transition-colors"
+            className="inline-flex items-center gap-2 bg-[#D4AF37] text-black font-sans text-sm font-bold uppercase tracking-widest px-8 py-4 rounded-full hover:bg-[var(--accent-gold-hover)] transition-colors"
           >
             <span className="material-symbols-outlined text-xl">home</span>
             Return Home

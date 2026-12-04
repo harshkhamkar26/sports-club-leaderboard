@@ -1,14 +1,24 @@
 /**
- * UAI Sports Club — Core Tournament & Scoring Engine
- * Reads scoringConfig.json as the single source of truth for point values and medals.
- * Supports Main Events, Sub-Events, Placements (1st-4th), Participation (1 pt),
- * Leader Intelligence, Multi-tier Standings, and Event/Sub-Event Leaderboard Filtering.
+ * UAI Sports Club — Core Tournament, Medals, Schools Drill-Down & Category Engine
+ * - Reads scoringConfig.json as the single source of truth for point values & medals.
+ * - Strictly separates MEN and WOMEN categories (NO mixed Overall Standings anywhere).
+ * - Team events award 1 medal per team in school/sport/event tallies; Individual events award 1 per athlete.
+ * - Ranking order: Gold (DESC) -> Silver (DESC) -> Bronze (DESC) -> Total Points (DESC) -> Name (ASC).
+ * - Multi-level medal reconciliation: Event -> Sport -> School -> Category Totals.
  */
 
 import scoringConfigJson from '../config/scoringConfig.json';
 import studentsJson from '../data/students.json';
 import mainEventsJson from '../data/main_events.json';
 import eventRecordsJson from '../data/event_records.json';
+import sportsCatalogJson from '../data/sports_catalog.json';
+
+export type EventCategory = 'MEN' | 'WOMEN';
+export type EventType = 'INDIVIDUAL' | 'TEAM';
+export type EventStatus = 'SCHEDULED' | 'ONGOING' | 'COMPLETED';
+
+export const TIE_BREAK_RULE_TEXT =
+  'Gold Medals (DESC) → Silver Medals (DESC) → Bronze Medals (DESC) → Total Points (DESC) → Alphabetical Name (ASC)';
 
 export interface ScoringTier {
   position: number;
@@ -33,7 +43,7 @@ export interface StudentMaster {
   name: string;
   registrationId: string | null;
   rollNumber: string;
-  gender: 'MALE' | 'FEMALE' | 'OTHER';
+  gender: 'MALE' | 'FEMALE';
   school: {
     name: string;
     code: string;
@@ -46,6 +56,17 @@ export interface StudentMaster {
   className: string;
   house: string | null;
   photoUrl: string | null;
+}
+
+export interface SportCatalogItem {
+  id: string;
+  slug: string;
+  name: string;
+  icon: string;
+  description: string;
+  isTeamSport: boolean;
+  isActive: boolean;
+  displayOrder: number;
 }
 
 export interface MainEvent {
@@ -61,15 +82,21 @@ export interface MainEvent {
 export interface PlacementRecord {
   position: 1 | 2 | 3 | 4;
   studentIds: string[];
+  teamName?: string;
+  teamSchoolCode?: string;
   note: string;
 }
 
 export interface SubEventRecord {
   id: string;
   parentEventId: string;
+  sportId?: string;
   name: string;
   sport: string;
   division?: string;
+  category: EventCategory;
+  eventType: EventType;
+  status: EventStatus;
   date: string;
   venue: string;
   summary: string;
@@ -84,6 +111,8 @@ export interface AwardRecord {
   parentEventId: string;
   parentEvent?: string;
   sport: string;
+  category: EventCategory;
+  eventType: EventType;
   division?: string;
   position: 1 | 2 | 3 | 4 | 0;
   medal: 'GOLD' | 'SILVER' | 'BRONZE' | 'NONE';
@@ -92,7 +121,7 @@ export interface AwardRecord {
 }
 
 export interface ComputedStudent extends StudentMaster {
-  rank: number;
+  categoryRank: number;
   totalPoints: number;
   eventsCount: number;
   medals: {
@@ -103,6 +132,7 @@ export interface ComputedStudent extends StudentMaster {
   fourthPlaces: number;
   participationsOnly: number;
   eventsParticipated: string[];
+  sportsParticipated: string[];
   awards: AwardRecord[];
   recentAwards: string[];
   mainEventBreakdown: Record<string, number>;
@@ -120,6 +150,26 @@ export function getRawMainEvents(): MainEvent[] {
 
 export function getRawSubEvents(): SubEventRecord[] {
   return eventRecordsJson as unknown as SubEventRecord[];
+}
+
+export function getRawSports(): SportCatalogItem[] {
+  return [...(sportsCatalogJson as unknown as SportCatalogItem[])].sort(
+    (a, b) => a.displayOrder - b.displayOrder || a.name.localeCompare(b.name)
+  );
+}
+
+// ─── COMPARATOR (TASK 4: GOLD -> SILVER -> BRONZE -> POINTS -> NAME) ──────────
+
+export function compareStandings(
+  a: { medals: { gold: number; silver: number; bronze: number }; totalPoints: number; fourthPlaces?: number; name: string },
+  b: { medals: { gold: number; silver: number; bronze: number }; totalPoints: number; fourthPlaces?: number; name: string }
+): number {
+  if (b.medals.gold !== a.medals.gold) return b.medals.gold - a.medals.gold;
+  if (b.medals.silver !== a.medals.silver) return b.medals.silver - a.medals.silver;
+  if (b.medals.bronze !== a.medals.bronze) return b.medals.bronze - a.medals.bronze;
+  if (b.totalPoints !== a.totalPoints) return b.totalPoints - a.totalPoints;
+  if ((b.fourthPlaces || 0) !== (a.fourthPlaces || 0)) return (b.fourthPlaces || 0) - (a.fourthPlaces || 0);
+  return a.name.localeCompare(b.name);
 }
 
 // ─── COMPUTATION ENGINE ───────────────────────────────────────────────────────
@@ -143,22 +193,23 @@ export function computeAllStudents(): ComputedStudent[] {
   for (const s of rawStudents) {
     studentMap.set(s.id, {
       ...s,
-      rank: 0,
+      categoryRank: 0,
       totalPoints: 0,
       eventsCount: 0,
       medals: { gold: 0, silver: 0, bronze: 0 },
       fourthPlaces: 0,
       participationsOnly: 0,
       eventsParticipated: [],
+      sportsParticipated: [],
       awards: [],
       recentAwards: [],
       mainEventBreakdown: {},
     });
   }
 
-  // Iterate over each sub-event
   for (const sub of subEvents) {
     const placedSetInSub = new Set<string>();
+    const expectedGender = sub.category === 'WOMEN' ? 'FEMALE' : 'MALE';
 
     // 1. Process 1st - 4th Placements
     for (const plc of sub.placements) {
@@ -168,57 +219,25 @@ export function computeAllStudents(): ComputedStudent[] {
       else if (plc.position === 4) tier = config.fourth;
 
       for (const sid of plc.studentIds) {
-        placedSetInSub.add(sid);
         const student = studentMap.get(sid);
-        if (student) {
-          if (!student.eventsParticipated.includes(sub.id)) {
-            student.eventsParticipated.push(sub.id);
-          }
+        if (!student || student.gender !== expectedGender) continue;
 
-          if (plc.position === 1) student.medals.gold += 1;
-          else if (plc.position === 2) student.medals.silver += 1;
-          else if (plc.position === 3) student.medals.bronze += 1;
-          else if (plc.position === 4) student.fourthPlaces += 1;
-
-          student.totalPoints += tier.points;
-          student.mainEventBreakdown[sub.parentEventId] =
-            (student.mainEventBreakdown[sub.parentEventId] || 0) + tier.points;
-
-          student.awards.push({
-            subEventId: sub.id,
-            subEventName: sub.name,
-            eventName: sub.name,
-            parentEventId: sub.parentEventId,
-            parentEvent: sub.parentEventId,
-            sport: sub.sport,
-            division: sub.division,
-            position: plc.position,
-            medal: tier.medal,
-            points: tier.points,
-            note: plc.note,
-          });
-
-          const medalIcon =
-            tier.medal === 'GOLD' ? '🥇' : tier.medal === 'SILVER' ? '🥈' : tier.medal === 'BRONZE' ? '🥉' : '🎖️';
-          student.recentAwards.push(`${medalIcon} ${sub.name} — ${plc.note} (+${tier.points} PTS)`);
-        }
-      }
-    }
-
-    // 2. Process Participants who did not place in top 4 (Participation point: 1 pt)
-    for (const sid of sub.participantStudentIds) {
-      if (placedSetInSub.has(sid)) continue; // already awarded top 4 placement
-
-      const student = studentMap.get(sid);
-      if (student) {
+        placedSetInSub.add(sid);
         if (!student.eventsParticipated.includes(sub.id)) {
           student.eventsParticipated.push(sub.id);
         }
+        if (!student.sportsParticipated.includes(sub.sport)) {
+          student.sportsParticipated.push(sub.sport);
+        }
 
-        student.participationsOnly += 1;
-        student.totalPoints += config.participation.points;
+        if (plc.position === 1) student.medals.gold += 1;
+        else if (plc.position === 2) student.medals.silver += 1;
+        else if (plc.position === 3) student.medals.bronze += 1;
+        else if (plc.position === 4) student.fourthPlaces += 1;
+
+        student.totalPoints += tier.points;
         student.mainEventBreakdown[sub.parentEventId] =
-          (student.mainEventBreakdown[sub.parentEventId] || 0) + config.participation.points;
+          (student.mainEventBreakdown[sub.parentEventId] || 0) + tier.points;
 
         student.awards.push({
           subEventId: sub.id,
@@ -227,17 +246,59 @@ export function computeAllStudents(): ComputedStudent[] {
           parentEventId: sub.parentEventId,
           parentEvent: sub.parentEventId,
           sport: sub.sport,
+          category: sub.category,
+          eventType: sub.eventType,
           division: sub.division,
-          position: 0,
-          medal: 'NONE',
-          points: config.participation.points,
-          note: 'Tournament Participation',
+          position: plc.position,
+          medal: tier.medal,
+          points: tier.points,
+          note: plc.note,
         });
+
+        const medalIcon =
+          tier.medal === 'GOLD' ? '🥇' : tier.medal === 'SILVER' ? '🥈' : tier.medal === 'BRONZE' ? '🥉' : '🎖️';
+        student.recentAwards.push(`${medalIcon} ${sub.name} — ${plc.note} (+${tier.points} PTS)`);
       }
+    }
+
+    // 2. Process Non-Placer Participants (Participation: 1 PT)
+    for (const sid of sub.participantStudentIds) {
+      if (placedSetInSub.has(sid)) continue;
+
+      const student = studentMap.get(sid);
+      if (!student || student.gender !== expectedGender) continue;
+
+      if (!student.eventsParticipated.includes(sub.id)) {
+        student.eventsParticipated.push(sub.id);
+      }
+      if (!student.sportsParticipated.includes(sub.sport)) {
+        student.sportsParticipated.push(sub.sport);
+      }
+
+      student.participationsOnly += 1;
+      student.totalPoints += config.participation.points;
+      student.mainEventBreakdown[sub.parentEventId] =
+        (student.mainEventBreakdown[sub.parentEventId] || 0) + config.participation.points;
+
+      student.awards.push({
+        subEventId: sub.id,
+        subEventName: sub.name,
+        eventName: sub.name,
+        parentEventId: sub.parentEventId,
+        parentEvent: sub.parentEventId,
+        sport: sub.sport,
+        category: sub.category,
+        eventType: sub.eventType,
+        division: sub.division,
+        position: 0,
+        medal: 'NONE',
+        points: config.participation.points,
+        note: 'Tournament Participation',
+      });
     }
   }
 
-  // 3. Update eventsCount and verify formula
+  // 3. Verify counts and assign independent categoryRank (NEVER mixed across Men & Women!)
   const allList = Array.from(studentMap.values());
   for (const s of allList) {
     s.eventsCount = s.eventsParticipated.length;
@@ -247,33 +308,155 @@ export function computeAllStudents(): ComputedStudent[] {
       s.medals.bronze * config.third.points +
       s.fourthPlaces * config.fourth.points +
       s.participationsOnly * config.participation.points;
-
     if (s.totalPoints !== verifiedPoints) {
-      console.warn(`[Sync Audit Auto-Correction] Student ${s.id} recalculated from ${s.totalPoints} to ${verifiedPoints}`);
       s.totalPoints = verifiedPoints;
     }
   }
 
-  // 4. Overall Sorting & Tie-Breaking Rule:
-  // Points (DESC) -> Gold (DESC) -> Silver (DESC) -> Bronze (DESC) -> 4th (DESC) -> Name (ASC)
-  const rankedList = [...allList].sort((a, b) => {
-    if (b.totalPoints !== a.totalPoints) return b.totalPoints - a.totalPoints;
-    if (b.medals.gold !== a.medals.gold) return b.medals.gold - a.medals.gold;
-    if (b.medals.silver !== a.medals.silver) return b.medals.silver - a.medals.silver;
-    if (b.medals.bronze !== a.medals.bronze) return b.medals.bronze - a.medals.bronze;
-    if (b.fourthPlaces !== a.fourthPlaces) return b.fourthPlaces - a.fourthPlaces;
-    return a.name.localeCompare(b.name);
+  const menList = allList.filter((s) => s.gender === 'MALE').sort(compareStandings);
+  menList.forEach((s, idx) => {
+    s.categoryRank = idx + 1;
   });
 
-  rankedList.forEach((s, idx) => {
-    s.rank = idx + 1;
+  const womenList = allList.filter((s) => s.gender === 'FEMALE').sort(compareStandings);
+  womenList.forEach((s, idx) => {
+    s.categoryRank = idx + 1;
   });
 
-  cachedComputedStudents = rankedList;
+  cachedComputedStudents = allList;
   return cachedComputedStudents;
 }
 
-// ─── MAIN EVENT ROLLUP & ABOUT OUR EVENTS ─────────────────────────────────────
+// ─── INDEPENDENT CATEGORY LEADERBOARDS (TASK 4 — NO COMBINED STANDINGS) ─────
+
+export interface FilterOption {
+  id: string;
+  name: string;
+  category: EventCategory | 'BOTH';
+  type: 'ALL' | 'MAIN_EVENT' | 'SUB_EVENT';
+}
+
+export function getAvailableEventFilters(category?: EventCategory): FilterOption[] {
+  const mainEvents = getRawMainEvents();
+  const subEvents = getRawSubEvents();
+
+  const options: FilterOption[] = [
+    {
+      id: 'all',
+      name: category === 'MEN' ? "All Men's Events" : category === 'WOMEN' ? "All Women's Events" : 'All Category Events',
+      category: category || 'BOTH',
+      type: 'ALL',
+    },
+  ];
+
+  mainEvents.forEach((me) => {
+    options.push({
+      id: me.id,
+      name: `${me.name}`,
+      category: 'BOTH',
+      type: 'MAIN_EVENT',
+    });
+  });
+
+  subEvents
+    .filter((se) => !category || se.category === category)
+    .forEach((se) => {
+      options.push({
+        id: se.id,
+        name: se.name,
+        category: se.category,
+        type: 'SUB_EVENT',
+      });
+    });
+
+  return options;
+}
+
+export function getCategoryLeaderboard(
+  category: EventCategory,
+  eventFilterId: string = 'all',
+  schoolFilter?: string
+): ComputedStudent[] {
+  const expectedGender = category === 'MEN' ? 'MALE' : 'FEMALE';
+  const allCategoryStudents = computeAllStudents().filter((s) => s.gender === expectedGender);
+  const subEvents = getRawSubEvents();
+  const mainEvents = getRawMainEvents();
+
+  let list = allCategoryStudents;
+
+  if (eventFilterId && eventFilterId !== 'all') {
+    const isMainEvent = mainEvents.some((me) => me.id === eventFilterId);
+    const relevantSubEvents = isMainEvent
+      ? subEvents.filter((se) => se.parentEventId === eventFilterId && se.category === category)
+      : subEvents.filter((se) => se.id === eventFilterId && se.category === category);
+
+    const subEventIdSet = new Set(relevantSubEvents.map((se) => se.id));
+
+    list = allCategoryStudents.map((s) => {
+      const relevantAwards = s.awards.filter((aw) => subEventIdSet.has(aw.subEventId));
+      const points = relevantAwards.reduce((acc, curr) => acc + curr.points, 0);
+      const golds = relevantAwards.filter((aw) => aw.position === 1).length;
+      const silvers = relevantAwards.filter((aw) => aw.position === 2).length;
+      const bronzes = relevantAwards.filter((aw) => aw.position === 3).length;
+      const fourths = relevantAwards.filter((aw) => aw.position === 4).length;
+
+      return {
+        ...s,
+        totalPoints: points,
+        eventsCount: relevantAwards.length,
+        medals: { gold: golds, silver: silvers, bronze: bronzes },
+        fourthPlaces: fourths,
+        participationsOnly: relevantAwards.filter((aw) => aw.position === 0).length,
+      };
+    });
+  }
+
+  if (schoolFilter && schoolFilter !== 'All') {
+    list = list.filter((s) => s.school.name === schoolFilter || s.school.code === schoolFilter);
+  }
+
+  const sorted = [...list].sort(compareStandings);
+  return sorted.map((s, idx) => ({ ...s, categoryRank: idx + 1 }));
+}
+
+export function getMenLeaderboard(eventFilterId: string = 'all', schoolFilter?: string): ComputedStudent[] {
+  return getCategoryLeaderboard('MEN', eventFilterId, schoolFilter);
+}
+
+export function getWomenLeaderboard(eventFilterId: string = 'all', schoolFilter?: string): ComputedStudent[] {
+  return getCategoryLeaderboard('WOMEN', eventFilterId, schoolFilter);
+}
+
+// ─── SEQUENTIAL ROSTER METHODS (SEPARATED BY GENDER) ────────────────────────
+
+export function getStudentsSequentialMen(schoolFilter?: string): ComputedStudent[] {
+  let list = computeAllStudents().filter((s) => s.gender === 'MALE');
+  if (schoolFilter && schoolFilter !== 'All') {
+    list = list.filter((s) => s.school.name === schoolFilter || s.school.code === schoolFilter);
+  }
+  return list.sort((a, b) => (a.rollNumber || a.id).localeCompare(b.rollNumber || b.id, undefined, { numeric: true }));
+}
+
+export function getStudentsSequentialWomen(schoolFilter?: string): ComputedStudent[] {
+  let list = computeAllStudents().filter((s) => s.gender === 'FEMALE');
+  if (schoolFilter && schoolFilter !== 'All') {
+    list = list.filter((s) => s.school.name === schoolFilter || s.school.code === schoolFilter);
+  }
+  return list.sort((a, b) => (a.rollNumber || a.id).localeCompare(b.rollNumber || b.id, undefined, { numeric: true }));
+}
+
+export function getAvailableSchools(): { name: string; code: string; short: string; color: string }[] {
+  const all = computeAllStudents();
+  const map = new Map<string, { name: string; code: string; short: string; color: string }>();
+  for (const s of all) {
+    if (!map.has(s.school.code)) {
+      map.set(s.school.code, s.school);
+    }
+  }
+  return Array.from(map.values()).sort((a, b) => a.name.localeCompare(b.name));
+}
+
+// ─── MAIN EVENT ROLLUP (WITH MEN/WOMEN COUNTS) ───────────────────────────────
 
 export interface MainEventRollup extends MainEvent {
   subEvents: SubEventRecord[];
@@ -287,6 +470,7 @@ export interface MainEventRollup extends MainEvent {
   topPerformers: {
     studentId: string;
     studentName: string;
+    gender: 'MALE' | 'FEMALE';
     schoolCode: string;
     points: number;
     medals: { gold: number; silver: number; bronze: number };
@@ -309,26 +493,25 @@ export function getMainEventsRollup(): MainEventRollup[] {
     subs.forEach((s) => {
       s.participantStudentIds.forEach((pid) => participantSet.add(pid));
       s.placements.forEach((p) => {
+        const medalUnits = s.eventType === 'TEAM' ? 1 : p.studentIds.length;
         if (p.position === 1) {
-          goldCount += p.studentIds.length;
+          goldCount += medalUnits;
           totalPoints += p.studentIds.length * SCORING_CONFIG.first.points;
         } else if (p.position === 2) {
-          silverCount += p.studentIds.length;
+          silverCount += medalUnits;
           totalPoints += p.studentIds.length * SCORING_CONFIG.second.points;
         } else if (p.position === 3) {
-          bronzeCount += p.studentIds.length;
+          bronzeCount += medalUnits;
           totalPoints += p.studentIds.length * SCORING_CONFIG.third.points;
         } else if (p.position === 4) {
           totalPoints += p.studentIds.length * SCORING_CONFIG.fourth.points;
         }
       });
-      // Add participation points for non-placers in sub
       const placedSet = new Set(s.placements.flatMap((p) => p.studentIds));
       const nonPlacerCount = s.participantStudentIds.filter((pid) => !placedSet.has(pid)).length;
       totalPoints += nonPlacerCount * SCORING_CONFIG.participation.points;
     });
 
-    // Top performers in this main event
     const performerPoints: { student: ComputedStudent; points: number }[] = [];
     computedStudents.forEach((cs) => {
       const pts = cs.mainEventBreakdown[me.id] || 0;
@@ -337,13 +520,18 @@ export function getMainEventsRollup(): MainEventRollup[] {
       }
     });
 
-    performerPoints.sort((a, b) => b.points - a.points);
-    const topPerformers = performerPoints.slice(0, 5).map((p) => {
-      // count medals in this main event
+    performerPoints.sort((a, b) => {
+      const diff = b.points - a.points;
+      if (diff !== 0) return diff;
+      return compareStandings(a.student, b.student);
+    });
+
+    const topPerformers = performerPoints.slice(0, 6).map((p) => {
       const mainAwards = p.student.awards.filter((aw) => aw.parentEventId === me.id);
       return {
         studentId: p.student.id,
         studentName: p.student.name,
+        gender: p.student.gender,
         schoolCode: p.student.school.code,
         points: p.points,
         medals: {
@@ -358,188 +546,20 @@ export function getMainEventsRollup(): MainEventRollup[] {
       ...me,
       subEvents: subs,
       totalPointsAwarded: totalPoints,
-      totalMedals: {
-        gold: goldCount,
-        silver: silverCount,
-        bronze: bronzeCount,
-      },
+      totalMedals: { gold: goldCount, silver: silverCount, bronze: bronzeCount },
       totalParticipants: participantSet.size,
       topPerformers,
     };
   });
 }
 
-// ─── LEADERBOARD WITH EVENT & SUB-EVENT FILTERING (STEP 6) ───────────────────
-
-export interface FilterOption {
-  id: string;
-  name: string;
-  type: 'ALL' | 'MAIN_EVENT' | 'SUB_EVENT';
-}
-
-export function getAvailableEventFilters(): FilterOption[] {
-  const mainEvents = getRawMainEvents();
-  const subEvents = getRawSubEvents();
-
-  const options: FilterOption[] = [
-    { id: 'all', name: 'All Events (Overall University)', type: 'ALL' },
-  ];
-
-  mainEvents.forEach((me) => {
-    options.push({ id: me.id, name: `${me.name} (All Sub-Events)`, type: 'MAIN_EVENT' });
-  });
-
-  subEvents.forEach((se) => {
-    options.push({ id: se.id, name: `${se.name}`, type: 'SUB_EVENT' });
-  });
-
-  return options;
-}
-
-export function getFilteredLeaderboard(
-  eventFilterId: string = 'all',
-  schoolFilter?: string,
-  genderFilter?: 'MALE' | 'FEMALE'
-): ComputedStudent[] {
-  const allStudents = computeAllStudents();
-  const subEvents = getRawSubEvents();
-  const mainEvents = getRawMainEvents();
-
-  // If 'all', return overall computation
-  if (!eventFilterId || eventFilterId === 'all') {
-    let list = allStudents;
-    if (genderFilter) {
-      list = list.filter((s) => s.gender === genderFilter);
-    }
-    if (schoolFilter && schoolFilter !== 'All') {
-      list = list.filter((s) => s.school.name === schoolFilter || s.school.code === schoolFilter);
-    }
-    return list;
-  }
-
-  // Check if filtering by Main Event
-  const isMainEvent = mainEvents.some((me) => me.id === eventFilterId);
-  const relevantSubEvents = isMainEvent
-    ? subEvents.filter((se) => se.parentEventId === eventFilterId)
-    : subEvents.filter((se) => se.id === eventFilterId);
-
-  const subEventIdSet = new Set(relevantSubEvents.map((se) => se.id));
-
-  // Compute standings specifically for this filter
-  const filterRanked = allStudents
-    .map((s) => {
-      const relevantAwards = s.awards.filter((aw) => subEventIdSet.has(aw.subEventId));
-      const points = relevantAwards.reduce((acc, curr) => acc + curr.points, 0);
-      const golds = relevantAwards.filter((aw) => aw.position === 1).length;
-      const silvers = relevantAwards.filter((aw) => aw.position === 2).length;
-      const bronzes = relevantAwards.filter((aw) => aw.position === 3).length;
-      const fourths = relevantAwards.filter((aw) => aw.position === 4).length;
-
-      return {
-        ...s,
-        totalPoints: points,
-        eventsCount: relevantAwards.length,
-        medals: { gold: golds, silver: silvers, bronze: bronzes },
-        fourthPlaces: fourths,
-        participationsOnly: relevantAwards.filter((aw) => aw.position === 0).length,
-      };
-    })
-    .filter((s) => {
-      if (genderFilter && s.gender !== genderFilter) return false;
-      if (schoolFilter && schoolFilter !== 'All') {
-        if (s.school.name !== schoolFilter && s.school.code !== schoolFilter) return false;
-      }
-      return true;
-    });
-
-  // Sort: Points DESC -> Golds DESC -> Silvers DESC -> Bronzes DESC -> 4th DESC -> Name ASC
-  filterRanked.sort((a, b) => {
-    if (b.totalPoints !== a.totalPoints) return b.totalPoints - a.totalPoints;
-    if (b.medals.gold !== a.medals.gold) return b.medals.gold - a.medals.gold;
-    if (b.medals.silver !== a.medals.silver) return b.medals.silver - a.medals.silver;
-    if (b.medals.bronze !== a.medals.bronze) return b.medals.bronze - a.medals.bronze;
-    if (b.fourthPlaces !== a.fourthPlaces) return b.fourthPlaces - a.fourthPlaces;
-    return a.name.localeCompare(b.name);
-  });
-
-  filterRanked.forEach((s, idx) => {
-    s.rank = idx + 1;
-  });
-
-  return filterRanked;
-}
-
-export function getOverallLeaderboard(schoolFilter?: string): ComputedStudent[] {
-  return getFilteredLeaderboard('all', schoolFilter);
-}
-
-export function getMenLeaderboard(schoolFilter?: string): ComputedStudent[] {
-  return getFilteredLeaderboard('all', schoolFilter, 'MALE');
-}
-
-export function getWomenLeaderboard(schoolFilter?: string): ComputedStudent[] {
-  return getFilteredLeaderboard('all', schoolFilter, 'FEMALE');
-}
-
-// ─── SEQUENTIAL ROSTER METHODS (STEP 5) ───────────────────────────────────────
-
-export function getStudentsSequentialOverall(schoolFilter?: string): ComputedStudent[] {
-  const all = computeAllStudents();
-  let list = all;
-  if (schoolFilter && schoolFilter !== 'All') {
-    list = list.filter((s) => s.school.name === schoolFilter || s.school.code === schoolFilter);
-  }
-
-  // All Men first (sorted by rollNumber/ID), then All Women (sorted by rollNumber/ID)
-  const men = list
-    .filter((s) => s.gender === 'MALE')
-    .sort((a, b) => (a.rollNumber || a.id).localeCompare(b.rollNumber || b.id));
-
-  const women = list
-    .filter((s) => s.gender === 'FEMALE')
-    .sort((a, b) => (a.rollNumber || a.id).localeCompare(b.rollNumber || b.id));
-
-  const others = list
-    .filter((s) => s.gender !== 'MALE' && s.gender !== 'FEMALE')
-    .sort((a, b) => (a.rollNumber || a.id).localeCompare(b.rollNumber || b.id));
-
-  return [...men, ...women, ...others];
-}
-
-export function getStudentsSequentialMen(schoolFilter?: string): ComputedStudent[] {
-  const all = computeAllStudents().filter((s) => s.gender === 'MALE');
-  let list = all;
-  if (schoolFilter && schoolFilter !== 'All') {
-    list = list.filter((s) => s.school.name === schoolFilter || s.school.code === schoolFilter);
-  }
-  return list.sort((a, b) => (a.rollNumber || a.id).localeCompare(b.rollNumber || b.id));
-}
-
-export function getStudentsSequentialWomen(schoolFilter?: string): ComputedStudent[] {
-  const all = computeAllStudents().filter((s) => s.gender === 'FEMALE');
-  let list = all;
-  if (schoolFilter && schoolFilter !== 'All') {
-    list = list.filter((s) => s.school.name === schoolFilter || s.school.code === schoolFilter);
-  }
-  return list.sort((a, b) => (a.rollNumber || a.id).localeCompare(b.rollNumber || b.id));
-}
-
-export function getAvailableSchools(): { name: string; code: string; short: string; color: string }[] {
-  const all = computeAllStudents();
-  const map = new Map<string, { name: string; code: string; short: string; color: string }>();
-  for (const s of all) {
-    if (!map.has(s.school.name)) {
-      map.set(s.school.name, s.school);
-    }
-  }
-  return Array.from(map.values()).sort((a, b) => a.name.localeCompare(b.name));
-}
-
-// ─── STUDENT PROFILE & LEADER INTELLIGENCE (STEP 4) ───────────────────────────
+// ─── STUDENT PROFILE & CATEGORY INTELLIGENCE ─────────────────────────────────
 
 export interface GroupedSubEventItem {
   subEventId: string;
   subEventName: string;
+  category: EventCategory;
+  eventType: EventType;
   division?: string;
   sport: string;
   date: string;
@@ -563,20 +583,20 @@ export interface GroupedMainEventHistory {
 
 export interface StudentProfileData {
   student: ComputedStudent;
+  category: EventCategory;
+  categoryLabel: string;
   ranks: {
-    overall: number;
-    gender: number;
-    genderTotal: number;
-    batch: number;
+    categoryRank: number;
+    categoryTotal: number;
+    batchRank: number;
     batchTotal: number;
   };
   leaderStatus: {
     isLeader: boolean;
-    isOverallLeader: boolean;
-    isGenderLeader: boolean;
+    isCategoryLeader: boolean;
     isBatchLeader: boolean;
     leadMargin: number;
-    nextCompetitor: { name: string; points: number } | null;
+    nextCompetitor: { name: string; points: number; golds: number } | null;
     autoGeneratedHeadline: string | null;
   };
   pointsBreakdown: {
@@ -597,51 +617,42 @@ export interface StudentProfileData {
 
 export function getStudentProfile(studentId: string): StudentProfileData | null {
   const allStudents = computeAllStudents();
-  const student = allStudents.find((s) => s.id === studentId);
+  const student = allStudents.find((s) => s.id === studentId || s.rollNumber === studentId);
   if (!student) return null;
+
+  const category: EventCategory = student.gender === 'FEMALE' ? 'WOMEN' : 'MEN';
+  const categoryLabel = category === 'MEN' ? "Men's Standings" : "Women's Standings";
 
   const rawMainEvents = getRawMainEvents();
   const rawSubEvents = getRawSubEvents();
   const config = SCORING_CONFIG;
 
-  // 1. Calculate 3-tier standing ranks
-  const overallRank = student.rank;
+  const categoryList = allStudents.filter((s) => s.gender === student.gender).sort(compareStandings);
+  const categoryRank = categoryList.findIndex((s) => s.id === student.id) + 1;
 
-  const genderList = allStudents.filter((s) => s.gender === student.gender);
-  const genderRank = genderList.findIndex((s) => s.id === studentId) + 1;
+  const batchList = categoryList.filter((s) => s.school.code === student.school.code);
+  const batchRank = batchList.findIndex((s) => s.id === student.id) + 1;
 
-  const batchList = allStudents.filter((s) => s.school.name === student.school.name);
-  const batchRank = batchList.findIndex((s) => s.id === studentId) + 1;
-
-  // 2. Leader Intelligence Headline
-  const isOverallLeader = overallRank === 1;
-  const isGenderLeader = genderRank === 1;
+  const isCategoryLeader = categoryRank === 1;
   const isBatchLeader = batchRank === 1;
-  const isLeader = isOverallLeader || isGenderLeader || isBatchLeader;
+  const isLeader = isCategoryLeader || isBatchLeader;
 
   let leadMargin = 0;
-  let nextCompetitor: { name: string; points: number } | null = null;
+  let nextCompetitor: { name: string; points: number; golds: number } | null = null;
   let autoGeneratedHeadline: string | null = null;
 
-  if (isOverallLeader && allStudents.length > 1) {
-    const next = allStudents[1];
+  if (isCategoryLeader && categoryList.length > 1) {
+    const next = categoryList[1];
     leadMargin = student.totalPoints - next.totalPoints;
-    nextCompetitor = { name: next.name, points: next.totalPoints };
-    autoGeneratedHeadline = `Leading overall by ${leadMargin} point${leadMargin === 1 ? '' : 's'} ahead of ${next.name} (${next.totalPoints} PTS), with ${student.medals.gold} gold${student.medals.gold === 1 ? '' : 's'} across ${student.eventsCount} sub-events.`;
-  } else if (isGenderLeader && genderList.length > 1) {
-    const next = genderList[1];
-    leadMargin = student.totalPoints - next.totalPoints;
-    nextCompetitor = { name: next.name, points: next.totalPoints };
-    const categoryName = student.gender === 'MALE' ? "Men's Championship" : "Women's Championship";
-    autoGeneratedHeadline = `Leading ${categoryName} by ${leadMargin} point${leadMargin === 1 ? '' : 's'} ahead of ${next.name} (${next.totalPoints} PTS), with ${student.medals.gold} gold${student.medals.gold === 1 ? '' : 's'} across ${student.eventsCount} sub-events.`;
+    nextCompetitor = { name: next.name, points: next.totalPoints, golds: next.medals.gold };
+    autoGeneratedHeadline = `Ranked #1 in ${categoryLabel} with ${student.medals.gold} Gold, ${student.medals.silver} Silver, ${student.medals.bronze} Bronze (${student.totalPoints} PTS) ahead of ${next.name} (${next.medals.gold}G / ${next.totalPoints} PTS).`;
   } else if (isBatchLeader && batchList.length > 1) {
     const next = batchList[1];
     leadMargin = student.totalPoints - next.totalPoints;
-    nextCompetitor = { name: next.name, points: next.totalPoints };
-    autoGeneratedHeadline = `Top athlete in ${student.school.short} by ${leadMargin} point${leadMargin === 1 ? '' : 's'} ahead of ${next.name} (${next.totalPoints} PTS).`;
+    nextCompetitor = { name: next.name, points: next.totalPoints, golds: next.medals.gold };
+    autoGeneratedHeadline = `Top ${category === 'MEN' ? "Men's" : "Women's"} athlete in ${student.school.short} with ${student.medals.gold}G ${student.medals.silver}S ${student.medals.bronze}B (${student.totalPoints} PTS).`;
   }
 
-  // 3. Mathematical Points Breakdown
   const breakdownItems = student.awards.map((aw) => ({
     eventTitle: aw.subEventName,
     positionText:
@@ -661,13 +672,10 @@ export function getStudentProfile(studentId: string): StudentProfileData | null 
 
   let equationText = 'No competitive events recorded yet (0 PTS)';
   if (breakdownItems.length > 0) {
-    const parts = breakdownItems.map(
-      (b) => `${b.eventTitle} ${b.positionText} = ${b.pointsAwarded} PTS`
-    );
+    const parts = breakdownItems.map((b) => `${b.eventTitle} ${b.positionText} = ${b.pointsAwarded} PTS`);
     equationText = `${parts.join(' + ')} → Total = ${student.totalPoints} PTS`;
   }
 
-  // 4. Grouped Participation History by MAIN EVENT
   const historyList: GroupedSubEventItem[] = [];
   const mainEventGroupMap = new Map<string, GroupedMainEventHistory>();
 
@@ -683,10 +691,8 @@ export function getStudentProfile(studentId: string): StudentProfileData | null 
   }
 
   for (const sub of rawSubEvents) {
-    const isParticipant = sub.participantStudentIds.includes(student.id);
-    if (!isParticipant) continue;
+    if (!sub.participantStudentIds.includes(student.id)) continue;
 
-    // Check if placed in top 4
     let placedRecord: PlacementRecord | null = null;
     for (const plc of sub.placements) {
       if (plc.studentIds.includes(student.id)) {
@@ -705,6 +711,8 @@ export function getStudentProfile(studentId: string): StudentProfileData | null 
       item = {
         subEventId: sub.id,
         subEventName: sub.name,
+        category: sub.category,
+        eventType: sub.eventType,
         division: sub.division,
         sport: sub.sport,
         date: sub.date,
@@ -720,6 +728,8 @@ export function getStudentProfile(studentId: string): StudentProfileData | null 
       item = {
         subEventId: sub.id,
         subEventName: sub.name,
+        category: sub.category,
+        eventType: sub.eventType,
         division: sub.division,
         sport: sub.sport,
         date: sub.date,
@@ -742,24 +752,21 @@ export function getStudentProfile(studentId: string): StudentProfileData | null 
     }
   }
 
-  // Filter out main events where student had 0 participation
-  const activeGroupedHistory = Array.from(mainEventGroupMap.values()).filter(
-    (g) => g.subEvents.length > 0
-  );
+  const activeGroupedHistory = Array.from(mainEventGroupMap.values()).filter((g) => g.subEvents.length > 0);
 
   return {
     student,
+    category,
+    categoryLabel,
     ranks: {
-      overall: overallRank,
-      gender: genderRank,
-      genderTotal: genderList.length,
-      batch: batchRank,
+      categoryRank,
+      categoryTotal: categoryList.length,
+      batchRank,
       batchTotal: batchList.length,
     },
     leaderStatus: {
       isLeader,
-      isOverallLeader,
-      isGenderLeader,
+      isCategoryLeader,
       isBatchLeader,
       leadMargin,
       nextCompetitor,
@@ -776,63 +783,513 @@ export function getStudentProfile(studentId: string): StudentProfileData | null 
   };
 }
 
-// ─── SCHOOL STANDINGS ─────────────────────────────────────────────────────────
+// ─── SCHOOLS DRILL-DOWN, MEDAL RECONCILIATION & PARTICIPATION ENGINE ─────────
 
-export interface SchoolStanding {
-  id: string;
-  name: string;
-  code: string;
-  short: string;
-  color: string;
-  logoUrl: string | null;
-  totalPoints: number;
-  athleteCount: number;
+export interface MedalTally {
   gold: number;
   silver: number;
   bronze: number;
-  fourth: number;
-  totalMedals: number;
+  total: number;
 }
 
-export function getSchoolStandings(): SchoolStanding[] {
-  const students = computeAllStudents();
-  const schoolMap = new Map<string, SchoolStanding>();
+export interface EventResultEntry {
+  position: 1 | 2 | 3 | 4;
+  medal: 'GOLD' | 'SILVER' | 'BRONZE' | 'NONE';
+  pointsPerAthlete: number;
+  isTeamPlacement: boolean;
+  teamName?: string;
+  schoolCode: string;
+  schoolName: string;
+  winners: {
+    id: string;
+    rollNumber: string;
+    name: string;
+    schoolCode: string;
+    schoolName: string;
+  }[];
+  note: string;
+}
 
-  for (const s of students) {
-    const code = s.school?.code || 'GEN';
-    if (!schoolMap.has(code)) {
-      schoolMap.set(code, {
-        id: code,
-        name: s.school?.name || 'General Campus',
-        code: code,
-        short: s.school?.short || code,
-        color: s.school?.color || '#3B82F6',
-        logoUrl: null,
-        totalPoints: 0,
-        athleteCount: 0,
-        gold: 0,
-        silver: 0,
-        bronze: 0,
-        fourth: 0,
-        totalMedals: 0,
+export interface EventDetailSummary {
+  id: string;
+  parentEventId: string;
+  sportId: string;
+  sportName: string;
+  name: string;
+  division?: string;
+  category: EventCategory;
+  eventType: EventType;
+  status: EventStatus;
+  date: string;
+  venue: string;
+  summary: string;
+  totalParticipantsCount: number;
+  participants: {
+    id: string;
+    rollNumber: string;
+    name: string;
+    className: string;
+    schoolCode: string;
+    schoolName: string;
+    gender: 'MALE' | 'FEMALE';
+  }[];
+  results: EventResultEntry[];
+  medalsAwarded: MedalTally;
+}
+
+export interface SchoolSportDrilldown {
+  sport: SportCatalogItem;
+  events: EventDetailSummary[];
+  menMedals: MedalTally;
+  womenMedals: MedalTally;
+  schoolActiveStudentsInSport: number;
+}
+
+export interface SchoolStudentRegisterRow {
+  id: string;
+  rollNumber: string;
+  name: string;
+  className: string;
+  year: string;
+  department: string;
+  gender: 'MALE' | 'FEMALE';
+  category: EventCategory;
+  isActive: boolean;
+  eventsCount: number;
+  sportsParticipated: string[];
+  eventNames: string[];
+  medals: MedalTally;
+  totalPoints: number;
+}
+
+export interface SchoolDrillDownCard {
+  id: string;
+  code: string;
+  name: string;
+  short: string;
+  color: string;
+  totalRegistered: number;
+  menRegistered: number;
+  womenRegistered: number;
+  activeCount: number;
+  menActiveCount: number;
+  womenActiveCount: number;
+  inactiveCount: number;
+  participationPct: number;
+  menMedals: MedalTally;
+  womenMedals: MedalTally;
+  menPoints: number;
+  womenPoints: number;
+  sports: SchoolSportDrilldown[];
+  studentRegister: SchoolStudentRegisterRow[];
+}
+
+export interface CategorySchoolStandingRow {
+  rank: number;
+  id: string;
+  code: string;
+  name: string;
+  short: string;
+  color: string;
+  category: EventCategory;
+  gold: number;
+  silver: number;
+  bronze: number;
+  totalMedals: number;
+  totalPoints: number;
+  activeAthletes: number;
+}
+
+export interface ReconciliationValidationReport {
+  isValid: boolean;
+  errors: string[];
+  menTotals: {
+    byEvent: MedalTally;
+    bySport: MedalTally;
+    bySchool: MedalTally;
+  };
+  womenTotals: {
+    byEvent: MedalTally;
+    bySport: MedalTally;
+    bySchool: MedalTally;
+  };
+}
+
+export interface SchoolsFullSummary {
+  schools: SchoolDrillDownCard[];
+  sportsCatalog: SportCatalogItem[];
+  menSchoolStandings: CategorySchoolStandingRow[];
+  womenSchoolStandings: CategorySchoolStandingRow[];
+  reconciliation: ReconciliationValidationReport;
+}
+
+function emptyTally(): MedalTally {
+  return { gold: 0, silver: 0, bronze: 0, total: 0 };
+}
+
+function addTally(target: MedalTally, pos: 1 | 2 | 3 | 4, units: number = 1) {
+  if (pos === 1) target.gold += units;
+  else if (pos === 2) target.silver += units;
+  else if (pos === 3) target.bronze += units;
+  target.total = target.gold + target.silver + target.bronze;
+}
+
+function talliesEqual(a: MedalTally, b: MedalTally): boolean {
+  return a.gold === b.gold && a.silver === b.silver && a.bronze === b.bronze && a.total === b.total;
+}
+
+export function getSchoolsDrillDownSummary(
+  overrideSports?: SportCatalogItem[],
+  overrideSubEvents?: SubEventRecord[]
+): SchoolsFullSummary {
+  const computedStudents = computeAllStudents();
+  const studentMap = new Map(computedStudents.map((s) => [s.id, s]));
+  const sportsCatalog = overrideSports || getRawSports();
+  const subEvents = overrideSubEvents || getRawSubEvents();
+  const config = SCORING_CONFIG;
+
+  const schoolMetaMap = new Map<string, { code: string; name: string; short: string; color: string }>();
+  for (const s of computedStudents) {
+    if (!schoolMetaMap.has(s.school.code)) {
+      schoolMetaMap.set(s.school.code, {
+        code: s.school.code,
+        name: s.school.name,
+        short: s.school.short,
+        color: s.school.color,
+      });
+    }
+  }
+
+  // Track exact reconciliation buckets
+  const categoryEventTotals: Record<EventCategory, MedalTally> = { MEN: emptyTally(), WOMEN: emptyTally() };
+  const categorySportTotals: Record<EventCategory, MedalTally> = { MEN: emptyTally(), WOMEN: emptyTally() };
+  const categorySchoolTotals: Record<EventCategory, MedalTally> = { MEN: emptyTally(), WOMEN: emptyTally() };
+  const validationErrors: string[] = [];
+
+  // Per school & category medal buckets (derived strictly from event results: 1 per team / 1 per individual)
+  const schoolMedalsByCat: Record<string, Record<EventCategory, MedalTally>> = {};
+  const schoolSportMedals: Record<string, Record<string, Record<EventCategory, MedalTally>>> = {};
+  for (const code of schoolMetaMap.keys()) {
+    schoolMedalsByCat[code] = { MEN: emptyTally(), WOMEN: emptyTally() };
+    schoolSportMedals[code] = {};
+    for (const sp of sportsCatalog) {
+      schoolSportMedals[code][sp.id] = { MEN: emptyTally(), WOMEN: emptyTally() };
+    }
+  }
+
+  // Sport-level aggregate buckets for reconciliation check
+  const sportMedalsByCat: Record<string, Record<EventCategory, MedalTally>> = {};
+  for (const sp of sportsCatalog) {
+    sportMedalsByCat[sp.id] = { MEN: emptyTally(), WOMEN: emptyTally() };
+  }
+
+  // Build canonical EventDetailSummary objects
+  const eventSummaries: EventDetailSummary[] = subEvents.map((sub) => {
+    const sportObj =
+      sportsCatalog.find((sp) => sp.id === sub.sportId || sp.name.toLowerCase() === sub.sport.toLowerCase()) ||
+      sportsCatalog[0];
+    const sportId = sportObj ? sportObj.id : sub.sportId || 'other';
+    if (!sportMedalsByCat[sportId]) {
+      sportMedalsByCat[sportId] = { MEN: emptyTally(), WOMEN: emptyTally() };
+    }
+
+    const expectedGender = sub.category === 'MEN' ? 'MALE' : 'FEMALE';
+    const validParticipants: EventDetailSummary['participants'] = [];
+
+    for (const pid of sub.participantStudentIds) {
+      const st = studentMap.get(pid);
+      if (!st) {
+        validationErrors.push(`Unknown participant ID ${pid} in event ${sub.id}`);
+        continue;
+      }
+      if (st.gender !== expectedGender) {
+        validationErrors.push(`Gender mismatch in ${sub.name} (${sub.category}): ${st.name} (${st.gender})`);
+        continue;
+      }
+      validParticipants.push({
+        id: st.id,
+        rollNumber: st.rollNumber,
+        name: st.name,
+        className: st.className,
+        schoolCode: st.school.code,
+        schoolName: st.school.name,
+        gender: st.gender,
       });
     }
 
-    const school = schoolMap.get(code)!;
-    school.athleteCount += 1;
-    school.totalPoints += s.totalPoints;
-    school.gold += s.medals.gold;
-    school.silver += s.medals.silver;
-    school.bronze += s.medals.bronze;
-    school.fourth += s.fourthPlaces;
-    school.totalMedals += (s.medals.gold + s.medals.silver + s.medals.bronze);
-  }
+    const eventMedals = emptyTally();
+    const results: EventResultEntry[] = [];
 
-  return Array.from(schoolMap.values()).sort((a, b) => {
-    if (b.totalPoints !== a.totalPoints) return b.totalPoints - a.totalPoints;
-    if (b.gold !== a.gold) return b.gold - a.gold;
-    if (b.silver !== a.silver) return b.silver - a.silver;
-    if (b.bronze !== a.bronze) return b.bronze - a.bronze;
-    return a.name.localeCompare(b.name);
+    for (const plc of sub.placements) {
+      const winners = plc.studentIds
+        .map((id) => studentMap.get(id))
+        .filter((st): st is ComputedStudent => Boolean(st));
+
+      winners.forEach((w) => {
+        if (w.gender !== expectedGender) {
+          validationErrors.push(`Result gender mismatch in ${sub.name}: ${w.name} (${w.gender})`);
+        }
+      });
+
+      const tier =
+        plc.position === 1
+          ? config.first
+          : plc.position === 2
+          ? config.second
+          : plc.position === 3
+          ? config.third
+          : config.fourth;
+
+      if (sub.eventType === 'TEAM') {
+        // TEAM EVENT: strictly 1 medal per team (NOT per member) in school tally!
+        const leadWinner = winners[0];
+        const schoolCode = plc.teamSchoolCode || leadWinner?.school.code || 'GEN';
+        const schoolName = schoolMetaMap.get(schoolCode)?.name || leadWinner?.school.name || schoolCode;
+
+        results.push({
+          position: plc.position,
+          medal: tier.medal,
+          pointsPerAthlete: tier.points,
+          isTeamPlacement: true,
+          teamName: plc.teamName || `${schoolCode} Squad`,
+          schoolCode,
+          schoolName,
+          winners: winners.map((w) => ({
+            id: w.id,
+            rollNumber: w.rollNumber,
+            name: w.name,
+            schoolCode: w.school.code,
+            schoolName: w.school.name,
+          })),
+          note: plc.note,
+        });
+
+        if (plc.position <= 3) {
+          addTally(eventMedals, plc.position, 1);
+          addTally(categoryEventTotals[sub.category], plc.position, 1);
+          addTally(sportMedalsByCat[sportId][sub.category], plc.position, 1);
+          addTally(categorySportTotals[sub.category], plc.position, 1);
+          if (schoolMedalsByCat[schoolCode]) {
+            addTally(schoolMedalsByCat[schoolCode][sub.category], plc.position, 1);
+            addTally(categorySchoolTotals[sub.category], plc.position, 1);
+            if (!schoolSportMedals[schoolCode][sportId]) {
+              schoolSportMedals[schoolCode][sportId] = { MEN: emptyTally(), WOMEN: emptyTally() };
+            }
+            addTally(schoolSportMedals[schoolCode][sportId][sub.category], plc.position, 1);
+          }
+        }
+      } else {
+        // INDIVIDUAL EVENT: 1 medal per placed athlete (supports ties cleanly!)
+        winners.forEach((w) => {
+          results.push({
+            position: plc.position,
+            medal: tier.medal,
+            pointsPerAthlete: tier.points,
+            isTeamPlacement: false,
+            schoolCode: w.school.code,
+            schoolName: w.school.name,
+            winners: [
+              {
+                id: w.id,
+                rollNumber: w.rollNumber,
+                name: w.name,
+                schoolCode: w.school.code,
+                schoolName: w.school.name,
+              },
+            ],
+            note: plc.note,
+          });
+
+          if (plc.position <= 3) {
+            addTally(eventMedals, plc.position, 1);
+            addTally(categoryEventTotals[sub.category], plc.position, 1);
+            addTally(sportMedalsByCat[sportId][sub.category], plc.position, 1);
+            addTally(categorySportTotals[sub.category], plc.position, 1);
+            if (schoolMedalsByCat[w.school.code]) {
+              addTally(schoolMedalsByCat[w.school.code][sub.category], plc.position, 1);
+              addTally(categorySchoolTotals[sub.category], plc.position, 1);
+              if (!schoolSportMedals[w.school.code][sportId]) {
+                schoolSportMedals[w.school.code][sportId] = { MEN: emptyTally(), WOMEN: emptyTally() };
+              }
+              addTally(schoolSportMedals[w.school.code][sportId][sub.category], plc.position, 1);
+            }
+          }
+        });
+      }
+    }
+
+    return {
+      id: sub.id,
+      parentEventId: sub.parentEventId,
+      sportId,
+      sportName: sub.sport,
+      name: sub.name,
+      division: sub.division,
+      category: sub.category,
+      eventType: sub.eventType,
+      status: sub.status,
+      date: sub.date,
+      venue: sub.venue,
+      summary: sub.summary,
+      totalParticipantsCount: validParticipants.length,
+      participants: validParticipants,
+      results: results.sort((a, b) => a.position - b.position),
+      medalsAwarded: eventMedals,
+    };
   });
+
+  // Verify Reconciliation across Event -> Sport -> School -> Category
+  (['MEN', 'WOMEN'] as EventCategory[]).forEach((cat) => {
+    if (!talliesEqual(categoryEventTotals[cat], categorySportTotals[cat])) {
+      validationErrors.push(`${cat} reconciliation mismatch between Events and Sports`);
+    }
+    if (!talliesEqual(categoryEventTotals[cat], categorySchoolTotals[cat])) {
+      validationErrors.push(`${cat} reconciliation mismatch between Events and Schools`);
+    }
+  });
+
+  // Build per-school DrillDownCards
+  const eventNameMap = new Map(subEvents.map((e) => [e.id, e.name]));
+
+  const schools: SchoolDrillDownCard[] = Array.from(schoolMetaMap.values()).map((meta) => {
+    const schoolStudents = computedStudents.filter((s) => s.school.code === meta.code);
+    const menStudents = schoolStudents.filter((s) => s.gender === 'MALE');
+    const womenStudents = schoolStudents.filter((s) => s.gender === 'FEMALE');
+
+    const activeStudents = schoolStudents.filter((s) => s.eventsCount > 0);
+    const menActive = menStudents.filter((s) => s.eventsCount > 0);
+    const womenActive = womenStudents.filter((s) => s.eventsCount > 0);
+
+    const menPoints = menStudents.reduce((sum, s) => sum + s.totalPoints, 0);
+    const womenPoints = womenStudents.reduce((sum, s) => sum + s.totalPoints, 0);
+
+    const sportsDrilldown: SchoolSportDrilldown[] = sportsCatalog
+      .filter((sp) => sp.isActive)
+      .map((sp) => {
+        const sportEvents = eventSummaries.filter((es) => es.sportId === sp.id);
+        const activeInSport = new Set<string>();
+        sportEvents.forEach((ev) => {
+          ev.participants.forEach((p) => {
+            if (p.schoolCode === meta.code) activeInSport.add(p.id);
+          });
+        });
+
+        return {
+          sport: sp,
+          events: sportEvents,
+          menMedals: schoolSportMedals[meta.code]?.[sp.id]?.MEN || emptyTally(),
+          womenMedals: schoolSportMedals[meta.code]?.[sp.id]?.WOMEN || emptyTally(),
+          schoolActiveStudentsInSport: activeInSport.size,
+        };
+      });
+
+    const studentRegister: SchoolStudentRegisterRow[] = schoolStudents
+      .map((s) => ({
+        id: s.id,
+        rollNumber: s.rollNumber,
+        name: s.name,
+        className: s.className,
+        year: s.year,
+        department: s.department,
+        gender: s.gender,
+        category: (s.gender === 'FEMALE' ? 'WOMEN' : 'MEN') as EventCategory,
+        isActive: s.eventsCount > 0,
+        eventsCount: s.eventsCount,
+        sportsParticipated: s.sportsParticipated,
+        eventNames: s.eventsParticipated.map((eid) => eventNameMap.get(eid) || eid),
+        medals: {
+          gold: s.medals.gold,
+          silver: s.medals.silver,
+          bronze: s.medals.bronze,
+          total: s.medals.gold + s.medals.silver + s.medals.bronze,
+        },
+        totalPoints: s.totalPoints,
+      }))
+      .sort((a, b) => Number(b.isActive) - Number(a.isActive) || a.name.localeCompare(b.name));
+
+    const totalRegistered = schoolStudents.length;
+    const activeCount = activeStudents.length;
+    const inactiveCount = totalRegistered - activeCount;
+    const participationPct = totalRegistered > 0 ? Math.round((activeCount / totalRegistered) * 1000) / 10 : 0;
+
+    return {
+      id: meta.code,
+      code: meta.code,
+      name: meta.name,
+      short: meta.short,
+      color: meta.color,
+      totalRegistered,
+      menRegistered: menStudents.length,
+      womenRegistered: womenStudents.length,
+      activeCount,
+      menActiveCount: menActive.length,
+      womenActiveCount: womenActive.length,
+      inactiveCount,
+      participationPct,
+      menMedals: schoolMedalsByCat[meta.code].MEN,
+      womenMedals: schoolMedalsByCat[meta.code].WOMEN,
+      menPoints,
+      womenPoints,
+      sports: sportsDrilldown,
+      studentRegister,
+    };
+  });
+
+  // Sort Schools List by total active & medals (no combined overall trophy)
+  schools.sort((a, b) => b.activeCount - a.activeCount || a.name.localeCompare(b.name));
+
+  // Build independent Men's & Women's School Standings (Gold -> Silver -> Bronze -> Points)
+  const buildCategorySchoolStandings = (category: EventCategory): CategorySchoolStandingRow[] => {
+    const rows = schools.map((sc) => {
+      const m = category === 'MEN' ? sc.menMedals : sc.womenMedals;
+      const pts = category === 'MEN' ? sc.menPoints : sc.womenPoints;
+      const active = category === 'MEN' ? sc.menActiveCount : sc.womenActiveCount;
+      return {
+        rank: 0,
+        id: sc.code,
+        code: sc.code,
+        name: sc.name,
+        short: sc.short,
+        color: sc.color,
+        category,
+        gold: m.gold,
+        silver: m.silver,
+        bronze: m.bronze,
+        totalMedals: m.total,
+        totalPoints: pts,
+        activeAthletes: active,
+      };
+    });
+
+    rows.sort((a, b) => {
+      if (b.gold !== a.gold) return b.gold - a.gold;
+      if (b.silver !== a.silver) return b.silver - a.silver;
+      if (b.bronze !== a.bronze) return b.bronze - a.bronze;
+      if (b.totalPoints !== a.totalPoints) return b.totalPoints - a.totalPoints;
+      return a.name.localeCompare(b.name);
+    });
+
+    return rows.map((r, i) => ({ ...r, rank: i + 1 }));
+  };
+
+  return {
+    schools,
+    sportsCatalog,
+    menSchoolStandings: buildCategorySchoolStandings('MEN'),
+    womenSchoolStandings: buildCategorySchoolStandings('WOMEN'),
+    reconciliation: {
+      isValid: validationErrors.length === 0,
+      errors: validationErrors,
+      menTotals: {
+        byEvent: categoryEventTotals.MEN,
+        bySport: categorySportTotals.MEN,
+        bySchool: categorySchoolTotals.MEN,
+      },
+      womenTotals: {
+        byEvent: categoryEventTotals.WOMEN,
+        bySport: categorySportTotals.WOMEN,
+        bySchool: categorySchoolTotals.WOMEN,
+      },
+    },
+  };
 }

@@ -19,24 +19,25 @@ model Admin {
 }
 
 model Student {
-  id            String            @id @default(uuid())
-  rollNumber    String            @unique
-  name          String
-  className     String
-  house         String?
-  photoUrl      String?
-  gender        String?           // "MALE" | "FEMALE" | "OTHER" — nullable, additive
-  schoolId      String?
-  departmentId  String?
-  sportId       String?           // primary sport
-  pointEntries  PointEntry[]
+  id                String             @id @default(uuid())
+  rollNumber        String             @unique
+  name              String
+  className         String
+  house             String?
+  photoUrl          String?
+  gender            String             @default("MALE") // "MALE" | "FEMALE"
+  schoolId          String?
+  departmentId      String?
+  sportId           String?            // primary sport
+  pointEntries      PointEntry[]
   eventParticipants EventParticipant[]
-  cheers        Cheer[]
-  awards        Award[]
+  results           Result[]
+  cheers            Cheer[]
+  awards            Award[]
 
-  school        School?           @relation(fields: [schoolId], references: [id])
-  department    Department?       @relation(fields: [departmentId], references: [id])
-  sport         Sport?            @relation(fields: [sportId], references: [id])
+  school            School?            @relation(fields: [schoolId], references: [id])
+  department        Department?        @relation(fields: [departmentId], references: [id])
+  sport             Sport?             @relation(fields: [sportId], references: [id])
 
   @@index([className])
   @@index([schoolId])
@@ -47,10 +48,13 @@ model School {
   id          String       @id @default(uuid())
   name        String
   code        String       @unique
+  short       String?
   logoUrl     String?
   color       String?      // brand color for visualization
   students    Student[]
   departments Department[]
+  teams       Team[]
+  results     Result[]
   awards      Award[]
 
   @@index([name])
@@ -72,67 +76,124 @@ model Department {
 model House {
   id          String   @id @default(uuid())
   name        String   @unique
-  color       String?  // e.g. "RED", "BLUE", "GREEN", "YELLOW"
+  color       String?
   points      Int      @default(0)
 
   @@index([name])
 }
 
 model Sport {
-  id          String   @id @default(uuid())
-  name        String   @unique
-  icon        String?
-  gender      String?  // "MEN" | "WOMEN" | "MIXED"
-  unit        String?  // e.g. "seconds", "points", "meters"
-  events      Event[]
-  students    Student[]
+  id           String    @id @default(uuid())
+  slug         String    @unique
+  name         String    @unique
+  icon         String?
+  description  String?
+  isTeamSport  Boolean   @default(false)
+  isActive     Boolean   @default(true)
+  displayOrder Int       @default(0)
+  unit         String?
+  events       Event[]
+  students     Student[]
 
   @@index([name])
+  @@index([isActive])
 }
 
 model Event {
-  id              String            @id @default(uuid())
-  name            String
-  date            DateTime
-  sportId         String?
-  category        String?           // e.g. "Men's Singles", "Women's Doubles"
-  venue           String?
-  startTime       DateTime?
-  endTime         DateTime?
-  status          String            @default("SCHEDULED") // DRAFT | SCHEDULED | LIVE | PAUSED | ENDED | ARCHIVED
-  broadcastUrl    String?
-  thumbnail       String?
-  commentary      String?
-  pointEntries    PointEntry[]
+  id                String             @id @default(uuid())
+  slug              String?            @unique
+  parentEventId     String?
+  name              String
+  date              DateTime
+  sportId           String?
+  category          String             @default("MEN") // "MEN" | "WOMEN" (strictly separated)
+  eventType         String             @default("INDIVIDUAL") // "INDIVIDUAL" | "TEAM"
+  venue             String?
+  summary           String?
+  startTime         DateTime?
+  endTime           DateTime?
+  status            String             @default("SCHEDULED") // SCHEDULED | ONGOING | COMPLETED
+  broadcastUrl      String?
+  thumbnail         String?
+  commentary        String?
+  pointEntries      PointEntry[]
   eventParticipants EventParticipant[]
-  broadcasts      Broadcast[]
+  teams             Team[]
+  results           Result[]
+  broadcasts        Broadcast[]
 
-  sport           Sport?            @relation(fields: [sportId], references: [id])
+  sport             Sport?             @relation(fields: [sportId], references: [id])
 
-  @@unique([name, date])
+  @@unique([name, date, category])
   @@index([sportId])
+  @@index([category])
   @@index([status])
   @@index([date])
 }
 
-model EventParticipant {
-  id              String   @id @default(uuid())
-  studentId       String
-  eventId         String
-  status          String   @default("REGISTERED") // REGISTERED | PARTICIPATED | DISQUALIFIED | WITHDRAWN | ABSENT | WINNER
-  placement       Int?     // 1st, 2nd, 3rd, etc.
-  points          Float    @default(0)
-  participationDate DateTime?
-  createdAt       DateTime @default(now())
-  updatedAt       DateTime @updatedAt
+model Team {
+  id           String             @id @default(uuid())
+  name         String
+  eventId      String
+  schoolId     String
+  category     String             // "MEN" | "WOMEN"
+  createdAt    DateTime           @default(now())
 
-  student         Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
-  event           Event    @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  event        Event              @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  school       School             @relation(fields: [schoolId], references: [id])
+  participants EventParticipant[]
+  results      Result[]
+
+  @@unique([eventId, name])
+  @@index([eventId])
+  @@index([schoolId])
+}
+
+model EventParticipant {
+  id                String    @id @default(uuid())
+  studentId         String
+  eventId           String
+  teamId            String?
+  status            String    @default("REGISTERED") // REGISTERED | PARTICIPATED | WINNER
+  placement         Int?
+  points            Float     @default(0)
+  participationDate DateTime?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  student           Student   @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  event             Event     @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  team              Team?     @relation(fields: [teamId], references: [id], onDelete: SetNull)
 
   @@unique([studentId, eventId])
   @@index([studentId])
   @@index([eventId])
+  @@index([teamId])
   @@index([status])
+}
+
+model Result {
+  id         String   @id @default(uuid())
+  eventId    String
+  position   Int      // 1 = Gold, 2 = Silver, 3 = Bronze, 4 = 4th Place
+  medal      String   @default("NONE") // "GOLD" | "SILVER" | "BRONZE" | "NONE"
+  studentId  String?
+  teamId     String?
+  schoolId   String?
+  points     Float    @default(0)
+  note       String?
+  createdAt  DateTime @default(now())
+
+  event      Event    @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  student    Student? @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  team       Team?    @relation(fields: [teamId], references: [id], onDelete: Cascade)
+  school     School?  @relation(fields: [schoolId], references: [id])
+
+  @@index([eventId])
+  @@index([studentId])
+  @@index([teamId])
+  @@index([schoolId])
+  @@index([position])
 }
 
 model PointEntry {
@@ -153,34 +214,34 @@ model PointEntry {
 }
 
 model Broadcast {
-  id              String            @id @default(uuid())
-  eventId         String?
-  title           String
-  description     String?
-  streamUrl       String?           // HLS / embed URL from streaming provider
-  thumbnail       String?
-  status          String            @default("DRAFT") // DRAFT | SCHEDULED | LIVE | PAUSED | ENDED | ARCHIVED
-  startedAt       DateTime?
-  endedAt         DateTime?
-  viewerCount     Int               @default(0)
-  chatEnabled     Boolean           @default(true)
-  cheerEnabled    Boolean           @default(true)
-  instagramGateEnabled Boolean        @default(true)
+  id                   String             @id @default(uuid())
+  eventId              String?
+  title                String
+  description          String?
+  streamUrl            String?
+  thumbnail            String?
+  status               String             @default("DRAFT")
+  startedAt            DateTime?
+  endedAt              DateTime?
+  viewerCount          Int                @default(0)
+  chatEnabled          Boolean            @default(true)
+  cheerEnabled         Boolean            @default(true)
+  instagramGateEnabled Boolean            @default(true)
 
-  event           Event?            @relation(fields: [eventId], references: [id])
-  broadcastSessions BroadcastSession[]
-  cheers          Cheer[]
-  viewerSessions  ViewerSession[]
+  event                Event?             @relation(fields: [eventId], references: [id])
+  broadcastSessions    BroadcastSession[]
+  cheers               Cheer[]
+  viewerSessions       ViewerSession[]
 
   @@index([status])
   @@index([eventId])
 }
 
 model BroadcastSession {
-  id          String   @id @default(uuid())
+  id          String    @id @default(uuid())
   broadcastId String
-  sessionId   String   // anonymous session ID
-  joinedAt    DateTime @default(now())
+  sessionId   String
+  joinedAt    DateTime  @default(now())
   leftAt      DateTime?
 
   broadcast   Broadcast @relation(fields: [broadcastId], references: [id], onDelete: Cascade)
@@ -190,12 +251,12 @@ model BroadcastSession {
 }
 
 model Cheer {
-  id          String   @id @default(uuid())
+  id          String    @id @default(uuid())
   broadcastId String
   sessionId   String?
   studentId   String?
-  type        String   // "CLAP" | "FIRE" | "GO" | "CHAMPIONS" | "SUPPORT"
-  createdAt   DateTime @default(now())
+  type        String
+  createdAt   DateTime  @default(now())
 
   broadcast   Broadcast @relation(fields: [broadcastId], references: [id], onDelete: Cascade)
   student     Student?  @relation(fields: [studentId], references: [id])
@@ -205,14 +266,14 @@ model Cheer {
 }
 
 model ViewerSession {
-  id              String   @id @default(uuid())
-  broadcastId     String
-  sessionId       String   // anonymous session ID
-  joinedAt        DateTime @default(now())
-  leftAt          DateTime?
-  instagramFollowed Boolean  @default(false)
+  id                String    @id @default(uuid())
+  broadcastId       String
+  sessionId         String
+  joinedAt          DateTime  @default(now())
+  leftAt            DateTime?
+  instagramFollowed Boolean   @default(false)
 
-  broadcast       Broadcast @relation(fields: [broadcastId], references: [id], onDelete: Cascade)
+  broadcast         Broadcast @relation(fields: [broadcastId], references: [id], onDelete: Cascade)
 
   @@unique([broadcastId, sessionId])
   @@index([broadcastId])
@@ -220,7 +281,7 @@ model ViewerSession {
 }
 
 model Award {
-  id              String   @id @default(uuid())
+  id              String         @id @default(uuid())
   name            String
   description     String?
   year            Int
@@ -242,22 +303,22 @@ model AwardCategory {
   id          String   @id @default(uuid())
   name        String
   description String?
-  gender      String?  // "MEN" | "WOMEN" | "MIXED" | null (open)
+  gender      String?  // "MEN" | "WOMEN"
   awards      Award[]
 
   @@index([name])
 }
 
 model AuditLog {
-  id          String   @id @default(uuid())
-  adminId     String
-  action      String   // "CREATE" | "UPDATE" | "DELETE" | "RESULT_OVERRIDE" | "POINT_RULE_CHANGE"
-  entityType  String   // "Student" | "Event" | "PointEntry" | "Broadcast" | etc.
-  entityId    String?
-  details     Json?
-  createdAt   DateTime @default(now())
+  id         String   @id @default(uuid())
+  adminId    String
+  action     String
+  entityType String
+  entityId   String?
+  details    Json?
+  createdAt  DateTime @default(now())
 
-  admin       Admin    @relation(fields: [adminId], references: [id])
+  admin      Admin    @relation(fields: [adminId], references: [id])
 
   @@index([adminId])
   @@index([entityType])

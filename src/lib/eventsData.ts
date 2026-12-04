@@ -150,9 +150,9 @@ export const OFFICIAL_EVENTS: OfficialEvent[] = [
     venue: 'UAI Campus Arena, Billiards Lounge & Turf Ground',
     status: 'COMPLETED',
     description:
-      'The biggest annual multi-sport festival at Universal AI University, uniting students across three high-octane sporting disciplines: Badminton Doubles & Mixed, 8-Ball Pool, and Stadium Box Cricket. Each sub-event awards championship points independently toward the university overall athlete rankings.',
+      'The biggest annual multi-sport festival at Universal AI University, uniting students across three high-octane sporting disciplines: Badminton Doubles, 8-Ball Pool, and Stadium Box Cricket. Each sub-event awards championship points independently toward the Men’s and Women’s category standings.',
     summary:
-      'Universal AI University’s signature multi-sport festival bringing together 150+ competitors across three dynamic disciplines: Badminton, Pool, and Box Cricket. Each sub-event awarded separate championship points toward the Sports Person of the Year leaderboard.',
+      'Universal AI University’s signature multi-sport festival bringing together 150+ competitors across three dynamic disciplines: Badminton, Pool, and Box Cricket. Each sub-event awarded separate championship points toward the Sporty of the Year category leaderboards.',
     pointsScheme: 'Separate points per sub-event: 1st = 5 PTS, 2nd = 3 PTS, 3rd = 1 PT',
     subEvents: [
       {

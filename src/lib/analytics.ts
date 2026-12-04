@@ -1,15 +1,20 @@
 import { prisma } from "./prisma";
-import { getSchoolStandings, computeAllStudents } from "./tournamentEngine";
+import { getSchoolsDrillDownSummary, computeAllStudents, EventCategory } from "./tournamentEngine";
 
 /**
  * UAI Sports OS — Analytics Engine
- * All aggregation logic for the Sports Command Center.
+ * All aggregation logic for the Sports Command Center (Men & Women strictly separated).
  */
 
-// ─── School Rankings ─────────────────────────────────────────────
+// ─── School Standings (Separated by Category) ────────────────────
 
-export async function getSchoolRankings() {
-  return getSchoolStandings();
+export async function getCategorySchoolRankings(category: EventCategory) {
+  const summary = getSchoolsDrillDownSummary();
+  return category === "MEN" ? summary.menSchoolStandings : summary.womenSchoolStandings;
+}
+
+export async function getSchoolsSummary() {
+  return getSchoolsDrillDownSummary();
 }
 
 // ─── House Rankings ──────────────────────────────────────────────
@@ -212,7 +217,7 @@ export async function getAthleteAnalytics(studentId: string) {
     wins: fallbackStudent.medals.gold,
     participationRate: 100,
     withdrawals: 0,
-    chartData: chartData.length > 0 ? chartData : [{ date: "Feb 2026", points: fallbackStudent.totalPoints, earned: fallbackStudent.totalPoints, event: "Championship", position: fallbackStudent.rank }],
+    chartData: chartData.length > 0 ? chartData : [{ date: "Feb 2026", points: fallbackStudent.totalPoints, earned: fallbackStudent.totalPoints, event: "Championship", position: fallbackStudent.categoryRank }],
     sportBreakdown: [
       { name: "Championship Tournaments", points: fallbackStudent.totalPoints },
     ],

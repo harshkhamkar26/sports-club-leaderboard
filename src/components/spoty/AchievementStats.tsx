@@ -12,7 +12,6 @@ interface Props {
   stats: StatItem[];
 }
 
-/** Eased 0 → target counter, triggered when it enters the viewport. */
 function CountUp({ target, delay, reducedMotion }: { target: number; delay: number; reducedMotion: boolean }) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: '-60px' });
@@ -32,10 +31,6 @@ function CountUp({ target, delay, reducedMotion }: { target: number; delay: numb
   return <span ref={ref}>{display}</span>;
 }
 
-/**
- * "THE SEASON THAT MADE THEM" — broadcast-style achievement statistics.
- * Values come straight from the rankings/data layer; nothing is invented.
- */
 export default function AchievementStats({ stats }: Props) {
   const reducedMotion = useReducedMotion();
 
@@ -50,32 +45,34 @@ export default function AchievementStats({ stats }: Props) {
     >
       <motion.p
         variants={statVariants}
-        className="font-sans text-[10px] md:text-xs font-semibold uppercase tracking-[0.4em] text-[#D4AF37]"
+        className="font-sans text-[10px] md:text-xs font-semibold uppercase tracking-[0.4em] text-[var(--accent-gold)]"
       >
         The Season That Made Them
       </motion.p>
       <motion.h2
         variants={statVariants}
-        className="mt-3 font-display text-3xl md:text-5xl font-black uppercase text-white"
+        className="mt-3 font-display text-3xl md:text-5xl font-black uppercase text-[var(--text-primary)]"
       >
         The Numbers Behind
-        <span className="block text-white/60">The Glory</span>
+        <span className="block text-[var(--text-secondary)]">The Glory</span>
       </motion.h2>
 
       <div className="mt-14 grid grid-cols-2 gap-x-8 gap-y-14 md:grid-cols-4 md:gap-x-10">
         {stats.map((s, i) => (
           <motion.div key={s.label} variants={statVariants} className="relative text-center">
             <div
-              className={`mx-auto mb-6 h-px w-12 ${s.highlight ? 'bg-[#D4AF37]/70' : 'bg-white/20'}`}
+              className={`mx-auto mb-6 h-px w-12 ${
+                s.highlight ? 'bg-[var(--accent-gold)]' : 'bg-[var(--border-strong)]'
+              }`}
             />
             <span
               className={`font-display text-[clamp(2.6rem,7vw,5.5rem)] font-bold leading-none tabular-nums ${
-                s.highlight ? 'text-[#D4AF37]' : 'text-white'
+                s.highlight ? 'text-[var(--accent-gold)]' : 'text-[var(--text-primary)]'
               }`}
             >
               <CountUp target={s.value} delay={i * 0.12} reducedMotion={!!reducedMotion} />
             </span>
-            <p className="mt-2 font-sans text-[10px] font-semibold uppercase tracking-[0.3em] text-white/45">
+            <p className="mt-2 font-sans text-[10px] font-semibold uppercase tracking-[0.3em] text-[var(--text-muted)]">
               {s.label}
             </p>
           </motion.div>

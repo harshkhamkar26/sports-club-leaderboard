@@ -3,153 +3,78 @@ import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { getMainEventsRollup } from '@/lib/tournamentEngine';
 
-export default function AboutOurEventsSection({
-  className = '',
-}: {
-  className?: string;
-}) {
+export default function AboutOurEventsSection({ className = '' }: { className?: string }) {
   const mainEvents = getMainEventsRollup();
 
   return (
     <section className={`w-full ${className}`}>
-      {/* Section Header */}
       <div className="text-center mb-12 sm:mb-16">
-        <div className="inline-flex items-center gap-2 rounded-full border border-[#D4AF37]/30 bg-[#D4AF37]/10 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-[#D4AF37] mb-4">
+        <div className="inline-flex items-center gap-2 rounded-full border border-[var(--accent-gold-border)] bg-[var(--accent-gold-tint)] px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-[var(--accent-gold)] mb-4">
           <span className="material-symbols-outlined text-sm">stadium</span>
           Championship Spotlight
         </div>
-        <h2 className="font-display text-3xl sm:text-5xl md:text-6xl font-black uppercase text-white tracking-tight">
+        <h2 className="font-display text-3xl sm:text-5xl md:text-6xl font-black uppercase text-[var(--text-primary)] tracking-tight">
           About Our Events
         </h2>
-        <p className="mt-3 font-sans text-sm sm:text-base text-white/60 max-w-2xl mx-auto leading-relaxed">
-          Official competitive sports calendar for Universal AI University. Every sub-event awards points configured per the university scoring standard: <strong className="text-[#D4AF37]">1st = 10 PTS</strong>, <strong className="text-slate-200">2nd = 7 PTS</strong>, <strong className="text-amber-500">3rd = 5 PTS</strong>, <strong className="text-indigo-400">4th = 3 PTS</strong>, and <strong className="text-emerald-400">Participation = 1 PT</strong>.
+        <p className="mt-3 font-sans text-sm sm:text-base text-[var(--text-secondary)] max-w-2xl mx-auto leading-relaxed">
+          Official Men&apos;s and Women&apos;s sports calendar for Universal AI University. Scoring scale:{' '}
+          <strong className="text-[var(--medal-gold)]">1st = 10 PTS</strong>,{' '}
+          <strong className="text-[var(--medal-silver)]">2nd = 7 PTS</strong>,{' '}
+          <strong className="text-[var(--medal-bronze)]">3rd = 5 PTS</strong>,{' '}
+          <strong className="text-[var(--accent-blue)]">4th = 3 PTS</strong>, and{' '}
+          <strong className="text-[var(--status-success)]">Participation = 1 PT</strong>.
         </p>
       </div>
 
-      {/* Events Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-7xl mx-auto">
-        {mainEvents.map((event, idx) => {
-          return (
-            <motion.div
-              key={event.id}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: idx * 0.15 }}
-              className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-[#0c1220]/95 via-[#080d17]/95 to-black/95 p-6 sm:p-8 flex flex-col justify-between shadow-2xl backdrop-blur-xl group hover:border-[#D4AF37]/40 transition-all duration-300"
-            >
-              {/* Top Accent Line */}
-              <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-[#D4AF37]/50 to-transparent" />
-
-              <div>
-                {/* Event Tag & Status */}
-                <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-                  <div className="flex items-center gap-2">
-                    <span className="p-2.5 rounded-xl bg-[#D4AF37]/15 border border-[#D4AF37]/30 text-[#D4AF37] flex items-center justify-center">
-                      <span className="material-symbols-outlined text-xl">
-                        {event.icon}
-                      </span>
-                    </span>
-                    <div>
-                      <span className="font-sans text-[11px] font-bold uppercase tracking-widest text-[#D4AF37] block">
-                        Main Event
-                      </span>
-                      <span className="font-sans text-xs text-white/50">
-                        {event.sport}
-                      </span>
-                    </div>
-                  </div>
-
-                  <span className="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-[11px] font-black uppercase tracking-wider flex items-center gap-1.5">
-                    <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
-                    CONCLUDED
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 max-w-7xl mx-auto">
+        {mainEvents.map((event, idx) => (
+          <motion.div
+            key={event.id}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.45, delay: idx * 0.1 }}
+            className="rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-6 sm:p-7 flex flex-col justify-between shadow-xl hover:border-[var(--accent-gold-border)] transition-all"
+          >
+            <div>
+              <div className="flex items-center justify-between gap-2 mb-4">
+                <div className="flex items-center gap-2.5">
+                  <span className="p-2.5 rounded-xl bg-[var(--accent-gold-tint)] border border-[var(--accent-gold-border)] text-[var(--accent-gold)] flex items-center justify-center">
+                    <span className="material-symbols-outlined text-xl">{event.icon}</span>
                   </span>
-                </div>
-
-                {/* Event Title */}
-                <h3 className="font-display text-2xl sm:text-3xl font-black uppercase text-white tracking-wide group-hover:text-[#D4AF37] transition-colors">
-                  {event.name}
-                </h3>
-
-                {/* Engaging 2-3 line summary */}
-                <p className="font-sans text-sm text-white/70 leading-relaxed my-4">
-                  {event.summary}
-                </p>
-
-                {/* Sub-Events List */}
-                <div className="mb-6 space-y-3 pt-4 border-t border-white/10">
-                  <div className="flex items-center justify-between">
-                    <span className="font-sans text-xs font-bold uppercase tracking-wider text-white/80">
-                      {event.subEvents.length} Championship Sub-Events
+                  <div>
+                    <span className="font-sans text-[10px] font-bold uppercase tracking-widest text-[var(--accent-gold)] block">
+                      Championship Festival
                     </span>
-                    <span className="text-[11px] text-[#D4AF37] font-semibold">
-                      Points Awarded Separately
-                    </span>
+                    <span className="font-sans text-xs text-[var(--text-muted)]">{event.sport}</span>
                   </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5">
-                    {event.subEvents.map((sub) => (
-                      <div
-                        key={sub.id}
-                        className="rounded-xl border border-white/10 bg-white/[0.03] p-3 flex flex-col justify-between hover:border-[#D4AF37]/30 transition-colors"
-                      >
-                        <div>
-                          <div className="flex items-center gap-1.5 text-[#D4AF37] mb-1">
-                            <span className="font-sans text-[11px] font-black uppercase tracking-wide truncate">
-                              {sub.name.replace('Carnival: ', '')}
-                            </span>
-                          </div>
-                          <p className="font-sans text-[10px] text-white/60 line-clamp-2">
-                            {sub.summary}
-                          </p>
-                        </div>
-                        <span className="mt-2 text-[10px] font-bold text-white/60 bg-white/5 px-2 py-0.5 rounded-full inline-block text-center border border-white/10">
-                          {sub.participantStudentIds.length} athletes
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Rollup Highlights */}
-                <div className="p-3.5 rounded-xl bg-black/40 border border-white/5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs">
-                  <span className="font-sans text-white/50 flex items-center gap-1.5">
-                    <span className="material-symbols-outlined text-sm text-[#D4AF37]">
-                      award_star
-                    </span>
-                    <span>
-                      <strong className="text-white">{event.totalPointsAwarded}</strong> total points awarded across{' '}
-                      <strong className="text-white">{event.totalParticipants}</strong> athletes
-                    </span>
-                  </span>
-                  <span className="font-sans text-[#D4AF37] font-bold shrink-0">
-                    {event.date}
-                  </span>
                 </div>
               </div>
 
-              {/* Action Buttons */}
-              <div className="mt-6 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
-                <span className="font-sans text-xs text-white/40 flex items-center gap-1">
-                  <span className="material-symbols-outlined text-xs">
-                    location_on
-                  </span>
-                  {event.venue}
+              <h3 className="font-display text-2xl font-black uppercase text-[var(--text-primary)]">
+                {event.name}
+              </h3>
+              <p className="font-sans text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed my-3">
+                {event.summary}
+              </p>
+
+              <div className="mt-4 pt-4 border-t border-[var(--border-subtle)] flex items-center justify-between text-xs font-mono">
+                <span className="text-[var(--text-muted)]">{event.subEvents.length} Category Events</span>
+                <span className="text-[var(--accent-gold)] font-bold">
+                  {event.totalParticipants} Athletes
                 </span>
-
-                <Link
-                  href={`/events#${event.subEvents[0]?.id || ''}`}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#D4AF37] text-black font-sans text-xs font-black uppercase tracking-wider hover:bg-[#FFF2B2] transition-colors"
-                >
-                  <span>Explore Results & Draws</span>
-                  <span className="material-symbols-outlined text-sm">
-                    arrow_forward
-                  </span>
-                </Link>
               </div>
-            </motion.div>
-          );
-        })}
+            </div>
+
+            <Link
+              href="/schools"
+              className="mt-5 inline-flex items-center justify-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-input)] hover:bg-[var(--bg-raised)] py-2.5 text-xs font-bold uppercase tracking-wider text-[var(--text-primary)]"
+            >
+              <span>Inspect in Schools Hub</span>
+              <span className="material-symbols-outlined text-sm">arrow_forward</span>
+            </Link>
+          </motion.div>
+        ))}
       </div>
     </section>
   );

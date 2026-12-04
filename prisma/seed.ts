@@ -103,22 +103,22 @@ async function main() {
 
   // 5. Create Sports
   const sportsData = [
-    { name: "Basketball", icon: "sports_basketball", gender: "MIXED", unit: "points" },
-    { name: "Football", icon: "sports_soccer", gender: "MIXED", unit: "goals" },
-    { name: "Tennis", icon: "sports_tennis", gender: "MIXED", unit: "games" },
-    { name: "Athletics", icon: "directions_run", gender: "MIXED", unit: "seconds" },
-    { name: "Swimming", icon: "pool", gender: "MIXED", unit: "seconds" },
-    { name: "Volleyball", icon: "sports_volleyball", gender: "MIXED", unit: "points" },
-    { name: "Badminton", icon: "sports_tennis", gender: "MIXED", unit: "games" },
-    { name: "Table Tennis", icon: "sports_table_tennis", gender: "MIXED", unit: "games" },
-    { name: "Chess", icon: "sports_chess", gender: "MIXED", unit: "points" },
+    { slug: "basketball", name: "Basketball", icon: "sports_basketball", isTeamSport: true, unit: "points" },
+    { slug: "football", name: "Football", icon: "sports_soccer", isTeamSport: true, unit: "goals" },
+    { slug: "tennis", name: "Tennis", icon: "sports_tennis", isTeamSport: false, unit: "games" },
+    { slug: "athletics", name: "Athletics", icon: "directions_run", isTeamSport: false, unit: "seconds" },
+    { slug: "swimming", name: "Swimming", icon: "pool", isTeamSport: false, unit: "seconds" },
+    { slug: "volleyball", name: "Volleyball", icon: "sports_volleyball", isTeamSport: true, unit: "points" },
+    { slug: "badminton", name: "Badminton", icon: "sports_tennis", isTeamSport: false, unit: "games" },
+    { slug: "table-tennis", name: "Table Tennis", icon: "sports_tennis", isTeamSport: false, unit: "games" },
+    { slug: "chess", name: "Chess", icon: "extension", isTeamSport: false, unit: "points" },
   ];
 
   const createdSports: Record<string, string> = {};
   for (const s of sportsData) {
     const sport = await prisma.sport.upsert({
       where: { name: s.name },
-      update: { icon: s.icon, gender: s.gender, unit: s.unit },
+      update: { slug: s.slug, icon: s.icon, isTeamSport: s.isTeamSport, unit: s.unit },
       create: s,
     });
     createdSports[s.name] = sport.id;
@@ -199,7 +199,7 @@ async function main() {
   // 7. Create Events (20 events)
   const eventsData = [];
   const sports = ["Basketball", "Football", "Tennis", "Athletics", "Swimming", "Volleyball", "Badminton", "Table Tennis", "Chess"];
-  const categories = ["Men's Singles", "Women's Singles", "Men's Doubles", "Women's Doubles"];
+  const categories = ["MEN", "WOMEN"];
   const venues = ["Main University Arena", "Olympic Pool", "Court 3", "Track Stadium", "Gymnasium", "Indoor Arena"];
 
   for (let i = 0; i < 20; i++) {
@@ -217,7 +217,7 @@ async function main() {
       venue,
       startTime: new Date(date.getTime() + 10 * 60 * 60 * 1000), // 10 AM
       endTime: new Date(date.getTime() + 12 * 60 * 60 * 1000), // 12 PM
-      status: i < 15 ? "ENDED" : i < 18 ? "SCHEDULED" : "LIVE",
+      status: i < 15 ? "COMPLETED" : i < 18 ? "SCHEDULED" : "ONGOING",
       broadcastUrl: i >= 17 ? "https://example-stream.com/embed/basketball-qf" : null,
       thumbnail: i >= 17 ? "https://images.unsplash.com/photo-1517649763962-0c623066013b?q=80&w=800&auto=format&fit=crop" : null,
       commentary: i >= 17 ? "Live commentary by UAI Sports Club" : null,
@@ -226,7 +226,7 @@ async function main() {
 
   for (const e of eventsData) {
     await prisma.event.upsert({
-      where: { name_date: { name: e.name, date: e.date } },
+      where: { name_date_category: { name: e.name, date: e.date, category: e.category } },
       update: {
         sportId: e.sportId,
         category: e.category,

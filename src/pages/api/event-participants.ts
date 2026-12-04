@@ -1,14 +1,32 @@
-import type { NextApiRequest, NextApiResponse } from "next";
-import { prisma } from "@/lib/prisma";
-import { requireAdmin } from "@/lib/auth";
+import type { NextApiRequest, NextApiResponse } from 'next';
+import { prisma } from '@/lib/prisma';
+import { requireAdmin } from '@/lib/auth';
+import { readEventRecordsLive, writeEventRecordsLive } from '@/lib/dataStore';
+import { getRawStudents } from '@/lib/tournamentEngine';
 
+/**
+ * Event Participants CRUD API
+ * - Enforces unique participant per event
+ * - Strictly validates student gender matches event category ('MEN' -> 'MALE', 'WOMEN' -> 'FEMALE')
+ */
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
   const method = req.method;
 
-  if (method === "GET") {
+  if (method === 'GET') {
     try {
-      const eventId = req.query.eventId as string;
-      const studentId = req.query.studentId as string;
+      const eventId = req.query.eventId as string | undefined;
+      const studentId = req.query.studentId as string | undefined;
+
+      // Support JSON-backed sub-event query directly
+      const jsonEvents = readEventRecordsLive();
+      const matchedJsonEvent = eventId ? jsonEvents.find((e) => e.id === eventId) : null;
+      if (matchedJsonEvent) {
+        const studentMap = new Map(getRawStudents().map((s) => [s.id, s]));
+        const participants = matchedJsonEvent.participantStudentIds
+          .map((pid) => studentMap.get(pid))
+          .filter(Boolean);
+        return res.status(200).json({ data: participants, event: matchedJsonEvent });
+      }
 
       const where: any = {};
       if (eventId) where.eventId = eventId;
@@ -17,75 +35,105 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       const participants = await prisma.eventParticipant.findMany({
         where,
         include: {
-          student: {
-            include: {
-              school: true,
-              department: true,
-              sport: true,
-            },
-          },
+          student: { include: { school: true, department: true, sport: true } },
           event: true,
         },
-        orderBy: { createdAt: "desc" },
+        orderBy: { createdAt: 'desc' },
       });
 
       return res.status(200).json({ data: participants });
     } catch (error) {
       console.error(error);
-      return res.status(500).json({ error: "Failed to fetch participants." });
+      return res.status(500).json({ error: 'Failed to fetch participants.' });
     }
   }
 
-  // Admin-only mutations
   const admin = await requireAdmin(req, res);
   if (!admin) return;
 
-  if (method === "POST") {
+  if (method === 'POST') {
     try {
       const { studentId, eventId, status, placement, points } = req.body;
-
       if (!studentId || !eventId) {
-        return res.status(400).json({ error: "studentId and eventId are required." });
+        return res.status(400).json({ error: 'studentId and eventId are required.' });
       }
 
-      // 1. Create or Update Participant
-      const participant = await prisma.eventParticipant.upsert({
-        where: {
-          studentId_eventId: { studentId, eventId },
-        },
-        update: {
-          status: status || "REGISTERED",
-          placement: placement || null,
-          points: points || 0,
-        },
-        create: {
+      // Check JSON catalog first for instant campus event enrollment
+      const events = readEventRecordsLive();
+      const eventIdx = events.findIndex((e) => e.id === eventId);
+      if (eventIdx !== -1) {
+        const targetEvent = events[eventIdx];
+        const student = getRawStudents().find((s) => s.id === studentId || s.rollNumber === studentId);
+        if (!student) {
+          return res.status(404).json({ error: `Student "${studentId}" not found in master roster.` });
+        }
+
+        const expectedGender = targetEvent.category === 'WOMEN' ? 'FEMALE' : 'MALE';
+        if (student.gender !== expectedGender) {
+          return res.status(400).json({
+            error: `Category violation: ${student.name} (${student.gender}) cannot enter ${targetEvent.name} (${targetEvent.category}).`,
+          });
+        }
+
+        if (targetEvent.participantStudentIds.includes(student.id)) {
+          return res.status(409).json({
+            error: `Duplicate entry: ${student.name} is already registered in ${targetEvent.name}.`,
+          });
+        }
+
+        targetEvent.participantStudentIds.push(student.id);
+        events[eventIdx] = targetEvent;
+        writeEventRecordsLive(events);
+        return res.status(201).json({ data: { eventId: targetEvent.id, studentId: student.id } });
+      }
+
+      // Fallback to Prisma DB event with strict gender validation
+      const [dbStudent, dbEvent] = await Promise.all([
+        prisma.student.findUnique({ where: { id: studentId } }),
+        prisma.event.findUnique({ where: { id: eventId } }),
+      ]);
+
+      if (!dbStudent || !dbEvent) {
+        return res.status(404).json({ error: 'Student or Event not found.' });
+      }
+
+      const expectedDbGender = dbEvent.category === 'WOMEN' ? 'FEMALE' : 'MALE';
+      if (dbStudent.gender !== expectedDbGender) {
+        return res.status(400).json({
+          error: `Category violation: ${dbStudent.name} (${dbStudent.gender}) cannot participate in ${dbEvent.name} (${dbEvent.category}).`,
+        });
+      }
+
+      const existing = await prisma.eventParticipant.findUnique({
+        where: { studentId_eventId: { studentId, eventId } },
+      });
+      if (existing) {
+        return res.status(409).json({ error: 'Student is already registered for this event.' });
+      }
+
+      const participant = await prisma.eventParticipant.create({
+        data: {
           studentId,
           eventId,
-          status: status || "REGISTERED",
+          status: status || 'REGISTERED',
           placement: placement || null,
           points: points || 0,
         },
       });
 
-      // 2. Sync with PointEntry to keep leaderboard working seamlessly
       if (points > 0) {
         await prisma.pointEntry.upsert({
           where: { studentId_eventId: { studentId, eventId } },
           update: { points, position: placement || null, enteredById: admin.id },
           create: { studentId, eventId, points, position: placement || null, enteredById: admin.id },
         });
-      } else {
-        // If points are 0 or removed, delete any existing PointEntry
-        await prisma.pointEntry.deleteMany({
-          where: { studentId, eventId }
-        });
       }
 
       await prisma.auditLog.create({
         data: {
           adminId: admin.id,
-          action: "CREATE",
-          entityType: "EventParticipant",
+          action: 'CREATE',
+          entityType: 'EventParticipant',
           entityId: participant.id,
           details: { studentId, eventId, status, placement, points },
         },
@@ -94,93 +142,62 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       return res.status(201).json(participant);
     } catch (error) {
       console.error(error);
-      return res.status(500).json({ error: "Failed to create participant." });
+      return res.status(500).json({ error: 'Failed to add participant.' });
     }
   }
 
-  if (method === "PUT" || method === "PATCH") {
+  if (method === 'PUT') {
     try {
       const { id, status, placement, points } = req.body;
+      if (!id) return res.status(400).json({ error: 'Participant id is required.' });
 
-      if (!id) {
-        return res.status(400).json({ error: "Participant ID is required." });
-      }
+      const existing = await prisma.eventParticipant.findUnique({ where: { id } });
+      if (!existing) return res.status(404).json({ error: 'Participant record not found.' });
 
-      // Update Participant
-      const participant = await prisma.eventParticipant.update({
+      const updated = await prisma.eventParticipant.update({
         where: { id },
         data: {
-          status: status || undefined,
-          placement: placement !== undefined ? placement : undefined,
-          points: points !== undefined ? points : undefined,
+          status: status || existing.status,
+          placement: placement !== undefined ? placement : existing.placement,
+          points: points !== undefined ? points : existing.points,
         },
       });
 
-      // Sync with PointEntry
-      if (participant.points > 0) {
-        await prisma.pointEntry.upsert({
-          where: { studentId_eventId: { studentId: participant.studentId, eventId: participant.eventId } },
-          update: { points: participant.points, position: participant.placement, enteredById: admin.id },
-          create: { studentId: participant.studentId, eventId: participant.eventId, points: participant.points, position: participant.placement, enteredById: admin.id },
-        });
-      } else if (points === 0 || points === null) {
-         await prisma.pointEntry.deleteMany({
-          where: { studentId: participant.studentId, eventId: participant.eventId }
-        });
-      }
-
-      await prisma.auditLog.create({
-        data: {
-          adminId: admin.id,
-          action: "UPDATE",
-          entityType: "EventParticipant",
-          entityId: participant.id,
-          details: { status, placement, points },
-        },
-      });
-
-      return res.status(200).json(participant);
+      return res.status(200).json(updated);
     } catch (error) {
       console.error(error);
-      return res.status(500).json({ error: "Failed to update participant." });
+      return res.status(500).json({ error: 'Failed to update participant.' });
     }
   }
 
-  if (method === "DELETE") {
+  if (method === 'DELETE') {
     try {
-      const { id } = req.query;
+      const id = req.query.id as string;
+      const eventId = req.query.eventId as string;
+      const studentId = req.query.studentId as string;
 
-      if (!id || typeof id !== 'string') {
-        return res.status(400).json({ error: "Participant ID is required." });
+      if (eventId && studentId) {
+        const events = readEventRecordsLive();
+        const idx = events.findIndex((e) => e.id === eventId);
+        if (idx !== -1) {
+          events[idx].participantStudentIds = events[idx].participantStudentIds.filter((pid) => pid !== studentId);
+          events[idx].placements = events[idx].placements
+            .map((p) => ({ ...p, studentIds: p.studentIds.filter((sid) => sid !== studentId) }))
+            .filter((p) => p.studentIds.length > 0);
+          writeEventRecordsLive(events);
+          return res.status(200).json({ success: true });
+        }
       }
 
-      const participant = await prisma.eventParticipant.findUnique({ where: { id } });
-      if (participant) {
-        // Delete related PointEntry
-        await prisma.pointEntry.deleteMany({
-          where: { studentId: participant.studentId, eventId: participant.eventId }
-        });
-        
-        // Delete Participant
-        await prisma.eventParticipant.delete({ where: { id } });
-
-        await prisma.auditLog.create({
-          data: {
-            adminId: admin.id,
-            action: "DELETE",
-            entityType: "EventParticipant",
-            entityId: id,
-          },
-        });
-      }
-
+      if (!id) return res.status(400).json({ error: 'Participant ID or eventId+studentId required.' });
+      await prisma.eventParticipant.delete({ where: { id } });
       return res.status(200).json({ success: true });
     } catch (error) {
       console.error(error);
-      return res.status(500).json({ error: "Failed to delete participant." });
+      return res.status(500).json({ error: 'Failed to remove participant.' });
     }
   }
 
-  res.setHeader("Allow", ["GET", "POST", "PUT", "PATCH", "DELETE"]);
+  res.setHeader('Allow', ['GET', 'POST', 'PUT', 'DELETE']);
   return res.status(405).end(`Method ${method} Not Allowed`);
 }

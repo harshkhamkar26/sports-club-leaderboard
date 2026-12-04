@@ -30,7 +30,7 @@ export default function Avatar({ photoUrl, name, className = "" }: AvatarProps) 
   
   return (
     <div 
-      className={`flex items-center justify-center font-bold text-white shadow-inner ${className}`}
+      className={`flex items-center justify-center font-bold text-[var(--text-primary)] shadow-inner ${className}`}
       style={{
         background: `linear-gradient(135deg, hsl(${h1}, 70%, 50%), hsl(${h2}, 80%, 40%))`
       }}

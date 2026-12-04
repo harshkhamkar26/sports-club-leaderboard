@@ -9,15 +9,13 @@ import CheerButton, { CHEER_CONFIG, CheerType } from "@/components/broadcast/Che
 import CheerTicker from "@/components/broadcast/CheerTicker";
 import CrowdEnergy from "@/components/broadcast/CrowdEnergy";
 
-import { getRankings } from "@/lib/rankings";
+import { getMaleRankings, getFemaleRankings } from "@/lib/rankings";
 
 export async function getServerSideProps() {
   try {
     const broadcast = await getLiveBroadcast();
-    const rankings = await getRankings();
-    
-    // Get top 5 overall leaders
-    const topLeaders = rankings.slice(0, 5);
+    const [menR, womenR] = await Promise.all([getMaleRankings(), getFemaleRankings()]);
+    const topLeaders = [...menR.slice(0, 3).map((x) => ({ ...x, div: "Men" })), ...womenR.slice(0, 3).map((x) => ({ ...x, div: "Women" }))];
 
     return {
       props: {
@@ -179,7 +177,7 @@ export default function BroadcastPage({ broadcast, leaders = [] }: { broadcast: 
           <title>Broadcast | UAI Sports Network</title>
           <meta name="theme-color" content="#0a0a0a" />
         </Head>
-        <div className="relative min-h-screen bg-[#060606] overflow-hidden">
+        <div className="relative min-h-screen bg-[var(--bg-page)] overflow-hidden">
           <CinematicBackground tone="live" />
           <div className="relative z-10 flex min-h-screen items-center justify-center px-5">
             <div className="text-center">
@@ -189,10 +187,10 @@ export default function BroadcastPage({ broadcast, leaders = [] }: { broadcast: 
                 className="flex flex-col items-center gap-8"
               >
                 <span className="text-8xl">📺</span>
-                <h1 className="font-display text-5xl font-black uppercase text-white">
+                <h1 className="font-display text-5xl font-black uppercase text-[var(--text-primary)]">
                   No Live Broadcast
                 </h1>
-                <p className="font-sans text-lg text-white/50 max-w-md">
+                <p className="font-sans text-lg text-[var(--text-primary)]/50 max-w-md">
                   There are no live broadcasts at this time. Check back soon for
                   the next UAI Sports Network event.
                 </p>
@@ -215,7 +213,7 @@ export default function BroadcastPage({ broadcast, leaders = [] }: { broadcast: 
         />
       </Head>
 
-      <div className="relative min-h-screen bg-[#060606] overflow-hidden font-sans">
+      <div className="relative min-h-screen bg-[var(--bg-page)] overflow-hidden font-sans">
         <CinematicBackground tone="live" />
 
         {/* HEADER */}
@@ -229,11 +227,11 @@ export default function BroadcastPage({ broadcast, leaders = [] }: { broadcast: 
                 </span>
                 LIVE
               </span>
-              <span className="font-sans text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.25em] sm:tracking-[0.3em] text-white/50">
+              <span className="font-sans text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.25em] sm:tracking-[0.3em] text-[var(--text-primary)]/50">
                 Season 2026–2027
               </span>
             </div>
-            <h1 className="font-display text-xl sm:text-2xl md:text-4xl font-black uppercase tracking-wide text-white truncate">
+            <h1 className="font-display text-xl sm:text-2xl md:text-4xl font-black uppercase tracking-wide text-[var(--text-primary)] truncate">
               UAI SPORTS NETWORK
             </h1>
           </div>
@@ -271,24 +269,24 @@ export default function BroadcastPage({ broadcast, leaders = [] }: { broadcast: 
               
               {/* Top Student Leaders */}
               {leaders && leaders.length > 0 && (
-                <div className="rounded-2xl border border-[#D4AF37]/30 bg-[#111]/80 p-6 backdrop-blur-md shadow-[0_0_20px_rgba(212,175,55,0.15)] relative overflow-hidden">
+                <div className="rounded-2xl border border-[#D4AF37]/30 bg-[var(--bg-card)] p-6 backdrop-blur-md shadow-[0_0_20px_rgba(212,175,55,0.15)] relative overflow-hidden">
                   <div className="absolute top-0 right-0 p-4 opacity-10 pointer-events-none">
                     <span className="material-symbols-outlined text-8xl">emoji_events</span>
                   </div>
                   <h3 className="font-display text-sm font-bold uppercase text-[#D4AF37] mb-4 tracking-widest flex items-center gap-2 relative z-10">
                     <span className="material-symbols-outlined text-sm">leaderboard</span>
-                    Championship Leaders
+                    Men's & Women's Leaders
                   </h3>
                   <div className="space-y-3 relative z-10">
                     {leaders.map((leader, idx) => (
-                      <div key={leader.id} className="flex items-center justify-between p-3 bg-black/40 rounded-xl border border-white/5">
+                      <div key={leader.id} className="flex items-center justify-between p-3 bg-[var(--bg-input)] rounded-xl border border-[var(--border-subtle)]">
                         <div className="flex items-center gap-3">
-                          <div className={`w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs ${idx === 0 ? 'bg-[#D4AF37] text-black shadow-[0_0_10px_rgba(212,175,55,0.5)]' : idx === 1 ? 'bg-slate-300 text-black' : idx === 2 ? 'bg-amber-600 text-white' : 'bg-white/10 text-white/60'}`}>
+                          <div className={`w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs ${idx === 0 ? 'bg-[#D4AF37] text-black shadow-[0_0_10px_rgba(212,175,55,0.5)]' : idx === 1 ? 'bg-slate-300 text-black' : idx === 2 ? 'bg-amber-600 text-[var(--text-primary)]' : 'bg-[var(--bg-subtle)] text-[var(--text-primary)]/60'}`}>
                             #{idx + 1}
                           </div>
                           <div>
-                            <div className="font-bold text-white text-sm">{leader.name}</div>
-                            <div className="text-[10px] text-white/50 uppercase tracking-wide">{leader.school?.name || leader.rollNumber}</div>
+                            <div className="font-bold text-[var(--text-primary)] text-sm">{leader.name}</div>
+                            <div className="text-[10px] text-[var(--text-primary)]/50 uppercase tracking-wide">{leader.school?.name || leader.rollNumber}</div>
                           </div>
                         </div>
                         <div className="font-display font-black text-lg text-[#D4AF37]">
@@ -301,20 +299,20 @@ export default function BroadcastPage({ broadcast, leaders = [] }: { broadcast: 
               )}
 
               {/* Current Score */}
-              <div className="rounded-2xl border border-white/10 bg-[#111]/60 p-6 backdrop-blur-sm">
-                <h3 className="font-display text-sm font-bold uppercase text-white/40 mb-4 tracking-widest">
+              <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-6 backdrop-blur-sm">
+                <h3 className="font-display text-sm font-bold uppercase text-[var(--text-primary)]/40 mb-4 tracking-widest">
                   CURRENT MATCH
                 </h3>
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
-                    <span className="font-sans text-lg font-bold text-white">Team A</span>
+                    <span className="font-sans text-lg font-bold text-[var(--text-primary)]">Team A</span>
                     <span className="font-display text-3xl font-black text-[#D4AF37]">
                       {currentScore.teamA}
                     </span>
                   </div>
-                  <div className="h-px bg-white/10" />
+                  <div className="h-px bg-[var(--bg-subtle)]" />
                   <div className="flex items-center justify-between">
-                    <span className="font-sans text-lg font-bold text-white">Team B</span>
+                    <span className="font-sans text-lg font-bold text-[var(--text-primary)]">Team B</span>
                     <span className="font-display text-3xl font-black text-[#D4AF37]">
                       {currentScore.teamB}
                     </span>
@@ -323,8 +321,8 @@ export default function BroadcastPage({ broadcast, leaders = [] }: { broadcast: 
               </div>
 
               {/* Cheer Buttons */}
-              <div className="rounded-2xl border border-white/10 bg-[#111]/60 p-6 backdrop-blur-sm">
-                <h3 className="font-display text-sm font-bold uppercase text-white/40 mb-4 tracking-widest">
+              <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-6 backdrop-blur-sm">
+                <h3 className="font-display text-sm font-bold uppercase text-[var(--text-primary)]/40 mb-4 tracking-widest">
                   🔥 CHEER THE ATHLETES
                 </h3>
                 <div className="grid grid-cols-2 gap-3">
@@ -344,23 +342,23 @@ export default function BroadcastPage({ broadcast, leaders = [] }: { broadcast: 
                   <span className="font-display text-2xl font-bold text-[#D4AF37]">
                     {cheerCount}
                   </span>
-                  <span className="font-sans text-xs uppercase tracking-widest text-white/40">
+                  <span className="font-sans text-xs uppercase tracking-widest text-[var(--text-primary)]/40">
                     cheers
                   </span>
                 </div>
               </div>
 
               {/* Live Chat / Cheers */}
-              <div className="rounded-2xl border border-white/10 bg-[#111]/60 p-6 backdrop-blur-sm">
-                <h3 className="font-display text-sm font-bold uppercase text-white/40 mb-4 tracking-widest">
+              <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-6 backdrop-blur-sm">
+                <h3 className="font-display text-sm font-bold uppercase text-[var(--text-primary)]/40 mb-4 tracking-widest">
                   LIVE CHAT / CHEERS
                 </h3>
                 <CheerTicker cheers={cheers} totalCheers={cheerCount} />
               </div>
 
               {/* Viewer Count */}
-              <div className="flex items-center justify-center gap-2 rounded-xl bg-white/[0.03] border border-white/[0.06] px-4 py-3">
-                <span className="font-sans text-xs uppercase tracking-widest text-white/40">
+              <div className="flex items-center justify-center gap-2 rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-subtle)] px-4 py-3">
+                <span className="font-sans text-xs uppercase tracking-widest text-[var(--text-primary)]/40">
                   LIVE VIEWERS
                 </span>
                 <span className="font-display text-xl font-bold text-[#60a5fa]">
@@ -384,8 +382,8 @@ export default function BroadcastPage({ broadcast, leaders = [] }: { broadcast: 
             />
 
             {/* Viewer Count (Mobile) */}
-            <div className="flex items-center justify-center gap-2 rounded-xl bg-white/[0.03] border border-white/[0.06] px-4 py-3">
-              <span className="font-sans text-xs uppercase tracking-widest text-white/40">
+            <div className="flex items-center justify-center gap-2 rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-subtle)] px-4 py-3">
+              <span className="font-sans text-xs uppercase tracking-widest text-[var(--text-primary)]/40">
                 LIVE VIEWERS
               </span>
               <span className="font-display text-xl font-bold text-[#60a5fa]">
@@ -395,24 +393,24 @@ export default function BroadcastPage({ broadcast, leaders = [] }: { broadcast: 
 
             {/* Top Student Leaders (Mobile) */}
             {leaders && leaders.length > 0 && (
-              <div className="rounded-2xl border border-[#D4AF37]/30 bg-[#111]/80 p-5 sm:p-6 backdrop-blur-md shadow-[0_0_20px_rgba(212,175,55,0.15)] relative overflow-hidden">
+              <div className="rounded-2xl border border-[#D4AF37]/30 bg-[var(--bg-card)] p-5 sm:p-6 backdrop-blur-md shadow-[0_0_20px_rgba(212,175,55,0.15)] relative overflow-hidden">
                 <div className="absolute top-0 right-0 p-4 opacity-10 pointer-events-none">
                   <span className="material-symbols-outlined text-7xl">emoji_events</span>
                 </div>
                 <h3 className="font-display text-sm font-bold uppercase text-[#D4AF37] mb-4 tracking-widest flex items-center gap-2 relative z-10">
                   <span className="material-symbols-outlined text-sm">leaderboard</span>
-                  Championship Leaders
+                  Men's & Women's Leaders
                 </h3>
                 <div className="space-y-2.5 relative z-10">
                   {leaders.map((leader, idx) => (
-                    <div key={leader.id} className="flex items-center justify-between p-3 bg-black/40 rounded-xl border border-white/5">
+                    <div key={leader.id} className="flex items-center justify-between p-3 bg-[var(--bg-input)] rounded-xl border border-[var(--border-subtle)]">
                       <div className="flex items-center gap-3 min-w-0">
-                        <div className={`w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center font-bold text-xs shrink-0 ${idx === 0 ? 'bg-[#D4AF37] text-black shadow-[0_0_10px_rgba(212,175,55,0.5)]' : idx === 1 ? 'bg-slate-300 text-black' : idx === 2 ? 'bg-amber-600 text-white' : 'bg-white/10 text-white/60'}`}>
+                        <div className={`w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center font-bold text-xs shrink-0 ${idx === 0 ? 'bg-[#D4AF37] text-black shadow-[0_0_10px_rgba(212,175,55,0.5)]' : idx === 1 ? 'bg-slate-300 text-black' : idx === 2 ? 'bg-amber-600 text-[var(--text-primary)]' : 'bg-[var(--bg-subtle)] text-[var(--text-primary)]/60'}`}>
                           #{idx + 1}
                         </div>
                         <div className="min-w-0">
-                          <div className="font-bold text-white text-sm truncate">{leader.name}</div>
-                          <div className="text-[10px] text-white/50 uppercase tracking-wide truncate">{leader.school?.name || leader.rollNumber}</div>
+                          <div className="font-bold text-[var(--text-primary)] text-sm truncate">{leader.name}</div>
+                          <div className="text-[10px] text-[var(--text-primary)]/50 uppercase tracking-wide truncate">{leader.school?.name || leader.rollNumber}</div>
                         </div>
                       </div>
                       <div className="font-display font-black text-lg text-[#D4AF37] shrink-0 ml-2">
@@ -425,32 +423,32 @@ export default function BroadcastPage({ broadcast, leaders = [] }: { broadcast: 
             )}
 
             {/* Event Info */}
-            <div className="rounded-2xl border border-white/10 bg-[#111]/60 p-5 sm:p-6 backdrop-blur-sm">
-              <h3 className="font-display text-sm font-bold uppercase text-white/40 mb-4 tracking-widest">
+            <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5 sm:p-6 backdrop-blur-sm">
+              <h3 className="font-display text-sm font-bold uppercase text-[var(--text-primary)]/40 mb-4 tracking-widest">
                 EVENT INFO
               </h3>
               <div className="space-y-3">
                 <div>
-                  <span className="font-sans text-xs uppercase tracking-widest text-white/40">
+                  <span className="font-sans text-xs uppercase tracking-widest text-[var(--text-primary)]/40">
                     Sport
                   </span>
-                  <p className="font-sans text-base sm:text-lg font-bold text-white">
+                  <p className="font-sans text-base sm:text-lg font-bold text-[var(--text-primary)]">
                     {broadcast.event?.sport?.name || "Sports"}
                   </p>
                 </div>
                 <div>
-                  <span className="font-sans text-xs uppercase tracking-widest text-white/40">
+                  <span className="font-sans text-xs uppercase tracking-widest text-[var(--text-primary)]/40">
                     Category
                   </span>
-                  <p className="font-sans text-base sm:text-lg font-bold text-white">
+                  <p className="font-sans text-base sm:text-lg font-bold text-[var(--text-primary)]">
                     {broadcast.event?.category || "N/A"}
                   </p>
                 </div>
                 <div>
-                  <span className="font-sans text-xs uppercase tracking-widest text-white/40">
+                  <span className="font-sans text-xs uppercase tracking-widest text-[var(--text-primary)]/40">
                     Venue
                   </span>
-                  <p className="font-sans text-base sm:text-lg font-bold text-white">
+                  <p className="font-sans text-base sm:text-lg font-bold text-[var(--text-primary)]">
                     {broadcast.event?.venue || "TBD"}
                   </p>
                 </div>
@@ -458,20 +456,20 @@ export default function BroadcastPage({ broadcast, leaders = [] }: { broadcast: 
             </div>
 
             {/* Current Score */}
-            <div className="rounded-2xl border border-white/10 bg-[#111]/60 p-5 sm:p-6 backdrop-blur-sm">
-              <h3 className="font-display text-sm font-bold uppercase text-white/40 mb-4 tracking-widest">
+            <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5 sm:p-6 backdrop-blur-sm">
+              <h3 className="font-display text-sm font-bold uppercase text-[var(--text-primary)]/40 mb-4 tracking-widest">
                 CURRENT SCORE
               </h3>
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
-                  <span className="font-sans text-base sm:text-lg font-bold text-white">Team A</span>
+                  <span className="font-sans text-base sm:text-lg font-bold text-[var(--text-primary)]">Team A</span>
                   <span className="font-display text-2xl sm:text-3xl font-black text-[#D4AF37]">
                     {currentScore.teamA}
                   </span>
                 </div>
-                <div className="h-px bg-white/10" />
+                <div className="h-px bg-[var(--bg-subtle)]" />
                 <div className="flex items-center justify-between">
-                  <span className="font-sans text-base sm:text-lg font-bold text-white">Team B</span>
+                  <span className="font-sans text-base sm:text-lg font-bold text-[var(--text-primary)]">Team B</span>
                   <span className="font-display text-2xl sm:text-3xl font-black text-[#D4AF37]">
                     {currentScore.teamB}
                   </span>
@@ -480,8 +478,8 @@ export default function BroadcastPage({ broadcast, leaders = [] }: { broadcast: 
             </div>
 
             {/* Cheer Bar */}
-            <div className="rounded-2xl border border-white/10 bg-[#111]/60 p-5 sm:p-6 backdrop-blur-sm">
-              <h3 className="font-display text-sm font-bold uppercase text-white/40 mb-4 tracking-widest">
+            <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5 sm:p-6 backdrop-blur-sm">
+              <h3 className="font-display text-sm font-bold uppercase text-[var(--text-primary)]/40 mb-4 tracking-widest">
                 🔥 CHEER THE ATHLETES
               </h3>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-3 mb-4">
@@ -501,7 +499,7 @@ export default function BroadcastPage({ broadcast, leaders = [] }: { broadcast: 
                 <span className="font-display text-2xl font-bold text-[#D4AF37]">
                   {cheerCount}
                 </span>
-                <span className="font-sans text-xs uppercase tracking-widest text-white/40">
+                <span className="font-sans text-xs uppercase tracking-widest text-[var(--text-primary)]/40">
                   cheers
                 </span>
               </div>
@@ -509,8 +507,8 @@ export default function BroadcastPage({ broadcast, leaders = [] }: { broadcast: 
             </div>
 
             {/* Live Chat */}
-            <div className="rounded-2xl border border-white/10 bg-[#111]/60 p-5 sm:p-6 backdrop-blur-sm">
-              <h3 className="font-display text-sm font-bold uppercase text-white/40 mb-4 tracking-widest">
+            <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5 sm:p-6 backdrop-blur-sm">
+              <h3 className="font-display text-sm font-bold uppercase text-[var(--text-primary)]/40 mb-4 tracking-widest">
                 LIVE CHAT
               </h3>
               <CheerTicker cheers={cheers} totalCheers={cheerCount} />

@@ -1,58 +1,148 @@
 @import "tailwindcss";
 
+/* ==========================================================================
+   UAI Sports Club — Design Token System (Dark & Light Themes)
+   Derived from Universal AI University Brand Hues:
+   - Brand Navy / Royal Sapphire (~220deg): #07152E -> #141B2D / #1E2740 / #283352
+   - Championship Gold (~44deg): #D4AF37 -> softened #E3C572
+   Rule: No plain white (#FFFFFF / #FFF) and no pure black (#000000) in dark mode.
+   ========================================================================== */
+
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Layered Navy-Tinted Surfaces (page < card < raised/hover/modal) */
+  --bg-page: #141B2D;
+  --bg-header: rgba(25, 34, 56, 0.92);
+  --bg-card: #1E2740;
+  --bg-raised: #283352;
+  --bg-input: #172035;
+  --bg-subtle: rgba(221, 229, 244, 0.06);
+  --bg-overlay: rgba(20, 27, 45, 0.86);
+
+  /* Tinted Off-White Typography (never #FFFFFF) */
+  --text-primary: #DDE5F4;
+  --text-secondary: #B4C0D8;
+  --text-muted: #96A5C2;
+  --on-accent: #121829;
+
+  /* Borders & Dividers (low-opacity tints of --text-primary) */
+  --border-subtle: rgba(221, 229, 244, 0.14);
+  --border-strong: rgba(221, 229, 244, 0.25);
+
+  /* Brand Accents (softened & accessible) */
+  --accent-gold: #E3C572;
+  --accent-gold-hover: #EDD694;
+  --accent-gold-tint: rgba(227, 197, 114, 0.14);
+  --accent-gold-border: rgba(227, 197, 114, 0.36);
+
+  --accent-blue: #8EB4FF;
+  --accent-blue-hover: #A8C6FF;
+  --accent-blue-tint: rgba(142, 180, 255, 0.14);
+  --accent-blue-border: rgba(142, 180, 255, 0.34);
+
+  /* Dark-Mode Softened Medal Colors */
+  --medal-gold: #E3C572;
+  --medal-silver: #C5CFE0;
+  --medal-bronze: #D89C68;
+
+  /* Semantic Status Colors */
+  --status-success: #6AD4A8;
+  --status-success-tint: rgba(106, 212, 168, 0.14);
+  --status-warning: #EAC672;
+  --status-warning-tint: rgba(234, 198, 114, 0.14);
+  --status-live: #F28B8F;
+  --status-live-tint: rgba(242, 139, 143, 0.14);
+  --status-info: #93B8FF;
+  --status-info-tint: rgba(147, 184, 255, 0.14);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+
+  --bg-page: #EEF2FA;
+  --bg-header: rgba(244, 247, 253, 0.94);
+  --bg-card: #F6F8FD;
+  --bg-raised: #E5ECF8;
+  --bg-input: #EDF2FB;
+  --bg-subtle: rgba(20, 32, 62, 0.05);
+  --bg-overlay: rgba(238, 242, 250, 0.90);
+
+  --text-primary: #141E35;
+  --text-secondary: #344466;
+  --text-muted: #526385;
+  --on-accent: #141E35;
+
+  --border-subtle: rgba(20, 30, 53, 0.14);
+  --border-strong: rgba(20, 30, 53, 0.28);
+
+  --accent-gold: #9A7214;
+  --accent-gold-hover: #7E5B0C;
+  --accent-gold-tint: rgba(154, 114, 20, 0.12);
+  --accent-gold-border: rgba(154, 114, 20, 0.35);
+
+  --accent-blue: #2353B5;
+  --accent-blue-hover: #193E8C;
+  --accent-blue-tint: rgba(35, 83, 181, 0.11);
+  --accent-blue-border: rgba(35, 83, 181, 0.32);
+
+  --medal-gold: #9A7214;
+  --medal-silver: #5A677D;
+  --medal-bronze: #9C5A24;
+
+  --status-success: #0F7B52;
+  --status-success-tint: rgba(15, 123, 82, 0.12);
+  --status-warning: #9B6B12;
+  --status-warning-tint: rgba(155, 107, 18, 0.12);
+  --status-live: #B82E35;
+  --status-live-tint: rgba(184, 46, 53, 0.12);
+  --status-info: #2353B5;
+  --status-info-tint: rgba(35, 83, 181, 0.12);
+}
+
 @theme inline {
-  --color-surface-container-lowest: #0c0f0f;
-  --color-primary-fixed-dim: #adc6ff;
-  --color-on-secondary: #233148;
-  --color-tertiary-fixed: #ffdcc6;
-  --color-on-error-container: #ffdad6;
-  --color-surface: #121414;
-  --color-on-error: #690005;
-  --color-surface-bright: #37393a;
-  --color-on-tertiary: #502400;
-  --color-secondary-fixed: #d6e3ff;
-  --color-on-secondary-fixed: #0d1c32;
-  --color-outline: #8c909f;
-  --color-tertiary-container: #df7412;
-  --color-inverse-surface: #e2e2e2;
-  --color-rank-bronze: #CD7F32;
-  --color-tertiary-fixed-dim: #ffb786;
-  --color-on-primary-container: #00285d;
-  --color-surface-container-highest: #333535;
-  --color-warning: #F4B400;
-  --color-error-container: #93000a;
-  --color-surface-container-high: #282a2b;
-  --color-on-tertiary-container: #461f00;
-  --color-inverse-primary: #005ac2;
-  --color-surface-dim: #121414;
-  --color-secondary-fixed-dim: #b9c7e4;
-  --color-inverse-on-surface: #2f3131;
-  --color-on-tertiary-fixed-variant: #723600;
-  --color-background: #121414;
-  --color-on-secondary-container: #abb9d6;
-  --color-on-primary-fixed-variant: #004395;
-  --color-on-primary-fixed: #001a42;
-  --color-success: #10B981;
-  --color-on-surface-variant: #c2c6d6;
-  --color-on-secondary-fixed-variant: #39475f;
-  --color-error: #EF4444;
-  --color-on-surface: #e2e2e2;
-  --color-surface-variant: #333535;
-  --color-primary-container: #4d8eff;
-  --color-surface-tint: #adc6ff;
-  --color-on-primary: #002e6a;
-  --color-secondary: #b9c7e4;
-  --color-on-tertiary-fixed: #311400;
-  --color-surface-container-low: #1a1c1c;
-  --color-outline-variant: #424754;
-  --color-primary: #adc6ff;
-  --color-surface-container: #1e2020;
-  --color-on-background: #e2e2e2;
-  --color-rank-silver: #C0C0C0;
-  --color-secondary-container: #3c4962;
-  --color-rank-gold: #D4AF37;
-  --color-tertiary: #ffb786;
-  --color-primary-fixed: #d8e2ff;
+  --color-background: var(--bg-page);
+  --color-surface: var(--bg-card);
+  --color-surface-container-lowest: var(--bg-page);
+  --color-surface-container-low: var(--bg-input);
+  --color-surface-container: var(--bg-card);
+  --color-surface-container-high: var(--bg-raised);
+  --color-surface-container-highest: var(--bg-raised);
+  --color-surface-bright: var(--bg-raised);
+  --color-surface-dim: var(--bg-page);
+  --color-surface-variant: var(--bg-raised);
+
+  --color-on-background: var(--text-primary);
+  --color-on-surface: var(--text-primary);
+  --color-on-surface-variant: var(--text-secondary);
+  --color-foreground: var(--text-primary);
+
+  --color-primary: var(--accent-blue);
+  --color-on-primary: var(--on-accent);
+  --color-primary-container: var(--accent-blue-tint);
+  --color-on-primary-container: var(--accent-blue);
+  --color-secondary: var(--text-secondary);
+  --color-on-secondary: var(--on-accent);
+  --color-secondary-container: var(--bg-raised);
+  --color-on-secondary-container: var(--text-secondary);
+  --color-tertiary: var(--accent-gold);
+  --color-on-tertiary: var(--on-accent);
+  --color-tertiary-container: var(--accent-gold-tint);
+  --color-on-tertiary-container: var(--accent-gold);
+
+  --color-outline: var(--text-muted);
+  --color-outline-variant: var(--border-subtle);
+
+  --color-rank-gold: var(--medal-gold);
+  --color-rank-silver: var(--medal-silver);
+  --color-rank-bronze: var(--medal-bronze);
+
+  --color-success: var(--status-success);
+  --color-warning: var(--status-warning);
+  --color-error: var(--status-live);
+
+  /* Fonts & Radii */
   --font-data-tabular: JetBrains Mono, sans-serif;
   --font-body-lg: Inter, sans-serif;
   --font-headline-xl: Sora, sans-serif;
@@ -101,37 +191,53 @@
   --radius-full: 9999px;
 }
 
-
 @layer base {
+  html,
   body {
-    background-color: var(--color-background);
-    color: var(--color-on-background);
+    background-color: var(--bg-page);
+    color: var(--text-primary);
     font-family: var(--font-body-md);
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
   }
-  
+
   ::selection {
-    background: var(--color-primary);
-    color: var(--color-on-primary);
+    background: var(--accent-gold);
+    color: var(--on-accent);
+  }
+
+  /* Ensure form controls inherit dark/light token colors with zero pure white */
+  input,
+  select,
+  textarea {
+    background-color: var(--bg-input);
+    color: var(--text-primary);
+    border-color: var(--border-subtle);
+  }
+
+  option {
+    background-color: var(--bg-card);
+    color: var(--text-primary);
   }
 
   /* Micro-interactions */
-  a, button {
+  a,
+  button {
     transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
   }
-  
-  button:active, a:active {
+
+  button:active,
+  a:active {
     transform: scale(0.97);
   }
 
   .hover-card-lift {
     transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
   }
-  
+
   .hover-card-lift:hover {
     transform: translateY(-4px);
-    box-shadow: 0 12px 24px -10px rgba(173, 198, 255, 0.15);
+    box-shadow: 0 12px 24px -10px rgba(142, 180, 255, 0.18);
   }
 
   @media (prefers-reduced-motion: reduce) {

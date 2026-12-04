@@ -23,7 +23,7 @@ export async function getServerSideProps() {
     console.error("Failed to fetch live display data:", error);
     return {
       props: {
-        initialData: { maleLeader: null, femaleLeader: null, schools: [], activeEvent: null },
+        initialData: { maleLeader: null, femaleLeader: null, menSchools: [], womenSchools: [], activeEvent: null },
       },
     };
   }
@@ -37,7 +37,8 @@ export default function LiveTVPage({
   initialData: {
     maleLeader: LiveAthlete | null;
     femaleLeader: LiveAthlete | null;
-    schools: LiveSchool[];
+    menSchools: LiveSchool[];
+    womenSchools: LiveSchool[];
     activeEvent: LiveEventInfo | null;
   };
 }) {
@@ -207,7 +208,8 @@ export default function LiveTVPage({
     return () => window.removeEventListener("keydown", handleKey);
   }, [goToNext, goToPrev, isDisplayMode]);
 
-  const { maleLeader, femaleLeader, schools, activeEvent } = data;
+  const { maleLeader, femaleLeader, menSchools, womenSchools, activeEvent } = data;
+  const schools = menSchools || [];
 
   return (
     <>
@@ -218,7 +220,7 @@ export default function LiveTVPage({
 
       {/* TV Frame */}
       <div
-        className="relative min-h-screen flex flex-col justify-between bg-[#060606] text-white overflow-hidden font-sans selection:bg-transparent"
+        className="relative min-h-screen flex flex-col justify-between bg-[var(--bg-page)] text-[var(--text-primary)] overflow-hidden font-sans selection:bg-transparent"
         style={{ cursor: isDisplayMode && !showControlsInDisplay ? "none" : undefined }}
       >
         {/* Cinematic Background */}
@@ -226,8 +228,8 @@ export default function LiveTVPage({
 
         {/* TV Header Bar — Persistent across all states */}
         <header
-          className="relative z-20 flex items-center justify-between px-4 sm:px-6 md:px-12 py-3 sm:py-4 bg-black/40 backdrop-blur-md"
-          style={{ borderBottom: "1px solid rgba(255,255,255,0.06)" }}
+          className="relative z-20 flex items-center justify-between px-4 sm:px-6 md:px-12 py-3 sm:py-4 bg-[var(--bg-card)] backdrop-blur-md"
+          style={{ borderBottom: "1px solid var(--border-subtle)" }}
         >
           {/* Left: Branding — Official Universal AI University & UAI Sports Club */}
           <div className="flex items-center gap-2.5 sm:gap-4 min-w-0">
@@ -236,14 +238,14 @@ export default function LiveTVPage({
               alt="Universal AI University"
               className="h-6 sm:h-8 md:h-10 w-auto object-contain opacity-95 shrink-0 max-w-[110px] xs:max-w-[140px] sm:max-w-none"
             />
-            <span className="h-5 sm:h-7 w-px bg-white/20 shrink-0 hidden xs:block" />
+            <span className="h-5 sm:h-7 w-px bg-[var(--bg-subtle)] shrink-0 hidden xs:block" />
             <img
               src="/images/sports-club-logo.png"
               alt="UAI Sports Club"
               className="h-7 sm:h-9 md:h-10 w-auto object-contain opacity-90 shrink-0"
             />
             <div className="flex flex-col min-w-0">
-              <span className="font-display text-xs sm:text-sm md:text-lg font-black uppercase tracking-[0.15em] text-white truncate">
+              <span className="font-display text-xs sm:text-sm md:text-lg font-black uppercase tracking-[0.15em] text-[var(--text-primary)] truncate">
                 UAI Sports Club
               </span>
               {activeEvent ? (
@@ -251,7 +253,7 @@ export default function LiveTVPage({
                   {activeEvent.sport?.name || "Sports"} • Season 2026–2027
                 </span>
               ) : (
-                <span className="font-sans text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.25em] sm:tracking-[0.3em] text-white/40 truncate">
+                <span className="font-sans text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.25em] sm:tracking-[0.3em] text-[var(--text-primary)]/40 truncate">
                   Season 2026–2027 • Live Display
                 </span>
               )}
@@ -264,7 +266,7 @@ export default function LiveTVPage({
               <button
                 type="button"
                 onClick={() => goToScreen("male")}
-                className="group flex items-center gap-1.5 rounded-full border border-white/10 bg-[#07152E]/70 px-2.5 sm:px-3.5 py-1 sm:py-1.5 font-sans text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.2em] text-[#AAB6C8] backdrop-blur-md transition-all hover:border-[#D4AF37]/50 hover:bg-[#07152E]/90 hover:text-[#D4AF37]"
+                className="group flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[#07152E]/70 px-2.5 sm:px-3.5 py-1 sm:py-1.5 font-sans text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.2em] text-[#AAB6C8] backdrop-blur-md transition-all hover:border-[#D4AF37]/50 hover:bg-[#07152E]/90 hover:text-[#D4AF37]"
                 aria-label="Skip introduction"
               >
                 <span>Skip</span>
@@ -282,10 +284,10 @@ export default function LiveTVPage({
               </span>
             </div>
             <div className="flex items-center gap-2 sm:gap-4">
-              <span className="font-data-tabular text-sm sm:text-lg md:text-xl font-bold text-white/80">
+              <span className="font-data-tabular text-sm sm:text-lg md:text-xl font-bold text-[var(--text-primary)]/80">
                 {clock.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
               </span>
-              <span className="hidden sm:inline font-sans text-[10px] uppercase tracking-widest text-white/40">
+              <span className="hidden sm:inline font-sans text-[10px] uppercase tracking-widest text-[var(--text-primary)]/40">
                 {clock.toLocaleDateString([], { weekday: "short", day: "numeric", month: "short" })}
               </span>
             </div>
@@ -295,20 +297,20 @@ export default function LiveTVPage({
         {/* Event Banner — if real event exists */}
         {activeEvent && LIVE_DISPLAY_CONFIG.showEventBanner && (
           <div className="relative z-10 mx-auto max-w-[1600px] w-full px-4 sm:px-6 md:px-12 mt-3">
-            <div className="flex items-center gap-4 rounded-2xl border border-white/10 bg-black/40 backdrop-blur-md px-5 py-2.5">
+            <div className="flex items-center gap-4 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] backdrop-blur-md px-5 py-2.5">
               <span className="flex items-center gap-2 rounded-full bg-[#ef4444]/10 border border-[#ef4444]/30 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-[#ef4444]">
                 Live Event
               </span>
-              <span className="font-display text-sm md:text-lg font-bold uppercase text-white truncate">
+              <span className="font-display text-sm md:text-lg font-bold uppercase text-[var(--text-primary)] truncate">
                 {activeEvent.name}
               </span>
               {activeEvent.category && (
-                <span className="hidden md:inline font-sans text-xs text-white/50">
+                <span className="hidden md:inline font-sans text-xs text-[var(--text-primary)]/50">
                   {activeEvent.category}
                 </span>
               )}
               {activeEvent.venue && (
-                <span className="hidden lg:inline-flex items-center gap-1 font-sans text-xs text-white/40 ml-auto">
+                <span className="hidden lg:inline-flex items-center gap-1 font-sans text-xs text-[var(--text-primary)]/40 ml-auto">
                   <span className="material-symbols-outlined text-xs">location_on</span>
                   {activeEvent.venue}
                 </span>
@@ -365,13 +367,13 @@ export default function LiveTVPage({
 
         {/* Bottom Control Bar — Integrated Display Mode and TV Controls */}
         <div
-          className={`fixed bottom-12 sm:bottom-14 left-1/2 -translate-x-1/2 z-30 flex items-center gap-1.5 sm:gap-2.5 bg-black/75 backdrop-blur-xl rounded-full border border-white/15 px-3 py-1.5 sm:px-4 sm:py-2 shadow-[0_10px_35px_rgba(0,0,0,0.8)] max-w-[calc(100vw-24px)] overflow-x-auto no-scrollbar control-bar ${
+          className={`fixed bottom-12 sm:bottom-14 left-1/2 -translate-x-1/2 z-30 flex items-center gap-1.5 sm:gap-2.5 bg-[var(--bg-card)] backdrop-blur-xl rounded-full border border-[var(--border-subtle)] px-3 py-1.5 sm:px-4 sm:py-2 shadow-[0_10px_35px_rgba(0,0,0,0.8)] max-w-[calc(100vw-24px)] overflow-x-auto no-scrollbar control-bar ${
             isDisplayMode && !showControlsInDisplay ? "opacity-0 pointer-events-none" : "opacity-100"
           }`}
         >
           <button
             onClick={goToPrev}
-            className="px-2.5 sm:px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-white text-[11px] sm:text-xs font-semibold transition shrink-0 active:scale-95"
+            className="px-2.5 sm:px-3 py-1 rounded-full bg-[var(--bg-subtle)] hover:bg-[var(--accent-gold-hover)]/20 text-[var(--text-primary)] text-[11px] sm:text-xs font-semibold transition shrink-0 active:scale-95"
             title="Previous Screen"
           >
             ← Prev
@@ -381,27 +383,27 @@ export default function LiveTVPage({
             className={`px-3 py-1 rounded-full text-[11px] sm:text-xs font-bold transition shrink-0 active:scale-95 ${
               isPaused
                 ? "bg-[#D4AF37] text-black hover:bg-[#D4AF37]/90"
-                : "bg-white/15 hover:bg-white/25 text-white"
+                : "bg-[var(--bg-subtle)] hover:bg-[var(--accent-gold-hover)]/25 text-[var(--text-primary)]"
             }`}
           >
             {isPaused ? "▶ Resume" : "❚❚ Pause"}
           </button>
           <button
             onClick={goToNext}
-            className="px-2.5 sm:px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-white text-[11px] sm:text-xs font-semibold transition shrink-0 active:scale-95"
+            className="px-2.5 sm:px-3 py-1 rounded-full bg-[var(--bg-subtle)] hover:bg-[var(--accent-gold-hover)]/20 text-[var(--text-primary)] text-[11px] sm:text-xs font-semibold transition shrink-0 active:scale-95"
             title="Next Screen"
           >
             Next →
           </button>
           <button
             onClick={() => goToScreen("male")}
-            className="px-2.5 sm:px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-white text-[11px] sm:text-xs font-semibold transition shrink-0 hidden xs:inline-flex active:scale-95"
+            className="px-2.5 sm:px-3 py-1 rounded-full bg-[var(--bg-subtle)] hover:bg-[var(--accent-gold-hover)]/20 text-[var(--text-primary)] text-[11px] sm:text-xs font-semibold transition shrink-0 hidden xs:inline-flex active:scale-95"
             title="Restart Rotation"
           >
             ⟳ Restart
           </button>
 
-          <span className="h-4 w-px bg-white/20 shrink-0 mx-0.5" />
+          <span className="h-4 w-px bg-[var(--bg-subtle)] shrink-0 mx-0.5" />
 
           {/* Repositioned Enter / Exit Display Mode Button */}
           <button
@@ -458,20 +460,20 @@ function AthleteScreen({
         transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
         className="flex flex-col items-center gap-8 text-center max-w-3xl mx-auto"
       >
-        <div className="flex h-32 w-32 items-center justify-center rounded-full border-2 border-white/10 bg-white/[0.03] shadow-[0_0_50px_rgba(212,175,55,0.15)]">
+        <div className="flex h-32 w-32 items-center justify-center rounded-full border-2 border-[var(--border-subtle)] bg-[var(--bg-subtle)] shadow-[0_0_50px_rgba(212,175,55,0.15)]">
           <span className="text-5xl">🏅</span>
         </div>
         <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 mb-4">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--bg-subtle)] border border-[var(--border-subtle)] mb-4">
             <span className="material-symbols-outlined text-[#D4AF37] text-sm">emoji_events</span>
             <span className="font-sans text-[11px] font-bold uppercase tracking-[0.25em] text-[#D4AF37]">
               UAI Athletics Championship • Season 2026–2027
             </span>
           </div>
-          <h1 className="font-display text-3xl sm:text-5xl md:text-6xl font-black uppercase text-white mb-3">
-            SPORTS PERSON <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#D4AF37] via-[#FFF2B2] to-[#D4AF37]">OF THE YEAR</span>
+          <h1 className="font-display text-3xl sm:text-5xl md:text-6xl font-black uppercase text-[var(--text-primary)] mb-3">
+            SPORTY <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#D4AF37] via-[#EDD694] to-[#D4AF37]">OF THE YEAR</span>
           </h1>
-          <p className="font-sans text-xs uppercase tracking-[0.3em] text-white/50">
+          <p className="font-sans text-xs uppercase tracking-[0.3em] text-[var(--text-primary)]/50">
             {category} • LEADER TO BE ANNOUNCED
           </p>
         </div>
@@ -493,7 +495,7 @@ function AthleteScreen({
     >
       {/* Left Content */}
       <div className="flex-1 order-2 md:order-1 text-center md:text-left relative z-10">
-        {/* Main Feature Heading — SPORTS PERSON OF THE YEAR */}
+        {/* Main Feature Heading — SPORTY OF THE YEAR */}
         <motion.div
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -507,9 +509,9 @@ function AthleteScreen({
             </span>
           </div>
 
-          <h1 className="font-display text-3xl xs:text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black uppercase tracking-tight text-white leading-[0.98]">
-            SPORTS PERSON{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#D4AF37] via-[#FFF2B2] to-[#D4AF37]">
+          <h1 className="font-display text-3xl xs:text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black uppercase tracking-tight text-[var(--text-primary)] leading-[0.98]">
+            SPORTY{" "}
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#D4AF37] via-[#EDD694] to-[#D4AF37]">
               OF THE YEAR
             </span>
           </h1>
@@ -545,7 +547,7 @@ function AthleteScreen({
             #{String(athlete.rank).padStart(2, "0")}
           </span>
           <div className="text-left min-w-0">
-            <h2 className="font-display text-2xl xs:text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black uppercase text-white leading-[0.92] tracking-tight break-words">
+            <h2 className="font-display text-2xl xs:text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black uppercase text-[var(--text-primary)] leading-[0.92] tracking-tight break-words">
               {firstName}
               <br />
               {lastName}
@@ -561,7 +563,7 @@ function AthleteScreen({
           className="mt-4 flex flex-wrap items-center justify-center md:justify-start gap-x-6 gap-y-2"
         >
           {athlete.sport && (
-            <span className="flex items-center gap-2 font-sans text-xs sm:text-sm font-semibold text-white/90">
+            <span className="flex items-center gap-2 font-sans text-xs sm:text-sm font-semibold text-[var(--text-primary)]/90">
               <span className="material-symbols-outlined text-sm sm:text-base" style={{ color: accentColor }}>
                 {athlete.sport.icon || "sports"}
               </span>
@@ -569,8 +571,8 @@ function AthleteScreen({
             </span>
           )}
           {athlete.school && (
-            <span className="flex items-center gap-1.5 font-sans text-xs sm:text-sm text-white/60">
-              <span className="material-symbols-outlined text-xs sm:text-sm text-white/40">school</span>
+            <span className="flex items-center gap-1.5 font-sans text-xs sm:text-sm text-[var(--text-primary)]/60">
+              <span className="material-symbols-outlined text-xs sm:text-sm text-[var(--text-primary)]/40">school</span>
               {athlete.school.name}
             </span>
           )}
@@ -614,7 +616,7 @@ function AthleteScreen({
             />
           ) : (
             <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#111] to-[#1a1a1a]">
-              <span className="font-display text-7xl font-black text-white/15">
+              <span className="font-display text-7xl font-black text-[var(--text-primary)]/15">
                 {firstName[0]}
                 {lastName[0]}
               </span>
@@ -652,7 +654,7 @@ function SchoolScreen({ schools }: { schools: LiveSchool[] }) {
         className="flex flex-col items-center gap-4 text-center"
       >
         <span className="font-display text-6xl">🏆</span>
-        <h2 className="font-display text-5xl font-black uppercase text-white">
+        <h2 className="font-display text-5xl font-black uppercase text-[var(--text-primary)]">
           School Rankings Coming Soon
         </h2>
       </motion.div>
@@ -674,7 +676,7 @@ function SchoolScreen({ schools }: { schools: LiveSchool[] }) {
         <p className="font-sans text-xs font-bold uppercase tracking-[0.4em] text-[#D4AF37] mb-3">
           UAI School Championship
         </p>
-        <h2 className="font-display text-3xl sm:text-4xl md:text-6xl font-black uppercase text-white tracking-tight">
+        <h2 className="font-display text-3xl sm:text-4xl md:text-6xl font-black uppercase text-[var(--text-primary)] tracking-tight">
           The Race for Campus Glory
         </h2>
       </div>
@@ -690,20 +692,20 @@ function SchoolScreen({ schools }: { schools: LiveSchool[] }) {
               initial={{ opacity: 0, x: -50 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: i * 0.15, duration: 0.6 }}
-              className="relative flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 md:gap-8 p-3 sm:p-0 rounded-xl sm:rounded-none bg-white/[0.02] sm:bg-transparent border border-white/5 sm:border-0"
+              className="relative flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 md:gap-8 p-3 sm:p-0 rounded-xl sm:rounded-none bg-[var(--bg-subtle)] sm:bg-transparent border border-[var(--border-subtle)] sm:border-0"
             >
               {/* Rank & name */}
               <div className="flex items-center gap-3 sm:gap-4 shrink-0">
                 <span
                   className="font-display text-3xl sm:text-5xl md:text-6xl font-black w-10 sm:w-16 shrink-0 text-center"
-                  style={{ color: isFirst ? "#D4AF37" : "rgba(255,255,255,0.15)" }}
+                  style={{ color: isFirst ? "#D4AF37" : "var(--text-muted)" }}
                 >
                   {String(i + 1).padStart(2, "0")}
                 </span>
 
                 <div className="w-auto sm:w-48 md:w-56 min-w-0">
                   <h3
-                    className="font-display text-base sm:text-lg md:text-2xl font-bold uppercase text-white truncate"
+                    className="font-display text-base sm:text-lg md:text-2xl font-bold uppercase text-[var(--text-primary)] truncate"
                     style={{ color: isFirst ? "#D4AF37" : "inherit" }}
                   >
                     {school.name}
@@ -715,14 +717,14 @@ function SchoolScreen({ schools }: { schools: LiveSchool[] }) {
                   <span className="font-display text-lg font-black text-[#D4AF37]">
                     {school.totalPoints.toLocaleString()}
                   </span>
-                  <span className="block font-sans text-[8px] uppercase tracking-widest text-white/40">
+                  <span className="block font-sans text-[8px] uppercase tracking-widest text-[var(--text-primary)]/40">
                     PTS
                   </span>
                 </div>
               </div>
 
               {/* Bar */}
-              <div className="flex-1 h-3.5 sm:h-5 md:h-8 rounded-full bg-white/[0.04] border border-white/[0.06] overflow-hidden">
+              <div className="flex-1 h-3.5 sm:h-5 md:h-8 rounded-full bg-[var(--bg-subtle)] border border-[var(--border-subtle)] overflow-hidden">
                 <motion.div
                   className="h-full rounded-full flex items-center justify-end pr-2 sm:pr-3"
                   style={{
@@ -734,7 +736,7 @@ function SchoolScreen({ schools }: { schools: LiveSchool[] }) {
                   animate={{ width: `${pct}%` }}
                   transition={{ duration: 1, delay: 0.3 + i * 0.15 }}
                 >
-                  <span className="font-display text-[10px] sm:text-sm md:text-lg font-bold text-white">
+                  <span className="font-display text-[10px] sm:text-sm md:text-lg font-bold text-[var(--text-primary)]">
                     {school.totalPoints.toLocaleString()}
                   </span>
                 </motion.div>
@@ -742,10 +744,10 @@ function SchoolScreen({ schools }: { schools: LiveSchool[] }) {
 
               {/* Desktop Points */}
               <div className="hidden sm:block w-24 md:w-28 shrink-0 text-right">
-                <span className="font-display text-lg sm:text-xl md:text-3xl font-black text-white">
+                <span className="font-display text-lg sm:text-xl md:text-3xl font-black text-[var(--text-primary)]">
                   {school.totalPoints.toLocaleString()}
                 </span>
-                <span className="block font-sans text-[9px] sm:text-[10px] uppercase tracking-widest text-white/40">
+                <span className="block font-sans text-[9px] sm:text-[10px] uppercase tracking-widest text-[var(--text-primary)]/40">
                   Points
                 </span>
               </div>
@@ -783,14 +785,14 @@ function LiveTicker({
     .join("\n");
 
   return (
-    <footer className="relative z-20 h-10 border-t border-white/[0.06] bg-black/50 flex items-center overflow-hidden">
-      <div className="flex items-center gap-4 marquee-track whitespace-nowrap font-sans text-[10px] uppercase tracking-[0.2em] text-white/60">
+    <footer className="relative z-20 h-10 border-t border-[var(--border-subtle)] bg-[var(--bg-card)] flex items-center overflow-hidden">
+      <div className="flex items-center gap-4 marquee-track whitespace-nowrap font-sans text-[10px] uppercase tracking-[0.2em] text-[var(--text-primary)]/60">
         <span className="flex items-center gap-2 mx-4">
           <span className="relative flex h-1.5 w-1.5">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#ef4444] opacity-75"></span>
             <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-[#ef4444]"></span>
           </span>
-          <span className="text-white/80 font-bold">LIVE</span>
+          <span className="text-[var(--text-primary)]/80 font-bold">LIVE</span>
         </span>
         {items}
       </div>
@@ -821,16 +823,16 @@ function Stat({
   big?: boolean;
 }) {
   return (
-    <div className="flex flex-col items-center justify-center rounded-xl border border-white/[0.06] bg-white/[0.03] px-4 py-3">
+    <div className="flex flex-col items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-4 py-3">
       <span
         className={`font-display font-black tabular-nums ${
           big ? "text-3xl md:text-4xl" : "text-2xl md:text-3xl"
         }`}
-        style={big ? { color: accentColor } : { color: "#fff" }}
+        style={big ? { color: accentColor } : { color: "var(--text-primary)" }}
       >
         {value.toLocaleString()}
       </span>
-      <span className="mt-1 font-sans text-[9px] uppercase tracking-[0.25em] text-white/40">
+      <span className="mt-1 font-sans text-[9px] uppercase tracking-[0.25em] text-[var(--text-primary)]/40">
         {label}
       </span>
     </div>
