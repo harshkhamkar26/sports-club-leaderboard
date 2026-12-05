@@ -2,7 +2,7 @@ import React from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
 import Layout from '@/components/Layout';
-import CinematicBackground from '@/components/cinema/CinematicBackground';
+import TornPaperSportsBackdrop from '@/components/events/TornPaperSportsBackdrop';
 import Reveal from '@/components/cinema/Reveal';
 import SportsDirectoryGrid from '@/components/sports/SportsDirectoryGrid';
 import { getAllSportsOverview, SportOverviewCard } from '@/lib/tournamentEngine';
@@ -42,7 +42,7 @@ export default function SportsDirectory({
         />
       </Head>
 
-      <CinematicBackground tone="arena" />
+      <TornPaperSportsBackdrop />
 
       <div className="relative z-10 w-full min-h-screen pt-28 sm:pt-32 pb-24 px-4 sm:px-6 md:px-10">
         <div className="max-w-[1400px] mx-auto">
