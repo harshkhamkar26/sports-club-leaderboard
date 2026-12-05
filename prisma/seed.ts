@@ -30,6 +30,18 @@ async function main() {
       role: "SUPER_ADMIN",
     },
   });
+
+  const demoPasswordHash = await bcrypt.hash("UAiSports@2026", 10);
+  await prisma.admin.upsert({
+    where: { email: "demo@uaiu.edu" },
+    update: { passwordHash: demoPasswordHash, role: "SUPER_ADMIN", name: "UAi Demo Presenter" },
+    create: {
+      email: "demo@uaiu.edu",
+      name: "UAi Demo Presenter",
+      passwordHash: demoPasswordHash,
+      role: "SUPER_ADMIN",
+    },
+  });
   console.log("Created Admin:", admin.email);
 
   // 2. Create Schools

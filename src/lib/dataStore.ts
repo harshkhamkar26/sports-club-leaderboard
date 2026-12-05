@@ -2,14 +2,42 @@ import fs from 'fs';
 import path from 'path';
 import {
   SportCatalogItem,
+  StudentMaster,
   SubEventRecord,
   getRawSports,
+  getRawStudents,
   getRawSubEvents,
   invalidateComputeCache,
 } from './tournamentEngine';
+import { SCHOOL_CATALOG, resolveSchoolMeta } from './schoolsCatalog';
+
+export { SCHOOL_CATALOG, resolveSchoolMeta };
 
 const SPORTS_PATH = path.resolve(process.cwd(), 'src/data/sports_catalog.json');
 const EVENTS_PATH = path.resolve(process.cwd(), 'src/data/event_records.json');
+const STUDENTS_PATH = path.resolve(process.cwd(), 'src/data/students.json');
+
+export function readStudentsLive(): StudentMaster[] {
+  try {
+    if (fs.existsSync(STUDENTS_PATH)) {
+      return JSON.parse(fs.readFileSync(STUDENTS_PATH, 'utf-8')) as StudentMaster[];
+    }
+  } catch {
+    // fallback to bundled JSON
+  }
+  return getRawStudents();
+}
+
+export function writeStudentsLive(students: StudentMaster[]): boolean {
+  try {
+    fs.writeFileSync(STUDENTS_PATH, JSON.stringify(students, null, 2), 'utf-8');
+    invalidateComputeCache();
+    return true;
+  } catch (err) {
+    console.warn('Unable to persist students.json on read-only filesystem:', err);
+    return false;
+  }
+}
 
 export function readSportsCatalogLive(): SportCatalogItem[] {
   try {

@@ -1,177 +1,173 @@
-import React from "react";
-import { useSession, signOut } from "next-auth/react";
-import Head from "next/head";
-import { useRouter } from "next/router";
-import AdminLayout from "../../components/AdminLayout";
+import React from 'react';
+import { useSession } from 'next-auth/react';
+import { useRouter } from 'next/router';
+import AdminLayout from '@/components/AdminLayout';
+import { SCORING_CONFIG, TIE_BREAK_RULE_TEXT } from '@/lib/tournamentEngine';
 
 export default function AdminRules() {
-  const { data: session, status } = useSession({ required: true, onUnauthenticated() { router.push('/admin/login'); } });
+  const { status } = useSession({
+    required: true,
+    onUnauthenticated() {
+      router.push('/admin/login');
+    },
+  });
   const router = useRouter();
 
-  if (status === "loading") {
-    return <div className="min-h-screen bg-surface-container-lowest flex items-center justify-center text-on-surface">Loading...</div>;
+  if (status === 'loading') {
+    return (
+      <AdminLayout title="Point Rules | UAi Sports Club">
+        <div className="py-20 text-center text-sm font-semibold text-[var(--text-muted)]">
+          Loading scoring configuration...
+        </div>
+      </AdminLayout>
+    );
   }
 
+  const tiers = [
+    {
+      position: 1,
+      badge: '1st',
+      label: '1st Place — Gold Medal',
+      desc: 'Championship winner for a sub-event.',
+      points: SCORING_CONFIG.first.points,
+      medal: SCORING_CONFIG.first.medal,
+      accent: 'text-[var(--medal-gold)]',
+      border: 'border-[var(--accent-gold-border)]',
+    },
+    {
+      position: 2,
+      badge: '2nd',
+      label: '2nd Place — Silver Medal',
+      desc: 'Runner-up finish in a sub-event.',
+      points: SCORING_CONFIG.second.points,
+      medal: SCORING_CONFIG.second.medal,
+      accent: 'text-[var(--medal-silver)]',
+      border: 'border-[var(--border-strong)]',
+    },
+    {
+      position: 3,
+      badge: '3rd',
+      label: '3rd Place — Bronze Medal',
+      desc: 'Third-place podium finish in a sub-event.',
+      points: SCORING_CONFIG.third.points,
+      medal: SCORING_CONFIG.third.medal,
+      accent: 'text-[var(--medal-bronze)]',
+      border: 'border-[var(--border-strong)]',
+    },
+    {
+      position: 4,
+      badge: '4th',
+      label: '4th Place — Semi-Finalist / Qualifier',
+      desc: 'Fourth-place finish (no medal awarded).',
+      points: SCORING_CONFIG.fourth.points,
+      medal: SCORING_CONFIG.fourth.medal,
+      accent: 'text-[var(--accent-blue)]',
+      border: 'border-[var(--accent-blue-border)]',
+    },
+    {
+      position: 5,
+      badge: 'Part.',
+      label: 'Participation — Official Entry',
+      desc: 'Awarded automatically to participants who did not finish in top 4.',
+      points: SCORING_CONFIG.participation.points,
+      medal: SCORING_CONFIG.participation.medal,
+      accent: 'text-[var(--status-success)]',
+      border: 'border-[var(--border-subtle)]',
+    },
+  ];
+
   return (
-    <AdminLayout title="Point Rules Configuration - Admin Portal">
-      <div className="flex-1 overflow-y-auto w-full">
+    <AdminLayout title="Point Rules Configuration | UAi Sports Club">
+      <div className="space-y-8">
+        <header className="flex flex-col md:flex-row justify-between items-start md:items-end gap-4 border-b border-[var(--border-subtle)] pb-6">
+          <div>
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-black uppercase tracking-widest text-[var(--accent-gold)] mb-2">
+              <span className="material-symbols-outlined text-sm">rule</span>
+              Single Source Config (`src/data/scoring_config.json`)
+            </span>
+            <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-[var(--text-primary)]">
+              Point Rules &amp; Tie-Break Policy
+            </h1>
+            <p className="text-sm text-[var(--text-secondary)] mt-1">
+              Every leaderboard, athlete card, school tally, and medal audit reads directly from this configuration.
+            </p>
+          </div>
+          <span className="px-4 py-2 rounded-xl bg-[var(--status-success-tint)] border border-[var(--status-success)]/30 text-xs font-bold text-[var(--status-success)]">
+            Active Version: Unified 10 / 7 / 5 / 3 / 1
+          </span>
+        </header>
 
-          
-          <div className="flex-1 overflow-y-auto p-margin-mobile md:p-margin-desktop">
-            <div className="max-w-container-max mx-auto flex flex-col gap-8">
-              
-              {/* Header & Warning */}
-              <header className="flex flex-col gap-4">
-                <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-4">
+        <div className="rounded-2xl border border-[var(--accent-blue-border)] bg-[var(--accent-blue-tint)] p-4 flex items-start gap-3">
+          <span className="material-symbols-outlined text-[var(--accent-blue)] shrink-0 mt-0.5">info</span>
+          <div className="text-xs sm:text-sm text-[var(--text-secondary)]">
+            <strong className="text-[var(--text-primary)]">Division Isolation Rule: </strong>
+            Men&apos;s and Women&apos;s championships are calculated strictly separately. Every sub-event applies this point table independently, and main-event totals equal the exact sum of sub-events.
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          {/* Scoring Table */}
+          <div className="lg:col-span-2 space-y-3">
+            {tiers.map((tier) => (
+              <div
+                key={tier.badge}
+                className={`rounded-2xl bg-[var(--bg-card)] border ${tier.border} p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm`}
+              >
+                <div className="flex items-center gap-4">
+                  <div className="w-12 h-12 rounded-xl bg-[var(--bg-raised)] border border-[var(--border-subtle)] flex items-center justify-center shrink-0">
+                    <span className={`text-sm font-black ${tier.accent}`}>{tier.badge}</span>
+                  </div>
                   <div>
-                    <h1 className="font-headline-xl text-[32px] md:text-headline-xl text-on-surface mb-2 tracking-tighter">Point Rules Configuration</h1>
-                    <p className="text-on-surface-variant font-body-lg text-sm md:text-body-lg">Adjust the weighting system for global leaderboard calculations.</p>
-                  </div>
-                  <button className="bg-primary text-on-primary font-headline-md text-body-md font-bold px-6 py-3 rounded-lg hover:bg-primary/90 transition-colors shadow-sm flex items-center gap-2 w-full md:w-auto justify-center">
-                    <span className="material-symbols-outlined">save</span> Save Changes
-                  </button>
-                </div>
-
-                {/* Warning Banner */}
-                <div className="bg-warning/10 border-l-4 border-warning p-4 rounded-r-lg flex items-start gap-4">
-                  <span className="material-symbols-outlined text-warning mt-1">warning</span>
-                  <div>
-                    <h4 className="font-headline-md text-body-md font-bold text-warning mb-1">System Impact Warning</h4>
-                    <p className="text-on-surface-variant text-sm">Changing rules will trigger a background recalculation of all leaderboards. This process may take several minutes and affect live rankings.</p>
+                    <h2 className="text-base font-black text-[var(--text-primary)]">{tier.label}</h2>
+                    <p className="text-xs text-[var(--text-secondary)] mt-0.5">{tier.desc}</p>
                   </div>
                 </div>
-              </header>
-
-              {/* Grid Layout for Config */}
-              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 pb-8">
-                
-                {/* Left Column: Point Categories */}
-                <div className="lg:col-span-2 flex flex-col gap-6">
-                  
-                  {/* Base Points */}
-                  <div className="bg-[#162A45] rounded-xl p-4 md:p-6 border border-blue-500/20">
-                    <h2 className="font-headline-lg text-[24px] md:text-headline-lg text-on-surface mb-6 border-b border-white/10 pb-4">Base Points</h2>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                      {/* Participation */}
-                      <div className="flex flex-col gap-2">
-                        <label className="font-label-caps text-[12px] md:text-label-caps text-on-surface-variant flex items-center justify-between">
-                          Participation Points
-                          <span className="material-symbols-outlined text-outline text-sm cursor-help" title="Awarded to all competing athletes regardless of placement.">info</span>
-                        </label>
-                        <div className="relative">
-                          <span className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none material-symbols-outlined text-outline">group_add</span>
-                          <input className="w-full bg-surface-container-high border border-outline-variant pl-10 pr-4 py-3 rounded-lg font-data-tabular text-data-tabular text-on-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all" type="number" defaultValue="10" />
-                        </div>
-                      </div>
-                      
-                      {/* Bonus */}
-                      <div className="flex flex-col gap-2">
-                        <label className="font-label-caps text-[12px] md:text-label-caps text-on-surface-variant flex items-center justify-between">
-                          Performance Bonus
-                          <span className="material-symbols-outlined text-outline text-sm cursor-help" title="Discretionary multiplier based on historical performance metric breaks.">info</span>
-                        </label>
-                        <div className="relative">
-                          <span className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none material-symbols-outlined text-outline">star</span>
-                          <input className="w-full bg-surface-container-high border border-outline-variant pl-10 pr-4 py-3 rounded-lg font-data-tabular text-data-tabular text-on-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all" type="number" defaultValue="10" />
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Rank Multipliers */}
-                  <div className="bg-[#162A45] rounded-xl p-4 md:p-6 border border-blue-500/20">
-                    <h2 className="font-headline-lg text-[24px] md:text-headline-lg text-on-surface mb-6 border-b border-white/10 pb-4">Rank Multipliers</h2>
-                    <div className="flex flex-col gap-4">
-                      
-                      {/* Gold */}
-                      <div className="flex flex-col sm:flex-row sm:items-center gap-4 bg-surface-container/50 p-4 rounded-lg border border-rank-gold/30">
-                        <div className="w-12 h-12 rounded-full bg-rank-gold/20 flex items-center justify-center shrink-0 border border-rank-gold shadow-[0_0_15px_rgba(212,175,55,0.2)]">
-                          <span className="font-headline-md text-rank-gold font-bold">1</span>
-                        </div>
-                        <div className="flex-1">
-                          <label className="font-label-caps text-label-caps text-rank-gold block mb-1">Gold Rank Value</label>
-                          <p className="text-sm text-on-surface-variant">Awarded for 1st place finishes.</p>
-                        </div>
-                        <div className="w-full sm:w-32 mt-2 sm:mt-0">
-                          <input className="w-full bg-surface-container-high border border-outline-variant px-4 py-2 rounded-lg font-data-tabular text-data-tabular text-on-surface text-right focus:border-rank-gold focus:ring-1 focus:ring-rank-gold/50 outline-none transition-all" type="number" defaultValue="50" />
-                        </div>
-                      </div>
-
-                      {/* Silver */}
-                      <div className="flex flex-col sm:flex-row sm:items-center gap-4 bg-surface-container/50 p-4 rounded-lg border border-rank-silver/30">
-                        <div className="w-12 h-12 rounded-full bg-rank-silver/20 flex items-center justify-center shrink-0 border border-rank-silver shadow-[0_0_15px_rgba(192,192,192,0.2)]">
-                          <span className="font-headline-md text-rank-silver font-bold">2</span>
-                        </div>
-                        <div className="flex-1">
-                          <label className="font-label-caps text-label-caps text-rank-silver block mb-1">Silver Rank Value</label>
-                          <p className="text-sm text-on-surface-variant">Awarded for 2nd place finishes.</p>
-                        </div>
-                        <div className="w-full sm:w-32 mt-2 sm:mt-0">
-                          <input className="w-full bg-surface-container-high border border-outline-variant px-4 py-2 rounded-lg font-data-tabular text-data-tabular text-on-surface text-right focus:border-rank-silver focus:ring-1 focus:ring-rank-silver/50 outline-none transition-all" type="number" defaultValue="30" />
-                        </div>
-                      </div>
-
-                      {/* Bronze */}
-                      <div className="flex flex-col sm:flex-row sm:items-center gap-4 bg-surface-container/50 p-4 rounded-lg border border-rank-bronze/30">
-                        <div className="w-12 h-12 rounded-full bg-rank-bronze/20 flex items-center justify-center shrink-0 border border-rank-bronze shadow-[0_0_15px_rgba(205,127,50,0.2)]">
-                          <span className="font-headline-md text-rank-bronze font-bold">3</span>
-                        </div>
-                        <div className="flex-1">
-                          <label className="font-label-caps text-label-caps text-rank-bronze block mb-1">Bronze Rank Value</label>
-                          <p className="text-sm text-on-surface-variant">Awarded for 3rd place finishes.</p>
-                        </div>
-                        <div className="w-full sm:w-32 mt-2 sm:mt-0">
-                          <input className="w-full bg-surface-container-high border border-outline-variant px-4 py-2 rounded-lg font-data-tabular text-data-tabular text-on-surface text-right focus:border-rank-bronze focus:ring-1 focus:ring-rank-bronze/50 outline-none transition-all" type="number" defaultValue="15" />
-                        </div>
-                      </div>
-
-                    </div>
-                  </div>
-
+                <div className="flex items-center gap-3 self-end sm:self-center">
+                  <span className="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[var(--bg-raised)] text-[var(--text-muted)] border border-[var(--border-subtle)]">
+                    Medal: {tier.medal}
+                  </span>
+                  <span className={`text-2xl font-black tabular-nums ${tier.accent}`}>
+                    +{tier.points} pts
+                  </span>
                 </div>
-
-                {/* Right Column: Logic Explanation */}
-                <div className="flex flex-col gap-6">
-                  <div className="bg-[#162A45] rounded-xl p-6 border border-blue-500/20 h-full flex flex-col">
-                    <div className="flex items-center gap-3 mb-6">
-                      <span className="material-symbols-outlined text-primary text-[28px] md:text-3xl">functions</span>
-                      <h2 className="font-headline-lg text-[24px] md:text-headline-lg text-on-surface">Scoring Logic</h2>
-                    </div>
-                    
-                    <p className="text-on-surface-variant font-body-md text-sm md:text-body-md mb-8">
-                      The total score for an athlete in a given event is calculated dynamically based on the current ruleset.
-                    </p>
-                    
-                    <div className="bg-surface-container-lowest rounded-lg p-5 border border-white/5 font-data-tabular text-[12px] md:text-sm flex flex-col gap-4 flex-1">
-                      <div className="text-on-surface-variant font-label-caps">Current Formula Example (1st Place):</div>
-                      
-                      <div className="flex items-center justify-between border-b border-white/10 pb-2">
-                        <span className="text-outline">Base Participation</span>
-                        <span className="text-primary font-bold">10</span>
-                      </div>
-                      
-                      <div className="flex items-center justify-between border-b border-white/10 pb-2">
-                        <span className="text-outline">+ Rank Multiplier (Gold)</span>
-                        <span className="text-rank-gold font-bold">50</span>
-                      </div>
-                      
-                      <div className="flex items-center justify-between border-b border-white/10 pb-2">
-                        <span className="text-outline">+ Performance Bonus</span>
-                        <span className="text-tertiary font-bold">10</span>
-                      </div>
-                      
-                      <div className="flex items-center justify-between pt-2 mt-auto">
-                        <span className="text-on-surface font-headline-md text-[16px] md:text-headline-md">Total Points</span>
-                        <span className="text-success font-headline-xl text-[28px] md:text-headline-xl">70</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
               </div>
+            ))}
+          </div>
+
+          {/* Tie-Break & Governance Panel */}
+          <div className="rounded-2xl bg-[var(--bg-card)] border border-[var(--border-subtle)] p-6 shadow-sm flex flex-col justify-between space-y-6">
+            <div className="space-y-4">
+              <div className="flex items-center gap-2.5">
+                <span className="material-symbols-outlined text-2xl text-[var(--accent-gold)]">functions</span>
+                <h2 className="text-lg font-black text-[var(--text-primary)]">Tie-Break Order</h2>
+              </div>
+              <p className="text-xs text-[var(--text-secondary)] leading-relaxed">{TIE_BREAK_RULE_TEXT}</p>
+              <ol className="space-y-2 text-xs font-semibold text-[var(--text-primary)]">
+                {[
+                  '1. Highest Total Points',
+                  '2. Most Gold Medals',
+                  '3. Most Silver Medals',
+                  '4. Most Bronze Medals',
+                  '5. Most Events Participated',
+                  '6. Alphabetical Order (Final Tiebreaker)',
+                ].map((step) => (
+                  <li
+                    key={step}
+                    className="px-3 py-2 rounded-xl bg-[var(--bg-raised)] border border-[var(--border-subtle)]"
+                  >
+                    {step}
+                  </li>
+                ))}
+              </ol>
+            </div>
+
+            <div className="rounded-xl bg-[var(--bg-raised)] border border-[var(--border-subtle)] p-4 text-xs text-[var(--text-secondary)]">
+              <p className="font-black text-[var(--text-primary)] mb-1">Next-Batch Safe Editing</p>
+              To adjust scoring weights for future academic years, update{' '}
+              <code className="font-mono text-[11px]">src/data/scoring_config.json</code> once — every public leaderboard, athlete profile, and school rollup updates automatically.
             </div>
           </div>
-        
+        </div>
       </div>
     </AdminLayout>
   );

@@ -1,75 +1,89 @@
-import React, { useState, useEffect } from "react";
-import { useSession } from "next-auth/react";
-import { useRouter } from "next/router";
-import AdminLayout from "@/components/AdminLayout";
-import { motion, AnimatePresence } from "framer-motion";
+import React, { useState, useEffect } from 'react';
+import { useSession } from 'next-auth/react';
+import { useRouter } from 'next/router';
+import AdminLayout from '@/components/AdminLayout';
 
-interface Event {
+interface SportItem {
   id: string;
+  slug: string;
   name: string;
-  date: string;
-  sport: { name: string } | null;
-  category: string | null;
-  venue: string | null;
-  startTime: string | null;
-  endTime: string | null;
-  status: string;
-  broadcastUrl: string | null;
-  thumbnail: string | null;
-  commentary: string | null;
-  broadcasts: { id: string; status: string }[];
+  icon?: string;
+  description?: string;
+  isTeamSport: boolean;
+  isActive: boolean;
+  displayOrder: number;
 }
 
-interface Broadcast {
+interface CatalogEvent {
   id: string;
-  title: string;
-  description: string | null;
-  streamUrl: string | null;
-  thumbnail: string | null;
-  status: string;
-  startedAt: string | null;
-  endedAt: string | null;
-  viewerCount: number;
-  chatEnabled: boolean;
-  cheerEnabled: boolean;
-  instagramGateEnabled: boolean;
-  event: { id: string; name: string } | null;
+  parentEventId: string;
+  sportId: string;
+  sport: string;
+  name: string;
+  division: string;
+  category: 'MEN' | 'WOMEN';
+  eventType: 'INDIVIDUAL' | 'TEAM';
+  status: 'SCHEDULED' | 'ONGOING' | 'COMPLETED';
+  date: string;
+  venue: string;
+  summary: string;
+  placements: { position: number; medal: string; studentIds: string[] }[];
+  participantStudentIds: string[];
 }
 
 export default function AdminEvents() {
   const router = useRouter();
-  const { data: session, status } = useSession({
+  const { status } = useSession({
     required: true,
     onUnauthenticated() {
-      router.push("/admin/login");
+      router.push('/admin/login');
     },
   });
 
-  const [events, setEvents] = useState<Event[]>([]);
-  const [broadcasts, setBroadcasts] = useState<Broadcast[]>([]);
+  const [tab, setTab] = useState<'EVENTS' | 'SPORTS'>('EVENTS');
+  const [events, setEvents] = useState<CatalogEvent[]>([]);
+  const [sports, setSports] = useState<SportItem[]>([]);
+  const [categoryFilter, setCategoryFilter] = useState<'ALL' | 'MEN' | 'WOMEN'>('ALL');
   const [loading, setLoading] = useState(true);
-  const [showEventModal, setShowEventModal] = useState(false);
-  const [showBroadcastModal, setShowBroadcastModal] = useState(false);
-  const [editingEvent, setEditingEvent] = useState<Event | null>(null);
-  const [editingBroadcast, setEditingBroadcast] = useState<Broadcast | null>(null);
-  const [eventForm, setEventForm] = useState<any>({});
-  const [broadcastForm, setBroadcastForm] = useState<any>({});
+  const [feedback, setFeedback] = useState('');
 
-  useEffect(() => {
-    fetchData();
-  }, []);
+  // Event creation modal
+  const [showEventModal, setShowEventModal] = useState(false);
+  const [eventForm, setEventForm] = useState({
+    name: '',
+    sportId: '',
+    category: 'MEN' as 'MEN' | 'WOMEN',
+    eventType: 'INDIVIDUAL' as 'INDIVIDUAL' | 'TEAM',
+    status: 'SCHEDULED' as 'SCHEDULED' | 'ONGOING' | 'COMPLETED',
+    date: '2026-02-20',
+    venue: 'UAi Sports Complex, Karjat',
+    summary: '',
+  });
+
+  // Sport creation modal
+  const [showSportModal, setShowSportModal] = useState(false);
+  const [sportForm, setSportForm] = useState({
+    name: '',
+    icon: 'sports',
+    description: '',
+    isTeamSport: false,
+  });
 
   const fetchData = async () => {
     setLoading(true);
     try {
-      const [eventsRes, broadcastsRes] = await Promise.all([
-        fetch("/api/events"),
-        fetch("/api/broadcasts"),
+      const [evRes, spRes] = await Promise.all([
+        fetch('/api/events?source=catalog'),
+        fetch('/api/sports?includeInactive=true'),
       ]);
-      const eventsData = await eventsRes.json();
-      const broadcastsData = await broadcastsRes.json();
-      setEvents(eventsData.data || []);
-      setBroadcasts(broadcastsData.data || []);
+      if (evRes.ok) {
+        const d = await evRes.json();
+        setEvents(d.data || []);
+      }
+      if (spRes.ok) {
+        const d = await spRes.json();
+        setSports(d.data || []);
+      }
     } catch (e) {
       console.error(e);
     } finally {
@@ -77,697 +91,403 @@ export default function AdminEvents() {
     }
   };
 
-  const handleEventSubmit = async (e: React.FormEvent) => {
+  useEffect(() => {
+    if (status === 'authenticated') {
+      fetchData();
+    }
+  }, [status]);
+
+  const handleCreateEvent = async (e: React.FormEvent) => {
     e.preventDefault();
+    setFeedback('');
     try {
-      const method = editingEvent ? "PUT" : "POST";
-      const body = editingEvent ? { id: editingEvent.id, ...eventForm } : eventForm;
-
-      const res = await fetch("/api/events", {
-        method,
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(body),
+      const res = await fetch('/api/events', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(eventForm),
       });
-
+      const data = await res.json();
       if (res.ok) {
         setShowEventModal(false);
-        setEditingEvent(null);
-        setEventForm({});
+        setEventForm({
+          name: '',
+          sportId: sports[0]?.id || '',
+          category: 'MEN',
+          eventType: 'INDIVIDUAL',
+          status: 'SCHEDULED',
+          date: '2026-02-20',
+          venue: 'UAi Sports Complex, Karjat',
+          summary: '',
+        });
+        setFeedback('Event created cleanly.');
         fetchData();
+      } else {
+        alert(data.error || 'Failed to create event.');
       }
-    } catch (e) {
-      console.error(e);
+    } catch {
+      alert('Network error creating event.');
     }
   };
 
-  const handleBroadcastSubmit = async (e: React.FormEvent) => {
+  const handleCreateSport = async (e: React.FormEvent) => {
     e.preventDefault();
+    setFeedback('');
     try {
-      const method = editingBroadcast ? "PUT" : "POST";
-      const body = editingBroadcast
-        ? { id: editingBroadcast.id, ...broadcastForm }
-        : broadcastForm;
-
-      const res = await fetch("/api/broadcasts", {
-        method,
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(body),
+      const res = await fetch('/api/sports', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(sportForm),
       });
-
+      const data = await res.json();
       if (res.ok) {
-        setShowBroadcastModal(false);
-        setEditingBroadcast(null);
-        setBroadcastForm({});
+        setShowSportModal(false);
+        setSportForm({ name: '', icon: 'sports', description: '', isTeamSport: false });
+        setFeedback(`Sport "${data.name}" added to catalog.`);
         fetchData();
+      } else {
+        alert(data.error || 'Failed to add sport.');
       }
-    } catch (e) {
-      console.error(e);
+    } catch {
+      alert('Network error adding sport.');
     }
   };
 
-  const handleDeleteEvent = async (id: string) => {
-    if (!confirm("Delete this event? This cannot be undone.")) return;
-    await fetch("/api/events", {
-      method: "DELETE",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ id }),
-    });
-    fetchData();
-  };
+  const filteredEvents = events.filter(
+    (ev) => categoryFilter === 'ALL' || ev.category === categoryFilter
+  );
 
-  const handleDeleteBroadcast = async (id: string) => {
-    if (!confirm("Delete this broadcast? This cannot be undone.")) return;
-    await fetch("/api/broadcasts", {
-      method: "DELETE",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ id }),
-    });
-    fetchData();
-  };
-
-  const handleStatusChange = async (broadcastId: string, status: string) => {
-    await fetch("/api/broadcasts", {
-      method: "PUT",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        id: broadcastId,
-        status,
-        startedAt: status === "LIVE" ? new Date().toISOString() : undefined,
-        endedAt: status === "ENDED" ? new Date().toISOString() : undefined,
-      }),
-    });
-    fetchData();
-  };
-
-  if (status === "loading") {
+  if (status === 'loading') {
     return (
-      <AdminLayout title="Events | Sports Command Center">
-        <div className="flex items-center justify-center py-20 text-white/50">
-          Loading...
+      <AdminLayout title="Sports & Events | UAi Sports Club">
+        <div className="py-20 text-center text-sm font-semibold text-[var(--text-muted)]">
+          Loading sports &amp; events...
         </div>
       </AdminLayout>
     );
   }
 
   return (
-    <AdminLayout title="Events | Sports Command Center">
-      <div className="flex flex-col gap-8 pb-20">
-        {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-white/5 pb-8">
+    <AdminLayout title="Sports & Events | UAi Sports Club">
+      <div className="space-y-8">
+        <header className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-[var(--border-subtle)] pb-6">
           <div>
-            <h1 className="font-display text-4xl font-black uppercase text-white tracking-wide mb-2">
-              Event Management
+            <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-[var(--text-primary)]">
+              Sports Catalog &amp; Division Events
             </h1>
-            <p className="font-sans text-xs font-semibold uppercase tracking-widest text-white/40">
-              Create, schedule, and manage live events and broadcasts
+            <p className="text-sm text-[var(--text-secondary)] mt-1">
+              Every sub-event is strictly assigned to Men&apos;s or Women&apos;s division across all university sports.
             </p>
           </div>
-          <div className="flex gap-4">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <button
+              onClick={() => setShowSportModal(true)}
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card)] hover:bg-[var(--bg-raised)] text-xs font-bold text-[var(--text-primary)]"
+            >
+              <span className="material-symbols-outlined text-base text-[var(--accent-blue)]">add_circle</span>
+              Add Sport
+            </button>
             <button
               onClick={() => {
-                setEditingEvent(null);
-                setEventForm({});
+                setEventForm((f) => ({ ...f, sportId: f.sportId || sports[0]?.id || 'badminton' }));
                 setShowEventModal(true);
               }}
-              className="flex items-center justify-center gap-2 px-6 py-3 bg-[#D4AF37] hover:bg-[#D4AF37]/80 text-black font-sans text-xs font-bold uppercase tracking-widest rounded-xl transition-colors shadow-[0_0_20px_rgba(212,175,55,0.2)]"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[var(--accent-gold)] text-[var(--on-accent)] text-xs font-black uppercase tracking-wider shadow-sm"
             >
-              <span className="material-symbols-outlined text-[18px]">add</span>
-              New Event
+              <span className="material-symbols-outlined text-base">event_available</span>
+              Create Sub-Event
+            </button>
+          </div>
+        </header>
+
+        {feedback && (
+          <div className="rounded-xl border border-[var(--status-success)]/40 bg-[var(--status-success-tint)] px-4 py-3 text-xs font-bold text-[var(--text-primary)]">
+            {feedback}
+          </div>
+        )}
+
+        {/* Tabs */}
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="inline-flex rounded-xl bg-[var(--bg-card)] p-1 border border-[var(--border-subtle)]">
+            <button
+              onClick={() => setTab('EVENTS')}
+              className={`px-4 py-2 rounded-lg text-xs font-bold transition-colors ${
+                tab === 'EVENTS'
+                  ? 'bg-[var(--accent-blue)] text-[var(--on-accent)]'
+                  : 'text-[var(--text-secondary)]'
+              }`}
+            >
+              Sub-Events ({events.length})
             </button>
             <button
-              onClick={() => {
-                setEditingBroadcast(null);
-                setBroadcastForm({});
-                setShowBroadcastModal(true);
-              }}
-              className="flex items-center justify-center gap-2 px-6 py-3 bg-[#3B82F6] hover:bg-[#3B82F6]/80 text-white font-sans text-xs font-bold uppercase tracking-widest rounded-xl transition-colors"
+              onClick={() => setTab('SPORTS')}
+              className={`px-4 py-2 rounded-lg text-xs font-bold transition-colors ${
+                tab === 'SPORTS'
+                  ? 'bg-[var(--accent-blue)] text-[var(--on-accent)]'
+                  : 'text-[var(--text-secondary)]'
+              }`}
             >
-              <span className="material-symbols-outlined text-[18px]">live_tv</span>
-              New Broadcast
+              Active Sports ({sports.length})
             </button>
           </div>
+
+          {tab === 'EVENTS' && (
+            <div className="inline-flex rounded-xl bg-[var(--bg-card)] p-1 border border-[var(--border-subtle)]">
+              {(['ALL', 'MEN', 'WOMEN'] as const).map((cat) => (
+                <button
+                  key={cat}
+                  onClick={() => setCategoryFilter(cat)}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors ${
+                    categoryFilter === cat
+                      ? 'bg-[var(--accent-gold)] text-[var(--on-accent)]'
+                      : 'text-[var(--text-secondary)]'
+                  }`}
+                >
+                  {cat === 'ALL' ? 'All Divisions' : cat === 'MEN' ? "Men's" : "Women's"}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
 
-        {/* Events Table */}
-        <div className="rounded-2xl border border-white/10 bg-[#111]/60 overflow-hidden">
-          <div className="px-6 py-4 border-b border-white/5">
-            <h2 className="font-display text-xl font-bold uppercase text-white">
-              Events ({events.length})
-            </h2>
-          </div>
-          <div className="overflow-x-auto">
-            <table className="w-full text-left">
-              <thead>
-                <tr className="border-b border-white/5 font-sans text-[10px] uppercase tracking-widest text-white/40">
-                  <th className="px-6 py-3">Event</th>
-                  <th className="px-6 py-3">Sport</th>
-                  <th className="px-6 py-3">Date</th>
-                  <th className="px-6 py-3">Status</th>
-                  <th className="px-6 py-3">Broadcast</th>
-                  <th className="px-6 py-3 text-right">Actions</th>
-                </tr>
-              </thead>
-              <tbody>
-                {events.map((event) => (
-                  <tr
-                    key={event.id}
-                    className="border-b border-white/5 hover:bg-white/[0.03] transition-colors"
-                  >
-                    <td className="px-6 py-4">
-                      <div className="font-display text-sm font-bold text-white">
-                        {event.name}
-                      </div>
-                      <div className="font-sans text-xs text-white/40">
-                        {event.category}
-                      </div>
-                    </td>
-                    <td className="px-6 py-4">
-                      <span className="font-sans text-sm text-white/70">
-                        {event.sport?.name || "General"}
-                      </span>
-                    </td>
-                    <td className="px-6 py-4">
-                      <span className="font-sans text-sm text-white/70">
-                        {new Date(event.date).toLocaleDateString()}
-                      </span>
-                    </td>
-                    <td className="px-6 py-4">
-                      <span
-                        className={`inline-flex px-2 py-1 rounded-full text-xs font-bold ${
-                          event.status === "LIVE"
-                            ? "bg-[#ef4444]/20 text-[#ef4444]"
-                            : event.status === "ENDED"
-                            ? "bg-white/10 text-white/50"
-                            : "bg-[#3B82F6]/20 text-[#3B82F6]"
-                        }`}
-                      >
-                        {event.status}
-                      </span>
-                    </td>
-                    <td className="px-6 py-4">
-                      {event.broadcasts && event.broadcasts.length > 0 ? (
-                        <span className="font-sans text-xs text-white/70">
-                          {event.broadcasts.length} broadcast
-                          {event.broadcasts.length > 1 ? "es" : ""}
-                        </span>
-                      ) : (
-                        <span className="font-sans text-xs text-white/40">—</span>
-                      )}
-                    </td>
-                    <td className="px-6 py-4 text-right">
-                      <div className="flex justify-end gap-2">
-                        <button
-                          onClick={() => {
-                            setEditingEvent(event);
-                            setEventForm({
-                              name: event.name,
-                              date: new Date(event.date).toISOString().split("T")[0],
-                              sportId: event.sport ? "" : "",
-                              category: event.category || "",
-                              venue: event.venue || "",
-                              startTime: event.startTime
-                                ? new Date(event.startTime).toISOString().slice(0, 16)
-                                : "",
-                              endTime: event.endTime
-                                ? new Date(event.endTime).toISOString().slice(0, 16)
-                                : "",
-                              status: event.status,
-                              broadcastUrl: event.broadcastUrl || "",
-                              thumbnail: event.thumbnail || "",
-                              commentary: event.commentary || "",
-                            });
-                            setShowEventModal(true);
-                          }}
-                          className="p-2 rounded-md hover:bg-white/5 text-white/60 hover:text-white transition-colors"
-                          title="Edit Event"
-                        >
-                          <span className="material-symbols-outlined text-sm">edit</span>
-                        </button>
-                        <button
-                          onClick={() => handleDeleteEvent(event.id)}
-                          className="p-2 rounded-md hover:bg-red-500/10 text-white/60 hover:text-red-400 transition-colors"
-                          title="Delete Event"
-                        >
-                          <span className="material-symbols-outlined text-sm">delete</span>
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
+        {loading ? (
+          <div className="py-16 text-center text-sm text-[var(--text-muted)]">Loading...</div>
+        ) : tab === 'EVENTS' ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+            {filteredEvents.map((ev) => (
+              <div
+                key={ev.id}
+                className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5 shadow-sm flex flex-col justify-between gap-4"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-2">
+                    <span
+                      className={`text-[10px] font-black uppercase tracking-widest px-2.5 py-0.5 rounded-full border ${
+                        ev.category === 'WOMEN'
+                          ? 'bg-[var(--accent-gold-tint)] text-[var(--accent-gold)] border-[var(--accent-gold-border)]'
+                          : 'bg-[var(--accent-blue-tint)] text-[var(--accent-blue)] border-[var(--accent-blue-border)]'
+                      }`}
+                    >
+                      {ev.category} • {ev.eventType}
+                    </span>
+                    <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-[var(--bg-raised)] text-[var(--text-muted)]">
+                      {ev.status}
+                    </span>
+                  </div>
+                  <h3 className="text-base font-black text-[var(--text-primary)]">{ev.name}</h3>
+                  <p className="text-xs font-bold text-[var(--accent-gold)] mt-0.5">{ev.sport}</p>
+                  <p className="text-xs text-[var(--text-secondary)] mt-2 line-clamp-2">{ev.summary}</p>
+                </div>
 
-        {/* Broadcasts Table */}
-        <div className="rounded-2xl border border-white/10 bg-[#111]/60 overflow-hidden">
-          <div className="px-6 py-4 border-b border-white/5">
-            <h2 className="font-display text-xl font-bold uppercase text-white">
-              Broadcasts ({broadcasts.length})
-            </h2>
+                <div className="pt-3 border-t border-[var(--border-subtle)] flex items-center justify-between text-[11px] text-[var(--text-muted)]">
+                  <span>{ev.date}</span>
+                  <span>{ev.participantStudentIds.length} athletes</span>
+                </div>
+              </div>
+            ))}
           </div>
-          <div className="overflow-x-auto">
-            <table className="w-full text-left">
-              <thead>
-                <tr className="border-b border-white/5 font-sans text-[10px] uppercase tracking-widest text-white/40">
-                  <th className="px-6 py-3">Title</th>
-                  <th className="px-6 py-3">Event</th>
-                  <th className="px-6 py-3">Status</th>
-                  <th className="px-6 py-3">Viewers</th>
-                  <th className="px-6 py-3">Cheer</th>
-                  <th className="px-6 py-3">IG Gate</th>
-                  <th className="px-6 py-3 text-right">Actions</th>
-                </tr>
-              </thead>
-              <tbody>
-                {broadcasts.map((broadcast) => (
-                  <tr
-                    key={broadcast.id}
-                    className="border-b border-white/5 hover:bg-white/[0.03] transition-colors"
-                  >
-                    <td className="px-6 py-4">
-                      <div className="font-display text-sm font-bold text-white">
-                        {broadcast.title}
-                      </div>
-                    </td>
-                    <td className="px-6 py-4">
-                      <span className="font-sans text-sm text-white/70">
-                        {broadcast.event?.name || "—"}
-                      </span>
-                    </td>
-                    <td className="px-6 py-4">
-                      <select
-                        value={broadcast.status}
-                        onChange={(e) =>
-                          handleStatusChange(broadcast.id, e.target.value)
-                        }
-                        className="bg-black/40 border border-white/10 rounded-lg px-3 py-1 text-sm text-white focus:outline-none focus:border-[#D4AF37]/50"
-                      >
-                        <option value="DRAFT">Draft</option>
-                        <option value="SCHEDULED">Scheduled</option>
-                        <option value="LIVE">Live</option>
-                        <option value="PAUSED">Paused</option>
-                        <option value="ENDED">Ended</option>
-                        <option value="ARCHIVED">Archived</option>
-                      </select>
-                    </td>
-                    <td className="px-6 py-4">
-                      <span className="font-display text-lg font-bold text-[#60a5fa]">
-                        {broadcast.viewerCount}
-                      </span>
-                    </td>
-                    <td className="px-6 py-4">
-                      <span
-                        className={`font-sans text-xs ${
-                          broadcast.cheerEnabled
-                            ? "text-[#10B981]"
-                            : "text-white/40"
-                        }`}
-                      >
-                        {broadcast.cheerEnabled ? "ON" : "OFF"}
-                      </span>
-                    </td>
-                    <td className="px-6 py-4">
-                      <span
-                        className={`font-sans text-xs ${
-                          broadcast.instagramGateEnabled
-                            ? "text-[#833AB8]"
-                            : "text-white/40"
-                        }`}
-                      >
-                        {broadcast.instagramGateEnabled ? "ON" : "OFF"}
-                      </span>
-                    </td>
-                    <td className="px-6 py-4 text-right">
-                      <div className="flex justify-end gap-2">
-                        <button
-                          onClick={() => {
-                            setEditingBroadcast(broadcast);
-                            setBroadcastForm({
-                              title: broadcast.title,
-                              description: broadcast.description || "",
-                              streamUrl: broadcast.streamUrl || "",
-                              thumbnail: broadcast.thumbnail || "",
-                              status: broadcast.status,
-                              startedAt: broadcast.startedAt
-                                ? new Date(broadcast.startedAt).toISOString().slice(0, 16)
-                                : "",
-                              endedAt: broadcast.endedAt
-                                ? new Date(broadcast.endedAt).toISOString().slice(0, 16)
-                                : "",
-                              chatEnabled: broadcast.chatEnabled,
-                              cheerEnabled: broadcast.cheerEnabled,
-                              instagramGateEnabled: broadcast.instagramGateEnabled,
-                              eventId: broadcast.event?.id || "",
-                            });
-                            setShowBroadcastModal(true);
-                          }}
-                          className="p-2 rounded-md hover:bg-white/5 text-white/60 hover:text-white transition-colors"
-                          title="Edit Broadcast"
-                        >
-                          <span className="material-symbols-outlined text-sm">edit</span>
-                        </button>
-                        <button
-                          onClick={() => handleDeleteBroadcast(broadcast.id)}
-                          className="p-2 rounded-md hover:bg-red-500/10 text-white/60 hover:text-red-400 transition-colors"
-                          title="Delete Broadcast"
-                        >
-                          <span className="material-symbols-outlined text-sm">delete</span>
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+        ) : (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {sports.map((sp) => (
+              <div
+                key={sp.id}
+                className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5 shadow-sm flex items-start justify-between gap-3"
+              >
+                <div>
+                  <div className="flex items-center gap-2 mb-1">
+                    <span className="material-symbols-outlined text-lg text-[var(--accent-gold)]">
+                      {sp.icon || 'sports'}
+                    </span>
+                    <h3 className="text-base font-black text-[var(--text-primary)]">{sp.name}</h3>
+                  </div>
+                  <p className="text-xs text-[var(--text-secondary)]">{sp.description}</p>
+                  <div className="mt-3 flex items-center gap-2">
+                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[var(--bg-raised)] text-[var(--text-muted)] border border-[var(--border-subtle)]">
+                      {sp.isTeamSport ? 'Team Sport' : 'Individual / Brackets'}
+                    </span>
+                    <span
+                      className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                        sp.isActive
+                          ? 'bg-[var(--status-success-tint)] text-[var(--status-success)]'
+                          : 'bg-[var(--status-live-tint)] text-[var(--status-live)]'
+                      }`}
+                    >
+                      {sp.isActive ? 'Active' : 'Archived'}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            ))}
           </div>
-        </div>
+        )}
       </div>
 
-      {/* Event Modal */}
-      <AnimatePresence>
-        {showEventModal && (
-          <EventModal
-            editingEvent={editingEvent}
-            eventForm={eventForm}
-            setEventForm={setEventForm}
-            onSubmit={handleEventSubmit}
-            onClose={() => {
-              setShowEventModal(false);
-              setEditingEvent(null);
-              setEventForm({});
-            }}
-          />
-        )}
-      </AnimatePresence>
+      {/* Create Event Modal */}
+      {showEventModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[var(--bg-overlay)] backdrop-blur-sm">
+          <div className="bg-[var(--bg-card)] border border-[var(--border-strong)] rounded-2xl w-full max-w-lg overflow-hidden shadow-2xl">
+            <div className="p-5 border-b border-[var(--border-subtle)] bg-[var(--bg-raised)] flex justify-between items-center">
+              <h2 className="text-lg font-black text-[var(--text-primary)]">Create New Sub-Event</h2>
+              <button onClick={() => setShowEventModal(false)} className="text-lg font-bold text-[var(--text-muted)]">
+                &times;
+              </button>
+            </div>
+            <form onSubmit={handleCreateEvent} className="p-6 space-y-4">
+              <div>
+                <label className="block text-xs font-bold text-[var(--text-secondary)] uppercase mb-1">
+                  Event Title
+                </label>
+                <input
+                  required
+                  type="text"
+                  placeholder="e.g., Football 7-a-side"
+                  value={eventForm.name}
+                  onChange={(e) => setEventForm({ ...eventForm, name: e.target.value })}
+                  className="w-full bg-[var(--bg-input)] border border-[var(--border-strong)] rounded-xl px-3.5 py-2.5 text-sm text-[var(--text-primary)]"
+                />
+              </div>
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-bold text-[var(--text-secondary)] uppercase mb-1">
+                    Sport
+                  </label>
+                  <select
+                    value={eventForm.sportId}
+                    onChange={(e) => setEventForm({ ...eventForm, sportId: e.target.value })}
+                    className="w-full bg-[var(--bg-input)] border border-[var(--border-strong)] rounded-xl px-3 py-2.5 text-sm text-[var(--text-primary)]"
+                  >
+                    {sports.map((s) => (
+                      <option key={s.id} value={s.id}>
+                        {s.name}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-xs font-bold text-[var(--text-secondary)] uppercase mb-1">
+                    Division (Strictly Isolated)
+                  </label>
+                  <select
+                    value={eventForm.category}
+                    onChange={(e) => setEventForm({ ...eventForm, category: e.target.value as 'MEN' | 'WOMEN' })}
+                    className="w-full bg-[var(--bg-input)] border border-[var(--border-strong)] rounded-xl px-3 py-2.5 text-sm text-[var(--text-primary)]"
+                  >
+                    <option value="MEN">Men&apos;s Division (MEN)</option>
+                    <option value="WOMEN">Women&apos;s Division (WOMEN)</option>
+                  </select>
+                </div>
+              </div>
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-bold text-[var(--text-secondary)] uppercase mb-1">
+                    Event Type
+                  </label>
+                  <select
+                    value={eventForm.eventType}
+                    onChange={(e) =>
+                      setEventForm({ ...eventForm, eventType: e.target.value as 'INDIVIDUAL' | 'TEAM' })
+                    }
+                    className="w-full bg-[var(--bg-input)] border border-[var(--border-strong)] rounded-xl px-3 py-2.5 text-sm text-[var(--text-primary)]"
+                  >
+                    <option value="INDIVIDUAL">Individual</option>
+                    <option value="TEAM">Team</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-xs font-bold text-[var(--text-secondary)] uppercase mb-1">
+                    Date
+                  </label>
+                  <input
+                    required
+                    type="date"
+                    value={eventForm.date}
+                    onChange={(e) => setEventForm({ ...eventForm, date: e.target.value })}
+                    className="w-full bg-[var(--bg-input)] border border-[var(--border-strong)] rounded-xl px-3 py-2.5 text-sm text-[var(--text-primary)]"
+                  />
+                </div>
+              </div>
+              <div className="pt-3 flex justify-end gap-3 border-t border-[var(--border-subtle)]">
+                <button
+                  type="button"
+                  onClick={() => setShowEventModal(false)}
+                  className="px-4 py-2 rounded-xl border border-[var(--border-strong)] text-xs font-bold text-[var(--text-secondary)]"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  className="px-5 py-2 rounded-xl bg-[var(--accent-gold)] text-[var(--on-accent)] text-xs font-black uppercase"
+                >
+                  Create Event
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
 
-      {/* Broadcast Modal */}
-      <AnimatePresence>
-        {showBroadcastModal && (
-          <BroadcastModal
-            editingBroadcast={editingBroadcast}
-            broadcastForm={broadcastForm}
-            setBroadcastForm={setBroadcastForm}
-            events={events}
-            onSubmit={handleBroadcastSubmit}
-            onClose={() => {
-              setShowBroadcastModal(false);
-              setEditingBroadcast(null);
-              setBroadcastForm({});
-            }}
-          />
-        )}
-      </AnimatePresence>
+      {/* Create Sport Modal */}
+      {showSportModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[var(--bg-overlay)] backdrop-blur-sm">
+          <div className="bg-[var(--bg-card)] border border-[var(--border-strong)] rounded-2xl w-full max-w-md overflow-hidden shadow-2xl">
+            <div className="p-5 border-b border-[var(--border-subtle)] bg-[var(--bg-raised)] flex justify-between items-center">
+              <h2 className="text-lg font-black text-[var(--text-primary)]">Add Sport to Catalog</h2>
+              <button onClick={() => setShowSportModal(false)} className="text-lg font-bold text-[var(--text-muted)]">
+                &times;
+              </button>
+            </div>
+            <form onSubmit={handleCreateSport} className="p-6 space-y-4">
+              <div>
+                <label className="block text-xs font-bold text-[var(--text-secondary)] uppercase mb-1">
+                  Sport Name
+                </label>
+                <input
+                  required
+                  type="text"
+                  placeholder="e.g., Basketball, Chess, Swimming"
+                  value={sportForm.name}
+                  onChange={(e) => setSportForm({ ...sportForm, name: e.target.value })}
+                  className="w-full bg-[var(--bg-input)] border border-[var(--border-strong)] rounded-xl px-3.5 py-2.5 text-sm text-[var(--text-primary)]"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-bold text-[var(--text-secondary)] uppercase mb-1">
+                  Description
+                </label>
+                <input
+                  type="text"
+                  placeholder="Inter-school university tournament"
+                  value={sportForm.description}
+                  onChange={(e) => setSportForm({ ...sportForm, description: e.target.value })}
+                  className="w-full bg-[var(--bg-input)] border border-[var(--border-strong)] rounded-xl px-3.5 py-2.5 text-sm text-[var(--text-primary)]"
+                />
+              </div>
+              <label className="flex items-center gap-2.5 text-xs font-bold text-[var(--text-secondary)] cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={sportForm.isTeamSport}
+                  onChange={(e) => setSportForm({ ...sportForm, isTeamSport: e.target.checked })}
+                />
+                Team Sport (Multiple players share podium placement)
+              </label>
+              <div className="pt-3 flex justify-end gap-3 border-t border-[var(--border-subtle)]">
+                <button
+                  type="button"
+                  onClick={() => setShowSportModal(false)}
+                  className="px-4 py-2 rounded-xl border border-[var(--border-strong)] text-xs font-bold text-[var(--text-secondary)]"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  className="px-5 py-2 rounded-xl bg-[var(--accent-blue)] text-[var(--on-accent)] text-xs font-black uppercase"
+                >
+                  Save Sport
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
     </AdminLayout>
-  );
-}
-
-// Event Modal
-function EventModal({
-  editingEvent,
-  eventForm,
-  setEventForm,
-  onSubmit,
-  onClose,
-}: {
-  editingEvent: Event | null;
-  eventForm: any;
-  setEventForm: (form: any) => void;
-  onSubmit: (e: React.FormEvent) => void;
-  onClose: () => void;
-}) {
-  return (
-    <motion.div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-    >
-      <motion.div
-        className="bg-[#111] border border-white/10 rounded-2xl max-w-2xl w-full mx-4 p-8 max-h-[90vh] overflow-y-auto"
-        initial={{ opacity: 0, scale: 0.9, y: 20 }}
-        animate={{ opacity: 1, scale: 1, y: 0 }}
-        exit={{ opacity: 0, scale: 0.9, y: 20 }}
-        transition={{ type: "spring", damping: 20 }}
-      >
-        <h2 className="font-display text-2xl font-black uppercase text-white mb-6">
-          {editingEvent ? "Edit Event" : "New Event"}
-        </h2>
-        <form onSubmit={onSubmit} className="space-y-4">
-          <div>
-            <label className="font-sans text-xs uppercase tracking-widest text-white/40">
-              Event Name
-            </label>
-            <input
-              type="text"
-              required
-              value={eventForm.name || ""}
-              onChange={(e) => setEventForm({ ...eventForm, name: e.target.value })}
-              className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-white font-sans text-sm focus:outline-none focus:border-[#D4AF37]/50"
-            />
-          </div>
-          <div>
-            <label className="font-sans text-xs uppercase tracking-widest text-white/40">
-              Date
-            </label>
-            <input
-              type="date"
-              required
-              value={eventForm.date || ""}
-              onChange={(e) => setEventForm({ ...eventForm, date: e.target.value })}
-              className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-white font-sans text-sm focus:outline-none focus:border-[#D4AF37]/50"
-            />
-          </div>
-          <div>
-            <label className="font-sans text-xs uppercase tracking-widest text-white/40">
-              Category
-            </label>
-            <input
-              type="text"
-              value={eventForm.category || ""}
-              onChange={(e) => setEventForm({ ...eventForm, category: e.target.value })}
-              className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-white font-sans text-sm focus:outline-none focus:border-[#D4AF37]/50"
-              placeholder="e.g. Men's Singles"
-            />
-          </div>
-          <div>
-            <label className="font-sans text-xs uppercase tracking-widest text-white/40">
-              Venue
-            </label>
-            <input
-              type="text"
-              value={eventForm.venue || ""}
-              onChange={(e) => setEventForm({ ...eventForm, venue: e.target.value })}
-              className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-white font-sans text-sm focus:outline-none focus:border-[#D4AF37]/50"
-            />
-          </div>
-          <div>
-            <label className="font-sans text-xs uppercase tracking-widest text-white/40">
-              Status
-            </label>
-            <select
-              value={eventForm.status || "DRAFT"}
-              onChange={(e) => setEventForm({ ...eventForm, status: e.target.value })}
-              className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-white font-sans text-sm focus:outline-none focus:border-[#D4AF37]/50"
-            >
-              <option value="DRAFT">Draft</option>
-              <option value="SCHEDULED">Scheduled</option>
-              <option value="LIVE">Live</option>
-              <option value="ENDED">Ended</option>
-              <option value="ARCHIVED">Archived</option>
-            </select>
-          </div>
-          <div className="flex justify-end gap-3 pt-4 border-t border-white/5">
-            <button
-              type="button"
-              onClick={onClose}
-              className="px-6 py-2 font-sans text-xs font-bold uppercase text-white/50 hover:text-white transition-colors"
-            >
-              Cancel
-            </button>
-            <button
-              type="submit"
-              className="px-6 py-2 bg-[#D4AF37] text-black font-sans text-xs font-bold uppercase rounded-xl hover:bg-[#D4AF37]/80 transition-colors"
-            >
-              {editingEvent ? "Update" : "Create"} Event
-            </button>
-          </div>
-        </form>
-      </motion.div>
-    </motion.div>
-  );
-}
-
-// Broadcast Modal
-function BroadcastModal({
-  editingBroadcast,
-  broadcastForm,
-  setBroadcastForm,
-  events,
-  onSubmit,
-  onClose,
-}: {
-  editingBroadcast: Broadcast | null;
-  broadcastForm: any;
-  setBroadcastForm: (form: any) => void;
-  events: Event[];
-  onSubmit: (e: React.FormEvent) => void;
-  onClose: () => void;
-}) {
-  return (
-    <motion.div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-    >
-      <motion.div
-        className="bg-[#111] border border-white/10 rounded-2xl max-w-2xl w-full mx-4 p-8 max-h-[90vh] overflow-y-auto"
-        initial={{ opacity: 0, scale: 0.9, y: 20 }}
-        animate={{ opacity: 1, scale: 1, y: 0 }}
-        exit={{ opacity: 0, scale: 0.9, y: 20 }}
-        transition={{ type: "spring", damping: 20 }}
-      >
-        <h2 className="font-display text-2xl font-black uppercase text-white mb-6">
-          {editingBroadcast ? "Edit Broadcast" : "New Broadcast"}
-        </h2>
-        <form onSubmit={onSubmit} className="space-y-4">
-          <div>
-            <label className="font-sans text-xs uppercase tracking-widest text-white/40">
-              Title
-            </label>
-            <input
-              type="text"
-              required
-              value={broadcastForm.title || ""}
-              onChange={(e) => setBroadcastForm({ ...broadcastForm, title: e.target.value })}
-              className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-white font-sans text-sm focus:outline-none focus:border-[#D4AF37]/50"
-            />
-          </div>
-          <div>
-            <label className="font-sans text-xs uppercase tracking-widest text-white/40">
-              Description
-            </label>
-            <textarea
-              value={broadcastForm.description || ""}
-              onChange={(e) => setBroadcastForm({ ...broadcastForm, description: e.target.value })}
-              className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-white font-sans text-sm focus:outline-none focus:border-[#D4AF37]/50"
-              rows={3}
-            />
-          </div>
-          <div>
-            <label className="font-sans text-xs uppercase tracking-widest text-white/40">
-              Stream URL (HLS / Embed)
-            </label>
-            <input
-              type="url"
-              value={broadcastForm.streamUrl || ""}
-              onChange={(e) => setBroadcastForm({ ...broadcastForm, streamUrl: e.target.value })}
-              className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-white font-sans text-sm focus:outline-none focus:border-[#D4AF37]/50"
-              placeholder="https://iframe.videodelivery.com/..."
-            />
-          </div>
-          <div>
-            <label className="font-sans text-xs uppercase tracking-widest text-white/40">
-              Event
-            </label>
-            <select
-              value={broadcastForm.eventId || ""}
-              onChange={(e) => setBroadcastForm({ ...broadcastForm, eventId: e.target.value })}
-              className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-white font-sans text-sm focus:outline-none focus:border-[#D4AF37]/50"
-            >
-              <option value="">None</option>
-              {events.map((event) => (
-                <option key={event.id} value={event.id}>
-                  {event.name}
-                </option>
-              ))}
-            </select>
-          </div>
-          <div>
-            <label className="font-sans text-xs uppercase tracking-widest text-white/40">
-              Status
-            </label>
-            <select
-              value={broadcastForm.status || "DRAFT"}
-              onChange={(e) => setBroadcastForm({ ...broadcastForm, status: e.target.value })}
-              className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-white font-sans text-sm focus:outline-none focus:border-[#D4AF37]/50"
-            >
-              <option value="DRAFT">Draft</option>
-              <option value="SCHEDULED">Scheduled</option>
-              <option value="LIVE">Live</option>
-              <option value="PAUSED">Paused</option>
-              <option value="ENDED">Ended</option>
-              <option value="ARCHIVED">Archived</option>
-            </select>
-          </div>
-          <div className="grid grid-cols-2 gap-4">
-            <div>
-              <label className="font-sans text-xs uppercase tracking-widest text-white/40">
-                Chat Enabled
-              </label>
-              <select
-                value={broadcastForm.chatEnabled ? "true" : "false"}
-                onChange={(e) =>
-                  setBroadcastForm({ ...broadcastForm, chatEnabled: e.target.value === "true" })
-                }
-                className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-white font-sans text-sm focus:outline-none focus:border-[#D4AF37]/50"
-              >
-                <option value="true">Yes</option>
-                <option value="false">No</option>
-              </select>
-            </div>
-            <div>
-              <label className="font-sans text-xs uppercase tracking-widest text-white/40">
-                Cheer Enabled
-              </label>
-              <select
-                value={broadcastForm.cheerEnabled ? "true" : "false"}
-                onChange={(e) =>
-                  setBroadcastForm({ ...broadcastForm, cheerEnabled: e.target.value === "true" })
-                }
-                className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-white font-sans text-sm focus:outline-none focus:border-[#D4AF37]/50"
-              >
-                <option value="true">Yes</option>
-                <option value="false">No</option>
-              </select>
-            </div>
-          </div>
-          <div>
-            <label className="font-sans text-xs uppercase tracking-widest text-white/40">
-              Instagram Gate
-            </label>
-            <select
-              value={broadcastForm.instagramGateEnabled ? "true" : "false"}
-              onChange={(e) =>
-                setBroadcastForm({
-                  ...broadcastForm,
-                  instagramGateEnabled: e.target.value === "true",
-                })
-              }
-              className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-white font-sans text-sm focus:outline-none focus:border-[#D4AF37]/50"
-            >
-              <option value="true">Enabled</option>
-              <option value="false">Disabled</option>
-            </select>
-          </div>
-          <div className="flex justify-end gap-3 pt-4 border-t border-white/5">
-            <button
-              type="button"
-              onClick={onClose}
-              className="px-6 py-2 font-sans text-xs font-bold uppercase text-white/50 hover:text-white transition-colors"
-            >
-              Cancel
-            </button>
-            <button
-              type="submit"
-              className="px-6 py-2 bg-[#3B82F6] text-white font-sans text-xs font-bold uppercase rounded-xl hover:bg-[#3B82F6]/80 transition-colors"
-            >
-              {editingBroadcast ? "Update" : "Create"} Broadcast
-            </button>
-          </div>
-        </form>
-      </motion.div>
-    </motion.div>
   );
 }

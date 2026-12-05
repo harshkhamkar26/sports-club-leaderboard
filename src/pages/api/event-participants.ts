@@ -1,6 +1,6 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
 import { prisma } from '@/lib/prisma';
-import { requireAdmin } from '@/lib/auth';
+import { requireAdmin, resolveDbAdminId, safeAuditLog } from '@/lib/auth';
 import { readEventRecordsLive, writeEventRecordsLive } from '@/lib/dataStore';
 import { getRawStudents } from '@/lib/tournamentEngine';
 
@@ -122,21 +122,22 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       });
 
       if (points > 0) {
-        await prisma.pointEntry.upsert({
-          where: { studentId_eventId: { studentId, eventId } },
-          update: { points, position: placement || null, enteredById: admin.id },
-          create: { studentId, eventId, points, position: placement || null, enteredById: admin.id },
-        });
+        const dbAdminId = await resolveDbAdminId(admin.id);
+        if (dbAdminId) {
+          await prisma.pointEntry.upsert({
+            where: { studentId_eventId: { studentId, eventId } },
+            update: { points, position: placement || null, enteredById: dbAdminId },
+            create: { studentId, eventId, points, position: placement || null, enteredById: dbAdminId },
+          });
+        }
       }
 
-      await prisma.auditLog.create({
-        data: {
-          adminId: admin.id,
-          action: 'CREATE',
-          entityType: 'EventParticipant',
-          entityId: participant.id,
-          details: { studentId, eventId, status, placement, points },
-        },
+      await safeAuditLog({
+        adminId: admin.id,
+        action: 'CREATE',
+        entityType: 'EventParticipant',
+        entityId: participant.id,
+        details: { studentId, eventId, status, placement, points },
       });
 
       return res.status(201).json(participant);

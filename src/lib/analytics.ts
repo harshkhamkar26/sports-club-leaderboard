@@ -1,5 +1,14 @@
 import { prisma } from "./prisma";
-import { getSchoolsDrillDownSummary, computeAllStudents, EventCategory } from "./tournamentEngine";
+import {
+  getSchoolsDrillDownSummary,
+  computeAllStudents,
+  getMenLeaderboard,
+  getWomenLeaderboard,
+  getRawStudents,
+  getRawSubEvents,
+  getRawSports,
+  EventCategory,
+} from "./tournamentEngine";
 
 /**
  * UAi Sports OS — Analytics Engine
@@ -229,111 +238,69 @@ export async function getAthleteAnalytics(studentId: string) {
 // ─── Admin Dashboard Analytics ───────────────────────────────────
 
 export async function getAdminAnalytics() {
-  const [
-    athleteCount,
-    eventCount,
-    sportCount,
-    participationCount,
-    totalPoints,
-    goldMedals,
-    liveBroadcast,
-  ] = await Promise.all([
-    prisma.student.count(),
-    prisma.event.count(),
-    prisma.sport.count(),
-    prisma.eventParticipant.count({
-      where: { status: { in: ["PARTICIPATED", "WINNER"] } },
-    }),
-    prisma.pointEntry.aggregate({
-      _sum: { points: true },
-    }),
-    prisma.pointEntry.count({
-      where: { position: 1 },
-    }),
-    prisma.broadcast.findFirst({
-      where: { status: "LIVE" },
-      include: { event: true },
-    }),
-  ]);
+  const rawStudents = getRawStudents();
+  const rawSubEvents = getRawSubEvents();
+  const rawSports = getRawSports();
+  const menLeaderboard = getMenLeaderboard("all");
+  const womenLeaderboard = getWomenLeaderboard("all");
+  const schoolsSummary = getSchoolsDrillDownSummary();
 
-  // Points by month
-  const pointEntries = await prisma.pointEntry.findMany({
-    include: { event: { include: { sport: true } } },
-  });
+  let dbStats = {
+    athleteCount: rawStudents.length,
+    eventCount: rawSubEvents.length,
+    sportCount: rawSports.length,
+    liveBroadcast: null as { title: string; eventName: string; status: string } | null,
+    pointsByMonth: [] as { month: string; points: number }[],
+    participationByMonth: [] as { month: string; count: number }[],
+    participationByHouse: [] as { house: string; count: number }[],
+  };
 
-  const pointsByMonth: Record<string, number> = {};
-  pointEntries.forEach((pe) => {
-    const month = new Date(pe.event.date).toLocaleDateString(undefined, {
-      year: "numeric",
-      month: "short",
+  try {
+    const [athleteCount, eventCount, sportCount, liveBroadcast, pointEntries, participants] =
+      await Promise.all([
+        prisma.student.count(),
+        prisma.event.count(),
+        prisma.sport.count(),
+        prisma.broadcast.findFirst({
+          where: { status: "LIVE" },
+          include: { event: true },
+        }),
+        prisma.pointEntry.findMany({ include: { event: true } }),
+        prisma.eventParticipant.findMany({ include: { event: true, student: true } }),
+      ]);
+
+    const pointsByMonth: Record<string, number> = {};
+    pointEntries.forEach((pe) => {
+      const month = new Date(pe.event.date).toLocaleDateString(undefined, {
+        year: "numeric",
+        month: "short",
+      });
+      pointsByMonth[month] = (pointsByMonth[month] || 0) + pe.points;
     });
-    pointsByMonth[month] = (pointsByMonth[month] || 0) + pe.points;
-  });
 
-  // Participation by month
-  const participants = await prisma.eventParticipant.findMany({
-    include: { event: true, student: { include: { school: true } } },
-  });
-
-  const participationByMonth: Record<string, number> = {};
-  participants.forEach((p) => {
-    const month = new Date(p.event.date).toLocaleDateString(undefined, {
-      year: "numeric",
-      month: "short",
+    const participationByMonth: Record<string, number> = {};
+    const houseParticipation: Record<string, number> = {};
+    participants.forEach((p) => {
+      const month = new Date(p.event.date).toLocaleDateString(undefined, {
+        year: "numeric",
+        month: "short",
+      });
+      participationByMonth[month] = (participationByMonth[month] || 0) + 1;
+      const houseName = p.student.house || "Unaffiliated";
+      houseParticipation[houseName] = (houseParticipation[houseName] || 0) + 1;
     });
-    participationByMonth[month] = (participationByMonth[month] || 0) + 1;
-  });
 
-  // Medals by sport
-  const medalsBySport: Record<string, { gold: number; silver: number; bronze: number }> = {};
-  pointEntries.forEach((pe) => {
-    const sportName = pe.event.sport?.name || "General";
-    if (!medalsBySport[sportName]) {
-      medalsBySport[sportName] = { gold: 0, silver: 0, bronze: 0 };
-    }
-    if (pe.position === 1) medalsBySport[sportName].gold++;
-    if (pe.position === 2) medalsBySport[sportName].silver++;
-    if (pe.position === 3) medalsBySport[sportName].bronze++;
-  });
-
-  // Participation by gender
-  const genderParticipation: Record<string, number> = {};
-  participants.forEach((p) => {
-    const gender = p.student.gender || "Unknown";
-    genderParticipation[gender] = (genderParticipation[gender] || 0) + 1;
-  });
-
-  // Participation by school
-  const schoolParticipation: Record<string, number> = {};
-  participants.forEach((p) => {
-    const schoolName = p.student.school?.name || "Unknown";
-    schoolParticipation[schoolName] = (schoolParticipation[schoolName] || 0) + 1;
-  });
-
-  // Participation by house
-  const houseParticipation: Record<string, number> = {};
-  participants.forEach((p) => {
-    const houseName = p.student.house || "Unaffiliated";
-    houseParticipation[houseName] = (houseParticipation[houseName] || 0) + 1;
-  });
-
-  return {
-    overview: {
-      athletes: athleteCount,
-      events: eventCount,
-      activeSports: sportCount,
-      totalParticipations: participationCount,
-      totalPoints: Math.round(totalPoints._sum.points || 0),
-      goldMedals,
-      liveEvent: liveBroadcast
+    dbStats = {
+      athleteCount: Math.max(athleteCount, rawStudents.length),
+      eventCount: Math.max(eventCount, rawSubEvents.length),
+      sportCount: Math.max(sportCount, rawSports.length),
+      liveBroadcast: liveBroadcast
         ? {
             title: liveBroadcast.title,
             eventName: liveBroadcast.event?.name || "Unknown",
             status: liveBroadcast.status,
           }
         : null,
-    },
-    charts: {
       pointsByMonth: Object.entries(pointsByMonth).map(([month, pts]) => ({
         month,
         points: Math.round(pts),
@@ -342,20 +309,99 @@ export async function getAdminAnalytics() {
         month,
         count,
       })),
+      participationByHouse: Object.entries(houseParticipation)
+        .map(([house, count]) => ({ house, count }))
+        .sort((a, b) => b.count - a.count),
+    };
+  } catch {
+    // Database offline or unseeded — fall back cleanly to verified tournament engine
+  }
+
+  const activeParticipants = computeAllStudents().filter((s) => s.eventsCount > 0);
+  const totalParticipations = rawSubEvents.reduce(
+    (sum, ev) => sum + ev.participantStudentIds.length,
+    0
+  );
+  const totalPoints = activeParticipants.reduce((sum, s) => sum + s.totalPoints, 0);
+  const goldMedals = activeParticipants.reduce((sum, s) => sum + s.medals.gold, 0);
+  const silverMedals = activeParticipants.reduce((sum, s) => sum + s.medals.silver, 0);
+  const bronzeMedals = activeParticipants.reduce((sum, s) => sum + s.medals.bronze, 0);
+
+  const medalsBySport: Record<string, { gold: number; silver: number; bronze: number; points: number }> = {};
+  const studentPointMap = new Map(activeParticipants.map((s) => [s.id, s]));
+  rawSubEvents.forEach((ev) => {
+    const sportName = ev.sport || "General";
+    if (!medalsBySport[sportName]) {
+      medalsBySport[sportName] = { gold: 0, silver: 0, bronze: 0, points: 0 };
+    }
+    ev.placements.forEach((p) => {
+      if (p.position === 1) medalsBySport[sportName].gold += p.studentIds.length;
+      if (p.position === 2) medalsBySport[sportName].silver += p.studentIds.length;
+      if (p.position === 3) medalsBySport[sportName].bronze += p.studentIds.length;
+      const pts = p.position === 1 ? 10 : p.position === 2 ? 7 : p.position === 3 ? 5 : 3;
+      medalsBySport[sportName].points += pts * p.studentIds.length;
+    });
+    const placedSet = new Set(ev.placements.flatMap((p) => p.studentIds));
+    const nonPlacedCount = ev.participantStudentIds.filter((id) => !placedSet.has(id) && studentPointMap.has(id)).length;
+    medalsBySport[sportName].points += nonPlacedCount;
+  });
+
+  const menActiveCount = menLeaderboard.filter((s) => s.eventsCount > 0).length;
+  const womenActiveCount = womenLeaderboard.filter((s) => s.eventsCount > 0).length;
+
+  const formatStandingRow = (s: ReturnType<typeof getMenLeaderboard>[number]) => ({
+    id: s.id,
+    name: s.name,
+    rollNumber: s.rollNumber,
+    schoolName: s.school.name,
+    schoolCode: s.school.code,
+    totalPoints: s.totalPoints,
+    eventsCount: s.eventsCount,
+    medals: s.medals,
+    rank: s.categoryRank,
+  });
+
+  return {
+    overview: {
+      athletes: dbStats.athleteCount,
+      activeParticipants: activeParticipants.length,
+      events: dbStats.eventCount,
+      verifiedEvents: rawSubEvents.length,
+      activeSports: dbStats.sportCount,
+      totalParticipations,
+      totalPoints,
+      goldMedals,
+      silverMedals,
+      bronzeMedals,
+      reconciled: schoolsSummary.reconciliation.isValid,
+      liveEvent: dbStats.liveBroadcast,
+    },
+    menChampion: menLeaderboard[0] ? formatStandingRow(menLeaderboard[0]) : null,
+    womenChampion: womenLeaderboard[0] ? formatStandingRow(womenLeaderboard[0]) : null,
+    menStandings: menLeaderboard.filter((s) => s.eventsCount > 0).slice(0, 15).map(formatStandingRow),
+    womenStandings: womenLeaderboard.filter((s) => s.eventsCount > 0).slice(0, 15).map(formatStandingRow),
+    menSchoolStandings: schoolsSummary.menSchoolStandings,
+    womenSchoolStandings: schoolsSummary.womenSchoolStandings,
+    charts: {
+      pointsByMonth: dbStats.pointsByMonth,
+      participationByMonth: dbStats.participationByMonth,
       medalsBySport: Object.entries(medalsBySport).map(([sport, medals]) => ({
         sport,
         ...medals,
       })),
-      participationByGender: Object.entries(genderParticipation).map(([gender, count]) => ({
-        gender,
-        count,
+      participationByGender: [
+        { gender: "Men's Division", count: menActiveCount },
+        { gender: "Women's Division", count: womenActiveCount },
+      ],
+      participationBySchool: schoolsSummary.schools.map((sc) => ({
+        school: sc.name,
+        code: sc.code,
+        count: sc.activeCount,
+        totalStudents: sc.totalRegistered,
+        points: sc.menPoints + sc.womenPoints,
+        medals: sc.menMedals.total + sc.womenMedals.total,
       })),
-      participationBySchool: Object.entries(schoolParticipation)
-        .map(([school, count]) => ({ school, count }))
-        .sort((a, b) => b.count - a.count),
-      participationByHouse: Object.entries(houseParticipation)
-        .map(([house, count]) => ({ house, count }))
-        .sort((a, b) => b.count - a.count),
+      participationByHouse: dbStats.participationByHouse,
     },
   };
 }

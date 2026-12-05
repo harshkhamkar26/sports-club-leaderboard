@@ -1,6 +1,6 @@
 import type { NextApiRequest, NextApiResponse } from "next";
 import { prisma } from "@/lib/prisma";
-import { requireAdmin } from "@/lib/auth";
+import { requireAdmin, resolveDbAdminId } from "@/lib/auth";
 
 export const config = {
   api: {
@@ -97,6 +97,11 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     }
 
     // 2. Execution Phase (Transactional All-or-Nothing)
+    const dbAdminId = await resolveDbAdminId(admin.id);
+    if (!dbAdminId) {
+      return res.status(503).json({ error: "No persisted admin record available in database to attribute point entries." });
+    }
+
     // Map each valid row to an upsert operation
     const operations = validRows.map((row) => 
       prisma.pointEntry.upsert({
@@ -109,14 +114,14 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
         update: {
           points: row.points,
           position: row.position,
-          enteredById: admin.id,
+          enteredById: dbAdminId,
         },
         create: {
           studentId: row.studentId,
           eventId: eventId,
           points: row.points,
           position: row.position,
-          enteredById: admin.id,
+          enteredById: dbAdminId,
         },
       })
     );

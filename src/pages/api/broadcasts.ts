@@ -1,7 +1,7 @@
 import type { NextApiRequest, NextApiResponse } from "next";
 import { prisma } from "@/lib/prisma";
 import { getLiveBroadcast } from "@/lib/analytics";
-import { requireAdmin } from "@/lib/auth";
+import { requireAdmin, safeAuditLog } from "@/lib/auth";
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
   const method = req.method;
@@ -104,15 +104,12 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
           },
         });
 
-        // Audit log
-        await prisma.auditLog.create({
-          data: {
-            adminId: admin.id,
-            action: "CREATE",
-            entityType: "Broadcast",
-            entityId: broadcast.id,
-            details: { title, status: broadcast.status },
-          },
+        await safeAuditLog({
+          adminId: admin.id,
+          action: "CREATE",
+          entityType: "Broadcast",
+          entityId: broadcast.id,
+          details: { title, status: broadcast.status },
         });
 
         return res.status(201).json(broadcast);
@@ -144,15 +141,12 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
           data: updateData,
         });
 
-        // Audit log
-        await prisma.auditLog.create({
-          data: {
-            adminId: admin.id,
-            action: "UPDATE",
-            entityType: "Broadcast",
-            entityId: broadcast.id,
-            details: { status: broadcast.status, title: broadcast.title },
-          },
+        await safeAuditLog({
+          adminId: admin.id,
+          action: "UPDATE",
+          entityType: "Broadcast",
+          entityId: broadcast.id,
+          details: { status: broadcast.status, title: broadcast.title },
         });
 
         return res.status(200).json(broadcast);
@@ -172,13 +166,11 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
         await prisma.broadcast.delete({ where: { id } });
 
-        await prisma.auditLog.create({
-          data: {
-            adminId: admin.id,
-            action: "DELETE",
-            entityType: "Broadcast",
-            entityId: id,
-          },
+        await safeAuditLog({
+          adminId: admin.id,
+          action: "DELETE",
+          entityType: "Broadcast",
+          entityId: id,
         });
 
         return res.status(200).json({ success: true });
