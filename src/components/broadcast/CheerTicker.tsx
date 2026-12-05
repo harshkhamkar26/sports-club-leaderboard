@@ -74,15 +74,15 @@ export default function CheerTicker({ cheers, totalCheers }: CheerTickerProps) {
             animate={{ opacity: 1, x: 0, scale: 1 }}
             exit={{ opacity: 0, x: -100, scale: 0.8 }}
             transition={{ duration: 0.4, ease: "easeOut" }}
-            className="absolute inset-0 pointer-events-none z-10 flex items-center gap-3 bg-gradient-to-r from-[#D4AF37]/20 to-transparent rounded-xl px-4 py-3 border border-[#D4AF37]/30"
+            className="absolute inset-0 pointer-events-none z-10 flex items-center gap-3 bg-gradient-to-r from-[var(--accent-gold)]/20 to-transparent rounded-xl px-4 py-3 border border-[var(--accent-gold)]/30"
           >
             <span className="text-2xl">
               {CHEER_EMOJI[recentCheer.type] || "🎉"}
             </span>
-            <span className="font-sans text-sm font-bold text-white">
+            <span className="font-sans text-sm font-bold text-[var(--text-primary)]">
               {getSessionName(recentCheer.sessionId)}
             </span>
-            <span className="font-sans text-xs text-[#D4AF37]">
+            <span className="font-sans text-xs text-[var(--accent-gold)]">
               {recentCheer.type.replace("_", " ")}
             </span>
           </motion.div>
@@ -98,18 +98,18 @@ export default function CheerTicker({ cheers, totalCheers }: CheerTickerProps) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -20, scale: 0.8 }}
             transition={{ duration: 0.3, ease: "easeOut" }}
-            className="flex items-center gap-3 px-3 py-2 rounded-lg bg-white/[0.03] border border-white/[0.05] hover:bg-white/[0.06] transition-colors"
+            className="flex items-center gap-3 px-3 py-2 rounded-lg bg-[var(--bg-subtle)] border border-[var(--border-subtle)] hover:bg-[var(--bg-subtle)] transition-colors"
           >
             <span className="text-lg">
               {CHEER_EMOJI[cheer.type] || "🎉"}
             </span>
-            <span className="font-sans text-sm font-medium text-white/80">
+            <span className="font-sans text-sm font-medium text-[var(--text-muted)]">
               {getSessionName(cheer.sessionId)}
             </span>
-            <span className="font-sans text-[10px] uppercase tracking-widest text-white/40">
+            <span className="font-sans text-[10px] uppercase tracking-widest text-[var(--text-muted)]">
               {cheer.type.replace("_", " ")}
             </span>
-            <span className="ml-auto font-sans text-[10px] text-white/30">
+            <span className="ml-auto font-sans text-[10px] text-[var(--text-muted)]">
               {new Date(cheer.createdAt).toLocaleTimeString([], {
                 hour: "2-digit",
                 minute: "2-digit",
@@ -120,17 +120,17 @@ export default function CheerTicker({ cheers, totalCheers }: CheerTickerProps) {
       </AnimatePresence>
 
       {visibleCheers.length === 0 && (
-        <div className="text-center py-8 text-white/30 font-sans text-xs uppercase tracking-widest">
+        <div className="text-center py-8 text-[var(--text-muted)] font-sans text-xs uppercase tracking-widest">
           Be the first to cheer!
         </div>
       )}
 
       {/* Total count footer */}
-      <div className="mt-auto pt-2 border-t border-white/5 text-center">
-        <span className="font-display text-xl font-bold text-[#D4AF37]">
+      <div className="mt-auto pt-2 border-t border-[var(--border-subtle)] text-center">
+        <span className="font-display text-xl font-bold text-[var(--accent-gold)]">
           {totalCheers}
         </span>
-        <span className="font-sans text-[10px] uppercase tracking-widest text-white/40 ml-2">
+        <span className="font-sans text-[10px] uppercase tracking-widest text-[var(--text-muted)] ml-2">
           Total Cheers
         </span>
       </div>

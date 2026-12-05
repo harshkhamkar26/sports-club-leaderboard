@@ -7,10 +7,10 @@ const studentMap = new Map(students.map(s => [s.id, s]));
 const existingRecords = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../src/data/event_records.json'), 'utf8'));
 const existingMap = new Map(existingRecords.map(r => [r.id, r]));
 
-// Helper to get participants from existing records filtered strictly by target gender
-function pickByGender(sourceId, targetGender, extraIds = []) {
-  const existing = existingMap.get(sourceId);
-  const raw = existing ? existing.participantStudentIds : [];
+// Helper to get participants from existing records filtered strictly by target gender (idempotent across reruns)
+function pickByGender(sourceIds, targetGender, extraIds = []) {
+  const ids = Array.isArray(sourceIds) ? sourceIds : [sourceIds];
+  const raw = ids.flatMap(id => existingMap.get(id)?.participantStudentIds || []);
   const set = new Set();
   [...raw, ...extraIds].forEach(id => {
     const st = studentMap.get(id);
@@ -126,7 +126,7 @@ const subEvents = [
       { position: 3, studentIds: ['UAI02MBA26046'], note: "Open Bracket 3rd Place (Men)" },
       { position: 4, studentIds: ['UAI05BT22430'], note: "Open Bracket 4th Place (Men)" }
     ],
-    participantStudentIds: pickByGender('shuttle-showdown-xd', 'MALE', ['UAI05BT22509', 'UAI05BT22548', 'UAI02MBA26046', 'UAI05BT22430'])
+    participantStudentIds: pickByGender(['shuttle-showdown-xd-men', 'shuttle-showdown-xd'], 'MALE', ['UAI05BT22509', 'UAI05BT22548', 'UAI02MBA26046', 'UAI05BT22430'])
   },
   {
     id: 'shuttle-showdown-xd-women',
@@ -147,7 +147,7 @@ const subEvents = [
       { position: 3, studentIds: ['UAI02MBA26009'], note: "Open Bracket 3rd Place (Women)" },
       { position: 4, studentIds: ['UAI02BI12533'], note: "Open Bracket 4th Place (Women)" }
     ],
-    participantStudentIds: pickByGender('shuttle-showdown-xd', 'FEMALE', ['UAI02MBD26029', 'UAI04BBA2523', 'UAI02MBA26009', 'UAI02BI12533'])
+    participantStudentIds: pickByGender(['shuttle-showdown-xd-women', 'shuttle-showdown-xd'], 'FEMALE', ['UAI02MBD26029', 'UAI04BBA2523', 'UAI02MBA26009', 'UAI02BI12533'])
   },
 
   // ─── CARNIVAL (BADMINTON, POOL, BOX CRICKET) ────────────────────────────────
@@ -170,7 +170,7 @@ const subEvents = [
       { position: 3, studentIds: ['UAI05BT12421', 'UAI02MFC26008'], teamName: 'Krishna & Sushant (SOAIF)', teamSchoolCode: 'SOAIF', note: 'Carnival Doubles 3rd Place' },
       { position: 4, studentIds: ['UAI02MBA26011', 'UAI02MBD26048'], teamName: 'Darpan & Pushkar (SOM-PG)', teamSchoolCode: 'SOM-PG', note: 'Carnival Doubles 4th Place' }
     ],
-    participantStudentIds: pickByGender('carnival-badminton', 'MALE', ['UAI05BT22509', 'UAI05BT12405', 'UAI02MFC2547', 'UAI04BBA2648', 'UAI05BT12421', 'UAI02MFC26008', 'UAI02MBA26011', 'UAI02MBD26048'])
+    participantStudentIds: pickByGender(['carnival-badminton-men', 'carnival-badminton'], 'MALE', ['UAI05BT22509', 'UAI05BT12405', 'UAI02MFC2547', 'UAI04BBA2648', 'UAI05BT12421', 'UAI02MFC26008', 'UAI02MBA26011', 'UAI02MBD26048'])
   },
   {
     id: 'carnival-badminton-women',
@@ -186,7 +186,7 @@ const subEvents = [
     venue: 'Main Sports Complex',
     summary: "Carnival Women's Badminton exhibition participation division with 13 active competitors (no podium finishers recorded in exhibition heats).",
     placements: [],
-    participantStudentIds: pickByGender('carnival-badminton', 'FEMALE')
+    participantStudentIds: pickByGender(['carnival-badminton-women', 'carnival-badminton'], 'FEMALE')
   },
   {
     id: 'carnival-pool-men',
@@ -207,7 +207,7 @@ const subEvents = [
       { position: 3, studentIds: ['UAI02MBA26011'], note: 'Pool 3rd Place (Bronze)' },
       { position: 4, studentIds: ['UAI02MBD26048'], note: 'Pool 4th Place' }
     ],
-    participantStudentIds: pickByGender('carnival-pool', 'MALE', ['UAI05BT22527', 'UAI02MBA26007', 'UAI02MBA26011', 'UAI02MBD26048'])
+    participantStudentIds: pickByGender(['carnival-pool-men', 'carnival-pool'], 'MALE', ['UAI05BT22527', 'UAI02MBA26007', 'UAI02MBA26011', 'UAI02MBD26048'])
   },
   {
     id: 'carnival-pool-women',
@@ -223,7 +223,7 @@ const subEvents = [
     venue: 'Student Activity Center — Billiards Lounge',
     summary: "Women's Billiards Lounge showcase heats featuring 13 cueists.",
     placements: [],
-    participantStudentIds: pickByGender('carnival-pool', 'FEMALE')
+    participantStudentIds: pickByGender(['carnival-pool-women', 'carnival-pool'], 'FEMALE')
   },
   {
     id: 'carnival-box-cricket-men',
@@ -243,7 +243,7 @@ const subEvents = [
       { position: 2, studentIds: ['UAI02MBD26017'], teamName: 'SOM-PG Strikers (Capt. Avesh)', teamSchoolCode: 'SOM-PG', note: 'Box Cricket Runners-Up (Silver)' },
       { position: 3, studentIds: ['UAI02MBD26049'], teamName: 'SOM-PG Warriors (Capt. Raj)', teamSchoolCode: 'SOM-PG', note: 'Box Cricket 3rd Place (Bronze)' }
     ],
-    participantStudentIds: pickByGender('carnival-box-cricket', 'MALE', ['UAI04BBA2428', 'UAI02MBD26017', 'UAI02MBD26049'])
+    participantStudentIds: pickByGender(['carnival-box-cricket-men', 'carnival-box-cricket'], 'MALE', ['UAI04BBA2428', 'UAI02MBD26017', 'UAI02MBD26049'])
   },
   {
     id: 'carnival-box-cricket-women',
@@ -261,7 +261,7 @@ const subEvents = [
     placements: [
       { position: 1, studentIds: ['UAI02MBA2534'], teamName: 'SOM-PG Valkyries (Capt. S Neharika)', teamSchoolCode: 'SOM-PG', note: "Women's Box Cricket Champions (Gold)" }
     ],
-    participantStudentIds: pickByGender('carnival-box-cricket', 'FEMALE', ['UAI02MBA2534'])
+    participantStudentIds: pickByGender(['carnival-box-cricket-women', 'carnival-box-cricket'], 'FEMALE', ['UAI02MBA2534'])
   },
 
   // ─── VARSITY SEASON CHAMPIONSHIPS (ALL OTHER SPORTS — SEPARATED M/W) ────────

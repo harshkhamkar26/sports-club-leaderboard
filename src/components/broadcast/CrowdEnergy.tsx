@@ -11,7 +11,7 @@ const ENERGY_LEVELS = [
   { label: "LOW", color: "#3B82F6", threshold: 0 },
   { label: "WARM", color: "#F59E0B", threshold: 25 },
   { label: "HOT", color: "#EF4444", threshold: 50 },
-  { label: "SCORCHING", color: "#D4AF37", threshold: 75 },
+  { label: "SCORCHING", color: "var(--accent-gold)", threshold: 75 },
   { label: "MAXIMUM", color: "#FF10F0", threshold: 100 },
 ];
 
@@ -49,7 +49,7 @@ export default function CrowdEnergy({
     <div className="relative flex flex-col items-center gap-4 py-6">
       {/* Energy label */}
       <div className="flex items-center gap-2">
-        <span className="font-sans text-[10px] font-bold uppercase tracking-widest text-white/40">
+        <span className="font-sans text-[10px] font-bold uppercase tracking-widest text-[var(--text-muted)]">
           LIVE CROWD ENERGY
         </span>
         <span
@@ -110,10 +110,10 @@ export default function CrowdEnergy({
 
       {/* Percentage */}
       <div className="flex items-center gap-3">
-        <span className="font-display text-3xl font-bold text-white">
+        <span className="font-display text-3xl font-bold text-[var(--text-primary)]">
           {energyPercent}%
         </span>
-        <span className="font-sans text-xs uppercase tracking-widest text-white/40">
+        <span className="font-sans text-xs uppercase tracking-widest text-[var(--text-muted)]">
           UAi SUPPORT
         </span>
       </div>

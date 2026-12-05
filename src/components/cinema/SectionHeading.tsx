@@ -11,9 +11,15 @@ interface Props {
 
 /**
  * Editorial section heading used across the whole platform.
- * Staggered blur-reveal entrance when scrolled into view.
+ * Uses CSS design tokens so Dark and all 4 Light shades render crisp high-contrast text.
  */
-export default function SectionHeading({ kicker, title, sub, align = 'left', accent = '#D4AF37' }: Props) {
+export default function SectionHeading({
+  kicker,
+  title,
+  sub,
+  align = 'left',
+  accent = 'var(--accent-gold)',
+}: Props) {
   const alignCls = align === 'center' ? 'text-center items-center' : 'text-left items-start';
   return (
     <motion.div
@@ -34,16 +40,16 @@ export default function SectionHeading({ kicker, title, sub, align = 'left', acc
       )}
       <motion.h2
         variants={heroItem}
-        className="mt-4 font-display text-[clamp(1.9rem,5vw,4rem)] font-black uppercase leading-[0.95] text-white"
+        className="mt-4 font-display text-[clamp(1.9rem,5vw,4rem)] font-black uppercase leading-[0.95] text-[var(--text-primary)]"
       >
         {title}
       </motion.h2>
       {sub && (
-        <motion.p variants={heroItem} className="mt-5 font-sans text-base font-light text-white/55 md:text-lg">
+        <motion.p variants={heroItem} className="mt-5 font-sans text-base font-light text-[var(--text-secondary)] md:text-lg">
           {sub}
         </motion.p>
       )}
-      <motion.div variants={heroItem} className="mt-6 h-px w-16" style={{ background: `${accent}55` }} />
+      <motion.div variants={heroItem} className="mt-6 h-px w-16 bg-[var(--accent-gold-border)]" />
     </motion.div>
   );
 }

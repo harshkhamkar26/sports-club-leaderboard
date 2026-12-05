@@ -223,23 +223,19 @@ export default function Layout({
                 Live
               </Link>
 
-              {/* Dual Mode & Light Shade Selector */}
+              {/* Dual Mode & Light Shade Selector (Compact Icon Trigger matching Search/Profile) */}
               <div className="relative" ref={themeRef}>
                 <button
                   type="button"
                   onClick={() => setThemeMenuOpen((prev) => !prev)}
-                  className="flex h-9 sm:h-10 items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] px-2.5 sm:px-3 text-[var(--text-secondary)] transition-colors hover:border-[var(--accent-gold-border)] hover:text-[var(--accent-gold)]"
+                  className="flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-subtle)] hover:text-[var(--accent-gold)]"
                   aria-label="Theme mode and color palette"
                   aria-expanded={themeMenuOpen}
-                  title="Switch Dark / Light Mode & Light Variations"
+                  title="Switch Dark / Light Mode & Light Shades"
                 >
-                  <span className="material-symbols-outlined text-[18px]">
+                  <span className="material-symbols-outlined text-[19px]">
                     {theme === 'dark' ? 'dark_mode' : 'light_mode'}
                   </span>
-                  <span className="hidden sm:inline font-sans text-[10px] font-bold uppercase tracking-wider">
-                    {theme === 'dark' ? 'Dark' : 'Light'}
-                  </span>
-                  <span className="material-symbols-outlined text-[14px]">expand_more</span>
                 </button>
 
                 {themeMenuOpen && (
