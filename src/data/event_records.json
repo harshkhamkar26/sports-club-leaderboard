@@ -737,8 +737,8 @@
   {
     "id": "carnival-box-cricket-men",
     "parentEventId": "carnival",
-    "sportId": "cricket",
-    "sport": "Cricket",
+    "sportId": "box-cricket",
+    "sport": "Box Cricket",
     "name": "Carnival: Box Cricket (Men)",
     "division": "Men's 8-a-Side Turf League",
     "category": "MEN",
@@ -869,8 +869,8 @@
   {
     "id": "carnival-box-cricket-women",
     "parentEventId": "carnival",
-    "sportId": "cricket",
-    "sport": "Cricket",
+    "sportId": "box-cricket",
+    "sport": "Box Cricket",
     "name": "Carnival: Box Cricket (Women)",
     "division": "Women's Turf Championship",
     "category": "WOMEN",

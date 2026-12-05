@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" fill="none">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="35%" r="68%">
+      <stop offset="0%" stop-color="#E3C572" stop-opacity="0.35"/>
+      <stop offset="55%" stop-color="#1E2740" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#0E1422" stop-opacity="1"/>
+    </radialGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#glow)"/>
+  <!-- Rosewood Frame & Playing Surface -->
+  <rect x="330" y="55" width="620" height="610" rx="28" fill="#4A2512" stroke="#E3C572" stroke-width="3" stroke-opacity="0.6"/>
+  <rect x="378" y="103" width="524" height="514" rx="12" fill="#E8D8B8"/>
+  <!-- 4 Corner Pockets -->
+  <circle cx="408" cy="133" r="24" fill="#141B2D"/>
+  <circle cx="872" cy="133" r="24" fill="#141B2D"/>
+  <circle cx="408" cy="587" r="24" fill="#141B2D"/>
+  <circle cx="872" cy="587" r="24" fill="#141B2D"/>
+  <!-- Baselines -->
+  <rect x="445" y="150" width="390" height="24" rx="12" stroke="#78350F" stroke-width="3"/>
+  <rect x="445" y="546" width="390" height="24" rx="12" stroke="#78350F" stroke-width="3"/>
+  <!-- Center Circle & Queen + Coins -->
+  <circle cx="640" cy="360" r="88" stroke="#991B1B" stroke-width="3" opacity="0.65"/>
+  <circle cx="640" cy="360" r="22" fill="#DC2626" stroke="#7F1D1D" stroke-width="3"/>
+  <circle cx="600" cy="340" r="20" fill="#1F2937"/>
+  <circle cx="680" cy="340" r="20" fill="#FEF3C7" stroke="#92400E" stroke-width="2"/>
+  <circle cx="600" cy="382" r="20" fill="#FEF3C7" stroke="#92400E" stroke-width="2"/>
+  <circle cx="680" cy="382" r="20" fill="#1F2937"/>
+  <!-- Striker -->
+  <circle cx="640" cy="558" r="26" fill="#8EB4FF" stroke="#1E40AF" stroke-width="4"/>
+</svg>

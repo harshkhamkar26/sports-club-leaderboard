@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" fill="none">
+  <defs>
+    <radialGradient id="twilight" cx="50%" cy="15%" r="75%">
+      <stop offset="0%" stop-color="#E3C572" stop-opacity="0.32"/>
+      <stop offset="55%" stop-color="#221D35" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#101524" stop-opacity="1"/>
+    </radialGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#twilight)"/>
+  <!-- Kho-Kho Court Polygon & Center Lane -->
+  <polygon points="100,565 260,245 1020,245 1180,565" fill="#7C2D12" fill-opacity="0.55" stroke="#F8FAFC" stroke-width="4"/>
+  <line x1="255" y1="405" x2="1025" y2="405" stroke="#E3C572" stroke-width="6"/>
+  <!-- Cross Lanes & Seating Squares -->
+  <line x1="410" y1="245" x2="360" y2="565" stroke="#F8FAFC" stroke-width="2" stroke-opacity="0.6"/>
+  <line x1="530" y1="245" x2="505" y2="565" stroke="#F8FAFC" stroke-width="2" stroke-opacity="0.6"/>
+  <line x1="640" y1="245" x2="640" y2="565" stroke="#F8FAFC" stroke-width="2" stroke-opacity="0.6"/>
+  <line x1="750" y1="245" x2="775" y2="565" stroke="#F8FAFC" stroke-width="2" stroke-opacity="0.6"/>
+  <line x1="870" y1="245" x2="920" y2="565" stroke="#F8FAFC" stroke-width="2" stroke-opacity="0.6"/>
+  <!-- Twin Kho-Kho Wooden Poles -->
+  <rect x="247" y="210" width="16" height="195" rx="6" fill="#E3C572"/>
+  <rect x="1017" y="210" width="16" height="195" rx="6" fill="#E3C572"/>
+</svg>

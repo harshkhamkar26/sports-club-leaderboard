@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" fill="none">
+  <defs>
+    <radialGradient id="spot" cx="50%" cy="18%" r="65%">
+      <stop offset="0%" stop-color="#8EB4FF" stop-opacity="0.45"/>
+      <stop offset="45%" stop-color="#1E2740" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#0F1524" stop-opacity="1"/>
+    </radialGradient>
+    <linearGradient id="table" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#17386E"/>
+      <stop offset="100%" stop-color="#0E2040"/>
+    </linearGradient>
+    <radialGradient id="ball" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="65%" stop-color="#F1E5C4"/>
+      <stop offset="100%" stop-color="#C8A24A"/>
+    </radialGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#spot)"/>
+  <ellipse cx="640" cy="490" rx="520" ry="150" fill="#090D18" opacity="0.7"/>
+  <!-- Perspective Table -->
+  <polygon points="180,470 430,275 850,275 1100,470" fill="url(#table)" stroke="#DDE5F4" stroke-width="5" stroke-opacity="0.7"/>
+  <line x1="640" y1="275" x2="640" y2="470" stroke="#DDE5F4" stroke-width="3" stroke-opacity="0.6"/>
+  <!-- Net -->
+  <rect x="305" y="340" width="670" height="32" fill="#DDE5F4" fill-opacity="0.16" stroke="#E3C572" stroke-width="2"/>
+  <line x1="305" y1="340" x2="975" y2="340" stroke="#E3C572" stroke-width="4"/>
+  <!-- Paddle -->
+  <g transform="translate(880 390) rotate(-25)">
+    <ellipse cx="0" cy="0" rx="58" ry="68" fill="#B91C1C" stroke="#E3C572" stroke-width="4"/>
+    <rect x="-11" y="64" width="22" height="58" rx="8" fill="#8B5E08"/>
+  </g>
+  <!-- Ball & Motion Trail -->
+  <path d="M410 315 Q540 215 705 290" stroke="#E3C572" stroke-width="3" stroke-dasharray="8 8" opacity="0.65"/>
+  <circle cx="710" cy="292" r="22" fill="url(#ball)"/>
+</svg>

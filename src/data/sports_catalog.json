@@ -1,91 +1,100 @@
 [
   {
-    "id": "badminton",
-    "slug": "badminton",
-    "name": "Badminton",
-    "icon": "sports_tennis",
-    "description": "Singles and Doubles indoor court championships across Men's and Women's brackets.",
-    "isTeamSport": false,
-    "isActive": true,
-    "displayOrder": 1
-  },
-  {
     "id": "cricket",
     "slug": "cricket",
     "name": "Cricket",
     "icon": "sports_cricket",
-    "description": "High-voltage stadium box cricket and campus turf championship divisions.",
+    "image": "/images/sports/cricket.jpg",
+    "description": "11-a-side inter-school Leather/Tennis Ball Cricket championship across overs-limited stadium formats.",
+    "isTeamSport": true,
+    "isActive": true,
+    "displayOrder": 1
+  },
+  {
+    "id": "box-cricket",
+    "slug": "box-cricket",
+    "name": "Box Cricket",
+    "icon": "sports_cricket",
+    "image": "/images/sports/box-cricket.jpg",
+    "description": "High-octane 8-a-side floodlit enclosed turf Box Cricket with bonus wall scoring and rapid 6-over innings.",
     "isTeamSport": true,
     "isActive": true,
     "displayOrder": 2
-  },
-  {
-    "id": "pool-billiards",
-    "slug": "pool-billiards",
-    "name": "Pool (Billiards)",
-    "icon": "album",
-    "description": "8-Ball Pool knockout brackets demanding precision cue control and strategy.",
-    "isTeamSport": false,
-    "isActive": true,
-    "displayOrder": 3
-  },
-  {
-    "id": "athletics",
-    "slug": "athletics",
-    "name": "Athletics",
-    "icon": "directions_run",
-    "description": "Track and field sprint spectacles including 100m dash and 4x100m inter-school relays.",
-    "isTeamSport": false,
-    "isActive": true,
-    "displayOrder": 4
   },
   {
     "id": "football",
     "slug": "football",
     "name": "Football",
     "icon": "sports_soccer",
-    "description": "11-a-side inter-school football tournament on the UAI Main Arena pitch.",
+    "image": "/images/sports/football.jpg",
+    "description": "11-a-side inter-school campus football tournament played on the UAi Main Arena turf.",
     "isTeamSport": true,
     "isActive": true,
-    "displayOrder": 5
+    "displayOrder": 3
+  },
+  {
+    "id": "futsal",
+    "slug": "futsal",
+    "name": "Futsal",
+    "icon": "sports_soccer",
+    "image": "/images/sports/futsal.jpg",
+    "description": "Fast-paced 5-a-side cage and court Futsal emphasizing close control, one-touch passing, and high tempo.",
+    "isTeamSport": true,
+    "isActive": true,
+    "displayOrder": 4
   },
   {
     "id": "basketball",
     "slug": "basketball",
     "name": "Basketball",
     "icon": "sports_basketball",
-    "description": "Full-court collegiate basketball championship featuring fast-break school rivalries.",
+    "image": "/images/sports/basketball.jpg",
+    "description": "Full-court 5v5 collegiate Basketball championship featuring fast-break quarters and clutch three-pointers.",
     "isTeamSport": true,
     "isActive": true,
-    "displayOrder": 6
+    "displayOrder": 5
   },
   {
     "id": "volleyball",
     "slug": "volleyball",
     "name": "Volleyball",
     "icon": "sports_volleyball",
-    "description": "6-a-side hardcourt volleyball sets under stadium lights.",
+    "image": "/images/sports/volleyball.jpg",
+    "description": "6-a-side hardcourt Volleyball best-of-three sets under stadium floodlights.",
+    "isTeamSport": true,
+    "isActive": true,
+    "displayOrder": 6
+  },
+  {
+    "id": "throwball",
+    "slug": "throwball",
+    "name": "Throwball",
+    "icon": "sports_volleyball",
+    "image": "/images/sports/throwball.jpg",
+    "description": "7-a-side rapid catch-and-throw net sport requiring sharp coordination, overhead release, and court agility.",
     "isTeamSport": true,
     "isActive": true,
     "displayOrder": 7
   },
   {
-    "id": "kabaddi",
-    "slug": "kabaddi",
-    "name": "Kabaddi",
-    "icon": "sports_kabaddi",
-    "description": "High-intensity mat kabaddi testing breath, strength, and tactical raids.",
-    "isTeamSport": true,
+    "id": "badminton",
+    "slug": "badminton",
+    "name": "Badminton",
+    "icon": "sports_tennis",
+    "image": "/images/sports/badminton.jpg",
+    "description": "Singles, Doubles, and Open Bracket indoor wooden-court Badminton championships.",
+    "isTeamSport": false,
     "isActive": true,
     "displayOrder": 8
   },
   {
-    "id": "kho-kho",
-    "slug": "kho-kho",
-    "name": "Kho-Kho",
-    "icon": "sprint",
-    "description": "Traditional speed and evasion championship across Men's and Women's squads.",
-    "isTeamSport": true,
+    "id": "chess",
+    "slug": "chess",
+    "name": "Chess",
+    "icon": "extension",
+    "image": "/images/sports/chess.jpg",
+    "description": "Swiss-system Rapid and Classical FIDE-timed campus Chess championships testing tactical depth.",
+    "isTeamSport": false,
     "isActive": true,
     "displayOrder": 9
   },
@@ -94,39 +103,98 @@
     "slug": "table-tennis",
     "name": "Table Tennis",
     "icon": "sports_tennis",
-    "description": "Rapid-reflex singles and doubles table tennis rounds in the Activity Center.",
+    "image": "/images/sports/table-tennis.svg",
+    "description": "High-spin 11-point rapid-reflex Table Tennis singles and doubles draws in the Student Activity Center.",
     "isTeamSport": false,
     "isActive": true,
     "displayOrder": 10
+  },
+  {
+    "id": "pool-billiards",
+    "slug": "pool-billiards",
+    "name": "Pool",
+    "icon": "album",
+    "image": "/images/sports/pool-billiards.svg",
+    "description": "8-Ball Pool knockout brackets demanding cue precision, safety play, and black-ball finishes.",
+    "isTeamSport": false,
+    "isActive": true,
+    "displayOrder": 11
+  },
+  {
+    "id": "carrom",
+    "slug": "carrom",
+    "name": "Carrom",
+    "icon": "album",
+    "image": "/images/sports/carrom.svg",
+    "description": "Classic strike-and-pocket Carrom board championships across singles and doubles knockout rounds.",
+    "isTeamSport": false,
+    "isActive": true,
+    "displayOrder": 12
+  },
+  {
+    "id": "tug-of-war",
+    "slug": "tug-of-war",
+    "name": "Tug of War",
+    "icon": "fitness_center",
+    "image": "/images/sports/tug-of-war.jpg",
+    "description": "8-a-side raw collective strength and anchor technique showdown on the UAi Central Lawn.",
+    "isTeamSport": true,
+    "isActive": true,
+    "displayOrder": 13
+  },
+  {
+    "id": "athletics",
+    "slug": "athletics",
+    "name": "Athletics",
+    "icon": "directions_run",
+    "image": "/images/sports/athletics.jpg",
+    "description": "Track and field sprint spectacles including 100m, 200m, Long Jump, and 4x100m inter-school relays.",
+    "isTeamSport": false,
+    "isActive": true,
+    "displayOrder": 14
+  },
+  {
+    "id": "kabaddi",
+    "slug": "kabaddi",
+    "name": "Kabaddi",
+    "icon": "sports_kabaddi",
+    "image": "/images/sports/kabaddi.svg",
+    "description": "High-intensity mat Kabaddi testing breath control, tactical raids, and ankle holds.",
+    "isTeamSport": true,
+    "isActive": true,
+    "displayOrder": 15
+  },
+  {
+    "id": "kho-kho",
+    "slug": "kho-kho",
+    "name": "Kho-Kho",
+    "icon": "sprint",
+    "image": "/images/sports/kho-kho.svg",
+    "description": "Traditional speed, pole-dive, and evasion championship across Men's and Women's squads.",
+    "isTeamSport": true,
+    "isActive": true,
+    "displayOrder": 16
   },
   {
     "id": "swimming",
     "slug": "swimming",
     "name": "Swimming",
     "icon": "pool",
+    "image": "/images/sports/athletics.jpg",
     "description": "50m freestyle, butterfly, and relay sprints in the aquatic championship.",
     "isTeamSport": false,
-    "isActive": true,
-    "displayOrder": 11
-  },
-  {
-    "id": "chess",
-    "slug": "chess",
-    "name": "Chess",
-    "icon": "extension",
-    "description": "Classical and rapid Swiss-system FIDE-style collegiate chess rounds.",
-    "isTeamSport": false,
-    "isActive": true,
-    "displayOrder": 12
+    "isActive": false,
+    "displayOrder": 17
   },
   {
     "id": "hockey",
     "slug": "hockey",
     "name": "Hockey",
     "icon": "sports_hockey",
-    "description": "Inter-school turf field hockey championship across Men's and Women's brackets.",
+    "image": "/images/sports/football.jpg",
+    "description": "Inter-school turf field Hockey championship across Men's and Women's brackets.",
     "isTeamSport": true,
-    "isActive": true,
-    "displayOrder": 13
+    "isActive": false,
+    "displayOrder": 18
   }
 ]

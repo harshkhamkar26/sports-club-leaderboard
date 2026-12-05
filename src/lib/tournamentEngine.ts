@@ -63,6 +63,7 @@ export interface SportCatalogItem {
   slug: string;
   name: string;
   icon: string;
+  image?: string;
   description: string;
   isTeamSport: boolean;
   isActive: boolean;
@@ -1291,5 +1292,303 @@ export function getSchoolsDrillDownSummary(
         bySchool: categorySchoolTotals.WOMEN,
       },
     },
+  };
+}
+
+// ---------------------------------------------------------------------------
+// SPORT DIRECTORY OVERVIEW & PER-SPORT DETAIL DRILL-DOWN (King / Queen + Students)
+// ---------------------------------------------------------------------------
+
+export interface SportStudentRow {
+  rank: number;
+  id: string;
+  rollNumber: string;
+  name: string;
+  className: string;
+  year: string;
+  department: string;
+  schoolCode: string;
+  schoolName: string;
+  schoolColor: string;
+  gender: 'MALE' | 'FEMALE';
+  category: EventCategory;
+  eventsPlayed: number;
+  eventNames: string[];
+  bestPosition: 1 | 2 | 3 | 4 | 0;
+  medals: MedalTally;
+  sportPoints: number;
+}
+
+export interface SportOverviewCard {
+  sport: SportCatalogItem;
+  eventsCount: number;
+  completedEventsCount: number;
+  totalParticipants: number;
+  menParticipants: number;
+  womenParticipants: number;
+  totalMedals: number;
+  menLeader: SportStudentRow | null;
+  womenLeader: SportStudentRow | null;
+}
+
+export interface SportSchoolBreakdownRow {
+  schoolCode: string;
+  schoolName: string;
+  schoolColor: string;
+  menParticipants: number;
+  womenParticipants: number;
+  totalParticipants: number;
+  totalPoints: number;
+  medals: MedalTally;
+}
+
+export interface SportDetailSummary {
+  sport: SportCatalogItem;
+  menEvents: EventDetailSummary[];
+  womenEvents: EventDetailSummary[];
+  menLeader: SportStudentRow | null;
+  womenLeader: SportStudentRow | null;
+  menStudents: SportStudentRow[];
+  womenStudents: SportStudentRow[];
+  menMedals: MedalTally;
+  womenMedals: MedalTally;
+  schoolBreakdown: SportSchoolBreakdownRow[];
+}
+
+function buildSportStudents(
+  sport: SportCatalogItem,
+  sportSubEvents: SubEventRecord[],
+  studentMap: Map<string, ComputedStudent>
+): { menStudents: SportStudentRow[]; womenStudents: SportStudentRow[] } {
+  const config = SCORING_CONFIG;
+  const accum = new Map<
+    string,
+    {
+      student: ComputedStudent;
+      eventNames: string[];
+      bestPosition: 1 | 2 | 3 | 4 | 0;
+      medals: MedalTally;
+      sportPoints: number;
+    }
+  >();
+
+  for (const sub of sportSubEvents) {
+    const placedPosByStudent = new Map<string, 1 | 2 | 3 | 4>();
+    for (const plc of sub.placements) {
+      for (const sid of plc.studentIds) {
+        if (!placedPosByStudent.has(sid)) {
+          placedPosByStudent.set(sid, plc.position);
+        }
+      }
+    }
+
+    const allInSub = new Set<string>([
+      ...sub.participantStudentIds,
+      ...Array.from(placedPosByStudent.keys()),
+    ]);
+
+    for (const sid of allInSub) {
+      const st = studentMap.get(sid);
+      if (!st) continue;
+      const expectedGender = sub.category === 'WOMEN' ? 'FEMALE' : 'MALE';
+      if (st.gender !== expectedGender) continue;
+
+      const pos = placedPosByStudent.get(sid) || 0;
+      const tier =
+        pos === 1
+          ? config.first
+          : pos === 2
+          ? config.second
+          : pos === 3
+          ? config.third
+          : pos === 4
+          ? config.fourth
+          : config.participation;
+
+      if (!accum.has(sid)) {
+        accum.set(sid, {
+          student: st,
+          eventNames: [],
+          bestPosition: pos,
+          medals: emptyTally(),
+          sportPoints: 0,
+        });
+      }
+
+      const rec = accum.get(sid)!;
+      rec.eventNames.push(sub.name);
+      rec.sportPoints += tier.points;
+      if (pos > 0 && (rec.bestPosition === 0 || pos < rec.bestPosition)) {
+        rec.bestPosition = pos;
+      }
+      if (pos === 1 || pos === 2 || pos === 3) {
+        addTally(rec.medals, pos, 1);
+      }
+    }
+  }
+
+  const sortRows = (rows: SportStudentRow[]) =>
+    rows
+      .sort((a, b) => {
+        if (b.medals.gold !== a.medals.gold) return b.medals.gold - a.medals.gold;
+        if (b.medals.silver !== a.medals.silver) return b.medals.silver - a.medals.silver;
+        if (b.medals.bronze !== a.medals.bronze) return b.medals.bronze - a.medals.bronze;
+        if (b.sportPoints !== a.sportPoints) return b.sportPoints - a.sportPoints;
+        return a.name.localeCompare(b.name);
+      })
+      .map((r, idx) => ({ ...r, rank: idx + 1 }));
+
+  const menRows: SportStudentRow[] = [];
+  const womenRows: SportStudentRow[] = [];
+
+  for (const item of accum.values()) {
+    const s = item.student;
+    const row: SportStudentRow = {
+      rank: 0,
+      id: s.id,
+      rollNumber: s.rollNumber,
+      name: s.name,
+      className: s.className,
+      year: s.year,
+      department: s.department,
+      schoolCode: s.school.code,
+      schoolName: s.school.name,
+      schoolColor: s.school.color,
+      gender: s.gender,
+      category: s.gender === 'FEMALE' ? 'WOMEN' : 'MEN',
+      eventsPlayed: item.eventNames.length,
+      eventNames: item.eventNames,
+      bestPosition: item.bestPosition,
+      medals: item.medals,
+      sportPoints: item.sportPoints,
+    };
+    if (s.gender === 'FEMALE') womenRows.push(row);
+    else menRows.push(row);
+  }
+
+  return {
+    menStudents: sortRows(menRows),
+    womenStudents: sortRows(womenRows),
+  };
+}
+
+export function getAllSportsOverview(
+  overrideSports?: SportCatalogItem[],
+  overrideSubEvents?: SubEventRecord[]
+): SportOverviewCard[] {
+  const sportsCatalog = (overrideSports || getRawSports())
+    .filter((sp) => sp.isActive)
+    .sort((a, b) => a.displayOrder - b.displayOrder || a.name.localeCompare(b.name));
+  const subEvents = overrideSubEvents || getRawSubEvents();
+  const computedStudents = computeAllStudents();
+  const studentMap = new Map(computedStudents.map((s) => [s.id, s]));
+
+  return sportsCatalog.map((sport) => {
+    const matchingEvents = subEvents.filter(
+      (e) => e.sportId === sport.id || e.sport.toLowerCase() === sport.name.toLowerCase()
+    );
+    const { menStudents, womenStudents } = buildSportStudents(sport, matchingEvents, studentMap);
+    const totalMedals =
+      menStudents.reduce((sum, s) => sum + s.medals.total, 0) +
+      womenStudents.reduce((sum, s) => sum + s.medals.total, 0);
+
+    return {
+      sport,
+      eventsCount: matchingEvents.length,
+      completedEventsCount: matchingEvents.filter((e) => e.status === 'COMPLETED').length,
+      totalParticipants: menStudents.length + womenStudents.length,
+      menParticipants: menStudents.length,
+      womenParticipants: womenStudents.length,
+      totalMedals,
+      menLeader: menStudents[0] || null,
+      womenLeader: womenStudents[0] || null,
+    };
+  });
+}
+
+export function getSportDetailSummary(
+  sportId: string,
+  overrideSports?: SportCatalogItem[],
+  overrideSubEvents?: SubEventRecord[]
+): SportDetailSummary | null {
+  const sportsCatalog = overrideSports || getRawSports();
+  const subEvents = overrideSubEvents || getRawSubEvents();
+  const cleanId = sportId.trim().toLowerCase();
+
+  const sport = sportsCatalog.find(
+    (sp) => sp.id.toLowerCase() === cleanId || sp.slug.toLowerCase() === cleanId
+  );
+  if (!sport) return null;
+
+  const computedStudents = computeAllStudents();
+  const studentMap = new Map(computedStudents.map((s) => [s.id, s]));
+  const summary = getSchoolsDrillDownSummary(sportsCatalog, subEvents);
+
+  const matchingSubEvents = subEvents.filter(
+    (e) => e.sportId === sport.id || e.sport.toLowerCase() === sport.name.toLowerCase()
+  );
+
+  const allEventSummaries =
+    summary.schools[0]?.sports.find((sp) => sp.sport.id === sport.id)?.events ||
+    [];
+
+  const menEvents = allEventSummaries.filter((e) => e.category === 'MEN');
+  const womenEvents = allEventSummaries.filter((e) => e.category === 'WOMEN');
+
+  const { menStudents, womenStudents } = buildSportStudents(sport, matchingSubEvents, studentMap);
+
+  const menMedals = emptyTally();
+  const womenMedals = emptyTally();
+  menEvents.forEach((ev) => {
+    menMedals.gold += ev.medalsAwarded.gold;
+    menMedals.silver += ev.medalsAwarded.silver;
+    menMedals.bronze += ev.medalsAwarded.bronze;
+    menMedals.total = menMedals.gold + menMedals.silver + menMedals.bronze;
+  });
+  womenEvents.forEach((ev) => {
+    womenMedals.gold += ev.medalsAwarded.gold;
+    womenMedals.silver += ev.medalsAwarded.silver;
+    womenMedals.bronze += ev.medalsAwarded.bronze;
+    womenMedals.total = womenMedals.gold + womenMedals.silver + womenMedals.bronze;
+  });
+
+  const schoolBreakdown: SportSchoolBreakdownRow[] = summary.schools
+    .map((sc) => {
+      const spData = sc.sports.find((sp) => sp.sport.id === sport.id);
+      const menInSchool = menStudents.filter((s) => s.schoolCode === sc.code);
+      const womenInSchool = womenStudents.filter((s) => s.schoolCode === sc.code);
+      const medals = emptyTally();
+      if (spData) {
+        medals.gold = spData.menMedals.gold + spData.womenMedals.gold;
+        medals.silver = spData.menMedals.silver + spData.womenMedals.silver;
+        medals.bronze = spData.menMedals.bronze + spData.womenMedals.bronze;
+        medals.total = medals.gold + medals.silver + medals.bronze;
+      }
+      return {
+        schoolCode: sc.code,
+        schoolName: sc.name,
+        schoolColor: sc.color,
+        menParticipants: menInSchool.length,
+        womenParticipants: womenInSchool.length,
+        totalParticipants: menInSchool.length + womenInSchool.length,
+        totalPoints:
+          menInSchool.reduce((s, r) => s + r.sportPoints, 0) +
+          womenInSchool.reduce((s, r) => s + r.sportPoints, 0),
+        medals,
+      };
+    })
+    .sort((a, b) => b.totalParticipants - a.totalParticipants || b.totalPoints - a.totalPoints || a.schoolName.localeCompare(b.schoolName));
+
+  return {
+    sport,
+    menEvents,
+    womenEvents,
+    menLeader: menStudents[0] || null,
+    womenLeader: womenStudents[0] || null,
+    menStudents,
+    womenStudents,
+    menMedals,
+    womenMedals,
+    schoolBreakdown,
   };
 }

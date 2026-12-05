@@ -1,0 +1,38 @@
+[
+  {
+    "id": "vid-badminton-highlights-1",
+    "sportId": "badminton",
+    "kind": "HIGHLIGHT",
+    "title": "Shuttle Showdown Championship Rally Highlights",
+    "studentName": "Bhavya Jindal & Janhavi Patil",
+    "studentId": "UAI02BI12536",
+    "videoUrl": "",
+    "poster": "/images/sports/badminton.jpg",
+    "duration": "02:14",
+    "caption": "Championship finals rally compilation from the UAi Indoor Arena — ready for direct video upload or YouTube link."
+  },
+  {
+    "id": "vid-box-cricket-highlights-1",
+    "sportId": "box-cricket",
+    "kind": "HIGHLIGHT",
+    "title": "Carnival Floodlit Box Cricket — Last-Over Finish",
+    "studentName": "Shivam Suman Gupta (SOM-UG)",
+    "studentId": "UAI01BI12485",
+    "videoUrl": "",
+    "poster": "/images/sports/box-cricket.jpg",
+    "duration": "01:48",
+    "caption": "Final-over thriller on the floodlit UAi Box Cricket turf during Sports Carnival."
+  },
+  {
+    "id": "vid-pool-highlights-1",
+    "sportId": "pool-billiards",
+    "kind": "STUDENT_REEL",
+    "title": "8-Ball Pool Clean Table Clearance Reel",
+    "studentName": "Shivam Suman Gupta & Ananya Tiwari",
+    "studentId": "UAI01BI12485",
+    "videoUrl": "",
+    "poster": "/images/sports/pool-billiards.svg",
+    "duration": "01:12",
+    "caption": "Precision cue angles and black-ball finishes in Carnival 8-Ball Pool."
+  }
+]
