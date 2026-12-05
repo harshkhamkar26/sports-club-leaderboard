@@ -1,0 +1,363 @@
+[
+  {
+    "id": "fx-bball-today-1",
+    "sportId": "basketball",
+    "title": "Men's Inter-School Matchday: Management UG vs School of AI",
+    "division": "MEN",
+    "scheduleBucket": "TODAY_LIVE",
+    "dateLabel": "Today • 5:30 PM (Q4 Live)",
+    "venue": "UAi Main Basketball Court",
+    "status": "LIVE",
+    "isSamplePreview": true,
+    "referee": "Coach R. Deshmukh (FIBA State Panel)",
+    "assistantOfficials": "Umpire S. Kulkarni • Shot-Clock Table: K. Nair",
+    "unitLabel": "PTS",
+    "teamA": {
+      "name": "Management (UG) Hoopers",
+      "schoolCode": "SOM-UG",
+      "score": 68,
+      "periodScores": ["16", "18", "15", "19"],
+      "players": [
+        { "name": "Aarav Mehta", "roleOrPos": "PG #4", "primaryStatLabel": "PTS", "primaryStatValue": "24", "secondaryStatLabel": "AST", "secondaryStatValue": "7" },
+        { "name": "Karan Khanna", "roleOrPos": "SG #11", "primaryStatLabel": "PTS", "primaryStatValue": "18", "secondaryStatLabel": "3PM", "secondaryStatValue": "4" },
+        { "name": "Rohan Sawant", "roleOrPos": "PF #23", "primaryStatLabel": "PTS", "primaryStatValue": "14", "secondaryStatLabel": "REB", "secondaryStatValue": "11" },
+        { "name": "Vikram Joshi", "roleOrPos": "C #15", "primaryStatLabel": "PTS", "primaryStatValue": "12", "secondaryStatLabel": "BLK", "secondaryStatValue": "3" }
+      ]
+    },
+    "teamB": {
+      "name": "AI & Tech Mavericks",
+      "schoolCode": "SOAIF",
+      "score": 61,
+      "periodScores": ["18", "14", "16", "13"],
+      "players": [
+        { "name": "Siddharth Rao", "roleOrPos": "PG #7", "primaryStatLabel": "PTS", "primaryStatValue": "21", "secondaryStatLabel": "AST", "secondaryStatValue": "6" },
+        { "name": "Neeraj Verma", "roleOrPos": "SF #9", "primaryStatLabel": "PTS", "primaryStatValue": "16", "secondaryStatLabel": "3PM", "secondaryStatValue": "3" },
+        { "name": "Devansh Patel", "roleOrPos": "PF #32", "primaryStatLabel": "PTS", "primaryStatValue": "14", "secondaryStatLabel": "REB", "secondaryStatValue": "9" },
+        { "name": "Arjun Iyer", "roleOrPos": "C #14", "primaryStatLabel": "PTS", "primaryStatValue": "10", "secondaryStatLabel": "BLK", "secondaryStatValue": "2" }
+      ]
+    },
+    "keyHighlights": [
+      "Management (UG) holds a +7 PTS lead after back-to-back corner 3-pointers in Quarter 4.",
+      "Aarav Mehta leads all scorers with 24 PTS and 7 Assists."
+    ],
+    "timeline": [
+      { "id": "b1", "timeLabel": "Q4 01:42", "teamSide": "A", "teamName": "SOM-UG", "playerName": "Karan Khanna", "action": "Corner 3-Pointer (Assist: Aarav Mehta)", "pointsDelta": 3, "runningScore": "68 - 61" },
+      { "id": "b2", "timeLabel": "Q4 02:35", "teamSide": "B", "teamName": "SOAIF", "playerName": "Siddharth Rao", "action": "Driving Layup + Foul Free Throw", "pointsDelta": 3, "runningScore": "65 - 61" },
+      { "id": "b3", "timeLabel": "Q4 04:10", "teamSide": "A", "teamName": "SOM-UG", "playerName": "Rohan Sawant", "action": "Fast-Break Dunk (Steal)", "pointsDelta": 2, "runningScore": "65 - 58" },
+      { "id": "b4", "timeLabel": "Q3 00:18", "teamSide": "B", "teamName": "SOAIF", "playerName": "Neeraj Verma", "action": "Buzzer-Beater Mid-Range Jumper", "pointsDelta": 2, "runningScore": "49 - 48" }
+    ]
+  },
+  {
+    "id": "fx-bball-weekend-2",
+    "sportId": "basketball",
+    "title": "Next Weekend Sunday Clash: Management PG vs School of Design",
+    "division": "WOMEN",
+    "scheduleBucket": "NEXT_WEEKEND",
+    "dateLabel": "Next Weekend • Sunday • 4:30 PM",
+    "venue": "UAi Main Basketball Court",
+    "status": "UPCOMING",
+    "isSamplePreview": true,
+    "referee": "Referee M. Kulkarni",
+    "assistantOfficials": "Umpire P. Deshpande",
+    "unitLabel": "PTS",
+    "teamA": {
+      "name": "Management (PG) Sparks",
+      "schoolCode": "SOM-PG",
+      "score": 0,
+      "periodScores": [],
+      "players": [
+        { "name": "Priya Nair", "roleOrPos": "PG #5", "primaryStatLabel": "PPG", "primaryStatValue": "14.5", "secondaryStatLabel": "AST", "secondaryStatValue": "5.2" },
+        { "name": "Riya Kulkarni", "roleOrPos": "SF #12", "primaryStatLabel": "PPG", "primaryStatValue": "12.0", "secondaryStatLabel": "REB", "secondaryStatValue": "7.8" }
+      ]
+    },
+    "teamB": {
+      "name": "Design Studio Five",
+      "schoolCode": "SOD",
+      "score": 0,
+      "periodScores": [],
+      "players": [
+        { "name": "Ananya Joshi", "roleOrPos": "SG #8", "primaryStatLabel": "PPG", "primaryStatValue": "13.2", "secondaryStatLabel": "3PM", "secondaryStatValue": "2.4" },
+        { "name": "Meera Sen", "roleOrPos": "C #21", "primaryStatLabel": "PPG", "primaryStatValue": "11.0", "secondaryStatLabel": "REB", "secondaryStatValue": "9.1" }
+      ]
+    },
+    "keyHighlights": [
+      "Scheduled Next Weekend (Sunday 4:30 PM) — live scoreboard and player tracking activate at tip-off."
+    ],
+    "timeline": []
+  },
+  {
+    "id": "fx-football-today-1",
+    "sportId": "football",
+    "title": "Evening Football League: Management UG vs School of AI",
+    "division": "MEN",
+    "scheduleBucket": "TODAY_LIVE",
+    "dateLabel": "Today • 6:15 PM (2nd Half)",
+    "venue": "UAi Main Football Arena",
+    "status": "LIVE",
+    "isSamplePreview": true,
+    "referee": "Referee A. Fernandes (AIFF Grade II)",
+    "assistantOfficials": "Linesmen: V. Patil & D. More",
+    "unitLabel": "GOALS",
+    "teamA": {
+      "name": "SOM-UG United",
+      "schoolCode": "SOM-UG",
+      "score": 3,
+      "periodScores": ["1", "2"],
+      "players": [
+        { "name": "Kabir Verma", "roleOrPos": "ST #9", "primaryStatLabel": "G", "primaryStatValue": "2", "secondaryStatLabel": "SHOTS", "secondaryStatValue": "5" },
+        { "name": "Aditya Sharma", "roleOrPos": "CM #8", "primaryStatLabel": "G", "primaryStatValue": "1", "secondaryStatLabel": "AST", "secondaryStatValue": "2" },
+        { "name": "Zaid Khan", "roleOrPos": "GK #1", "primaryStatLabel": "SAVES", "primaryStatValue": "6", "secondaryStatLabel": "CLEAN", "secondaryStatValue": "68%" }
+      ]
+    },
+    "teamB": {
+      "name": "SOAIF Rovers",
+      "schoolCode": "SOAIF",
+      "score": 2,
+      "periodScores": ["1", "1"],
+      "players": [
+        { "name": "Pranav Nair", "roleOrPos": "LW #11", "primaryStatLabel": "G", "primaryStatValue": "1", "secondaryStatLabel": "AST", "secondaryStatValue": "1" },
+        { "name": "Yash Thakur", "roleOrPos": "ST #10", "primaryStatLabel": "G", "primaryStatValue": "1", "secondaryStatLabel": "SHOTS", "secondaryStatValue": "4" },
+        { "name": "Ritik Das", "roleOrPos": "CB #4", "primaryStatLabel": "TACKLES", "primaryStatValue": "7", "secondaryStatLabel": "INT", "secondaryStatValue": "4" }
+      ]
+    },
+    "keyHighlights": [
+      "SOM-UG United leads +1 Goal after Kabir Verma tucked away a 41st-minute wing cross.",
+      "Zaid Khan pulled off a fingertip penalty-box save in minute 46."
+    ],
+    "timeline": [
+      { "id": "f1", "timeLabel": "41'", "teamSide": "A", "teamName": "SOM-UG", "playerName": "Kabir Verma", "action": "Left-foot Goal inside box (Assist: Aditya Sharma)", "pointsDelta": 1, "runningScore": "3 - 2" },
+      { "id": "f2", "timeLabel": "33'", "teamSide": "B", "teamName": "SOAIF", "playerName": "Yash Thakur", "action": "Curled Free-Kick Goal (Top Corner)", "pointsDelta": 1, "runningScore": "2 - 2" },
+      { "id": "f3", "timeLabel": "28'", "teamSide": "A", "teamName": "SOM-UG", "playerName": "Aditya Sharma", "action": "Long-Range Volley Goal", "pointsDelta": 1, "runningScore": "2 - 1" },
+      { "id": "f4", "timeLabel": "14'", "teamSide": "B", "teamName": "SOAIF", "playerName": "Pranav Nair", "action": "Counter-Attack Breakaway Goal", "pointsDelta": 1, "runningScore": "1 - 1" }
+    ]
+  },
+  {
+    "id": "fx-football-sunday-2",
+    "sportId": "football",
+    "title": "Next Weekend Sunday Fixture: Liberal Arts vs Music & Sound",
+    "division": "WOMEN",
+    "scheduleBucket": "NEXT_WEEKEND",
+    "dateLabel": "Next Weekend • Sunday • 5:00 PM",
+    "venue": "UAi Main Football Arena",
+    "status": "UPCOMING",
+    "isSamplePreview": true,
+    "referee": "Referee N. Shaikh",
+    "assistantOfficials": "Linesmen: K. Rao & S. Menon",
+    "unitLabel": "GOALS",
+    "teamA": {
+      "name": "Liberal Arts Strikers",
+      "schoolCode": "SOLA",
+      "score": 0,
+      "periodScores": [],
+      "players": [
+        { "name": "Kavya Singh", "roleOrPos": "ST #9", "primaryStatLabel": "G", "primaryStatValue": "0", "secondaryStatLabel": "APPS", "secondaryStatValue": "2" }
+      ]
+    },
+    "teamB": {
+      "name": "Music & Sound Rangers",
+      "schoolCode": "SOMSC",
+      "score": 0,
+      "periodScores": [],
+      "players": [
+        { "name": "Tara Deshmukh", "roleOrPos": "CM #6", "primaryStatLabel": "G", "primaryStatValue": "0", "secondaryStatLabel": "APPS", "secondaryStatValue": "2" }
+      ]
+    },
+    "keyHighlights": [
+      "Sunday Women's kick-off at 5:00 PM — goal scorers and match timeline stream live."
+    ],
+    "timeline": []
+  },
+  {
+    "id": "fx-box-cricket-done-1",
+    "sportId": "box-cricket",
+    "title": "Carnival Box Cricket Final: Shivam Suman Gupta XI (SOM-UG) vs SOAIF Chargers",
+    "division": "MEN",
+    "scheduleBucket": "COMPLETED",
+    "dateLabel": "Carnival Championship • Completed",
+    "venue": "UAi Campus Floodlit Turf",
+    "status": "COMPLETED",
+    "isSamplePreview": false,
+    "referee": "Umpire P. Chavan (MCA Panel)",
+    "assistantOfficials": "Square Leg: R. Bhatia • Scorer: T. Verma",
+    "unitLabel": "RUNS",
+    "teamA": {
+      "name": "SOM-UG Gold Squad (Shivam Gupta XI)",
+      "schoolCode": "SOM-UG",
+      "score": 64,
+      "periodScores": ["28/0 (2)", "46/1 (4)", "64/2 (6)"],
+      "players": [
+        { "name": "Shivam Suman Gupta", "roleOrPos": "Captain / Bat", "primaryStatLabel": "RUNS", "primaryStatValue": "31*", "secondaryStatLabel": "WKTS", "secondaryStatValue": "2" },
+        { "name": "Bhavya Jindal", "roleOrPos": "All-Rounder", "primaryStatLabel": "RUNS", "primaryStatValue": "18", "secondaryStatLabel": "WKTS", "secondaryStatValue": "1" }
+      ]
+    },
+    "teamB": {
+      "name": "SOAIF Turf Chargers",
+      "schoolCode": "SOAIF",
+      "score": 58,
+      "periodScores": ["19/1 (2)", "39/2 (4)", "58/4 (6)"],
+      "players": [
+        { "name": "Pranav Kale", "roleOrPos": "Opener", "primaryStatLabel": "RUNS", "primaryStatValue": "24", "secondaryStatLabel": "4s/6s", "secondaryStatValue": "3/1" },
+        { "name": "Devansh Patil", "roleOrPos": "Bowler", "primaryStatLabel": "WKTS", "primaryStatValue": "1", "secondaryStatLabel": "ECON", "secondaryStatValue": "8.0" }
+      ]
+    },
+    "keyHighlights": [
+      "SOM-UG defended 11 runs in the final over to clinch Carnival Gold (+6 Runs).",
+      "Captain Shivam Suman Gupta scored 31* and claimed 2 key wickets."
+    ],
+    "timeline": [
+      { "id": "bc1", "timeLabel": "Ov 5.4", "teamSide": "A", "teamName": "SOM-UG", "playerName": "Shivam Suman Gupta", "action": "Wicket (Clean Bowled on Yorker)", "pointsDelta": 0, "runningScore": "SOM-UG won by 6 Runs" },
+      { "id": "bc2", "timeLabel": "Ov 4.2", "teamSide": "A", "teamName": "SOM-UG", "playerName": "Shivam Suman Gupta", "action": "6 Runs (Back-Wall Power Strike)", "pointsDelta": 6, "runningScore": "64/2" }
+    ]
+  },
+  {
+    "id": "fx-badminton-done-1",
+    "sportId": "badminton",
+    "title": "Shuttle Showdown Men's Singles Gold Final: Bhavya Jindal vs Runner-Up",
+    "division": "MEN",
+    "scheduleBucket": "COMPLETED",
+    "dateLabel": "Shuttle Showdown • Completed",
+    "venue": "UAi Indoor Sports Complex",
+    "status": "COMPLETED",
+    "isSamplePreview": false,
+    "referee": "Chair Umpire V. Gokhale (MBA-BAI)",
+    "assistantOfficials": "Service Judge: A. Kulkarni",
+    "unitLabel": "PTS",
+    "teamA": {
+      "name": "Bhavya Jindal (SOM-UG)",
+      "schoolCode": "SOM-UG",
+      "score": 42,
+      "periodScores": ["21", "21"],
+      "players": [
+        { "name": "Bhavya Jindal", "roleOrPos": "Rank #1 Seed", "primaryStatLabel": "SMASH", "primaryStatValue": "14", "secondaryStatLabel": "NET WIN", "secondaryStatValue": "9" }
+      ]
+    },
+    "teamB": {
+      "name": "Finals Challenger",
+      "schoolCode": "SOAIF",
+      "score": 32,
+      "periodScores": ["17", "15"],
+      "players": [
+        { "name": "Finalist Seed", "roleOrPos": "Rank #2 Seed", "primaryStatLabel": "SMASH", "primaryStatValue": "9", "secondaryStatLabel": "DROPS", "secondaryStatValue": "7" }
+      ]
+    },
+    "keyHighlights": [
+      "Straight-games 21-17, 21-15 triumph earned 10 Championship Points & Gold Medal.",
+      "Unstoppable jump-smash streak closed Game 2 from 15-15 to 21-15."
+    ],
+    "timeline": [
+      { "id": "bd1", "timeLabel": "Game 2 (20-15)", "teamSide": "A", "teamName": "Bhavya Jindal", "playerName": "Bhavya Jindal", "action": "Cross-court Smash Match Point Winner", "pointsDelta": 1, "runningScore": "21 - 15" },
+      { "id": "bd2", "timeLabel": "Game 1 (18-17)", "teamSide": "A", "teamName": "Bhavya Jindal", "playerName": "Bhavya Jindal", "action": "38-Shot Rally Tight Net Tumbling Drop", "pointsDelta": 1, "runningScore": "19 - 17" }
+    ]
+  },
+  {
+    "id": "fx-futsal-weekend-1",
+    "sportId": "futsal",
+    "title": "Next Weekend Sunday Cage Derby: Management UG vs School of AI",
+    "division": "MEN",
+    "scheduleBucket": "NEXT_WEEKEND",
+    "dateLabel": "Next Weekend • Sunday • 7:00 PM",
+    "venue": "UAi Futsal Cage",
+    "status": "UPCOMING",
+    "isSamplePreview": true,
+    "referee": "Referee D. Lobo",
+    "assistantOfficials": "Timekeeper: R. Sawant",
+    "unitLabel": "GOALS",
+    "teamA": {
+      "name": "SOM-UG Futsal Five",
+      "schoolCode": "SOM-UG",
+      "score": 0,
+      "periodScores": [],
+      "players": [
+        { "name": "Rehan Shaikh", "roleOrPos": "Pivot #10", "primaryStatLabel": "GOALS", "primaryStatValue": "0", "secondaryStatLabel": "AST", "secondaryStatValue": "0" }
+      ]
+    },
+    "teamB": {
+      "name": "SOAIF Cage Phantoms",
+      "schoolCode": "SOAIF",
+      "score": 0,
+      "periodScores": [],
+      "players": [
+        { "name": "Omkar Joshi", "roleOrPos": "Ala #7", "primaryStatLabel": "GOALS", "primaryStatValue": "0", "secondaryStatLabel": "AST", "secondaryStatValue": "0" }
+      ]
+    },
+    "keyHighlights": [
+      "Sunday Night 5v5 Cage Kickoff at 7:00 PM — tap after kickoff for real-time goals & fouls."
+    ],
+    "timeline": []
+  },
+  {
+    "id": "fx-cricket-weekend-1",
+    "sportId": "cricket",
+    "title": "Next Weekend Sunday T10 Open: School of Design vs Management PG",
+    "division": "MEN",
+    "scheduleBucket": "NEXT_WEEKEND",
+    "dateLabel": "Next Weekend • Sunday • 9:00 AM",
+    "venue": "UAi Main Cricket Ground",
+    "status": "UPCOMING",
+    "isSamplePreview": true,
+    "referee": "Umpire S. Joshi",
+    "assistantOfficials": "Scorer: N. Tiwari",
+    "unitLabel": "RUNS",
+    "teamA": {
+      "name": "Design XI",
+      "schoolCode": "SOD",
+      "score": 0,
+      "periodScores": [],
+      "players": [
+        { "name": "Raghav Kapoor", "roleOrPos": "All-Rounder", "primaryStatLabel": "RUNS", "primaryStatValue": "0", "secondaryStatLabel": "WKTS", "secondaryStatValue": "0" }
+      ]
+    },
+    "teamB": {
+      "name": "Management PG Royals",
+      "schoolCode": "SOM-PG",
+      "score": 0,
+      "periodScores": [],
+      "players": [
+        { "name": "Harshit Singh", "roleOrPos": "Captain", "primaryStatLabel": "RUNS", "primaryStatValue": "0", "secondaryStatLabel": "WKTS", "secondaryStatValue": "0" }
+      ]
+    },
+    "keyHighlights": [
+      "Morning T10 fixture scheduled Next Weekend (Sunday 9:00 AM)."
+    ],
+    "timeline": []
+  },
+  {
+    "id": "fx-volleyball-today-1",
+    "sportId": "volleyball",
+    "title": "Floodlit Set Clash: Management PG vs Liberal Arts",
+    "division": "WOMEN",
+    "scheduleBucket": "TODAY_LIVE",
+    "dateLabel": "Today • 7:00 PM (Set 3 Live)",
+    "venue": "UAi Floodlit Volleyball Court",
+    "status": "LIVE",
+    "isSamplePreview": true,
+    "referee": "Referee K. Rao",
+    "assistantOfficials": "Line Judges: M. Desai & A. Gupta",
+    "unitLabel": "PTS (Set 3)",
+    "teamA": {
+      "name": "SOLA Spikers",
+      "schoolCode": "SOLA",
+      "score": 13,
+      "periodScores": ["25", "22", "13"],
+      "players": [
+        { "name": "Janhavi Patil", "roleOrPos": "Outside Hitter", "primaryStatLabel": "KILLS", "primaryStatValue": "11", "secondaryStatLabel": "ACES", "secondaryStatValue": "4" }
+      ]
+    },
+    "teamB": {
+      "name": "SOM-PG Defenders",
+      "schoolCode": "SOM-PG",
+      "score": 10,
+      "periodScores": ["21", "25", "10"],
+      "players": [
+        { "name": "Sneha Nair", "roleOrPos": "Middle Blocker", "primaryStatLabel": "BLOCKS", "primaryStatValue": "6", "secondaryStatLabel": "KILLS", "secondaryStatValue": "8" }
+      ]
+    },
+    "keyHighlights": [
+      "SOLA Spikers lead +3 PTS in the deciding 15-point 3rd Set.",
+      "4 service aces in Set 1 set up the match pace."
+    ],
+    "timeline": [
+      { "id": "vb1", "timeLabel": "Set 3 (12-10)", "teamSide": "A", "teamName": "SOLA", "playerName": "Janhavi Patil", "action": "Back-row Cross-Court Spike Kill", "pointsDelta": 1, "runningScore": "13 - 10" }
+    ]
+  }
+]

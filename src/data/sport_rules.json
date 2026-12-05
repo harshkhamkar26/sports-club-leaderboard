@@ -3,6 +3,12 @@
     "format": "11 Players + 4 Substitutes • 10 Overs League / 12 Overs Final",
     "duration": "Approx. 90 mins per match",
     "venue": "UAi Cricket Ground",
+    "scoringStructure": [
+      { "action": "Boundary Six (Clears rope cleanly)", "points": "6 Runs" },
+      { "action": "Boundary Four (Touches ground inside rope)", "points": "4 Runs" },
+      { "action": "No-Ball / Wide Extra", "points": "1 Run + Free Hit (NB)" },
+      { "action": "League Match Win / Tie", "points": "2 Pts Win / 1 Pt Tie" }
+    ],
     "rules": [
       "Standard ICC limited-overs fielding restrictions apply inside the Powerplay (first 3 overs).",
       "Maximum 2 overs per bowler in a 10-over match (3 overs in a 12-over final).",
@@ -15,6 +21,12 @@
     "format": "8 Players per Squad • 6 Overs per Side",
     "duration": "25–30 mins per match",
     "venue": "UAi Campus Floodlit Turf",
+    "scoringStructure": [
+      { "action": "Back Wall Direct Zone", "points": "6 Runs" },
+      { "action": "Side Net Bounce + Crease Run", "points": "1 / 2 / 4 Runs" },
+      { "action": "Lofted Ball Striking Top Net Direct", "points": "OUT (Caught)" },
+      { "action": "Team / Squad Winner (Sporty)", "points": "10 / 7 / 5 / 3 Pts" }
+    ],
     "rules": [
       "Underarm or controlled single-step overarm bowling as specified per bracket (chucks disallowed).",
       "Direct lofted hit over top net without bouncing inside is declared OUT (except designated 6-zones).",
@@ -27,6 +39,12 @@
     "format": "11 Players (Rolling 5 Substitutes) • Two 25-Min Halves",
     "duration": "55 mins",
     "venue": "UAi Main Football Arena",
+    "scoringStructure": [
+      { "action": "Goal Scored (Regular or Penalty)", "points": "1 Goal" },
+      { "action": "Group Stage Win", "points": "3 League Pts" },
+      { "action": "Group Stage Draw", "points": "1 League Pt" },
+      { "action": "Knockout Tie", "points": "5-Kick Shootout" }
+    ],
     "rules": [
       "FIFA Laws of the Game apply including Offside and Indirect Free Kicks.",
       "Studded turf/grass boots and shin guards are mandatory for every player.",
@@ -38,6 +56,11 @@
     "format": "5 Players (1 GK + 4 Outfield) • Two 15-Min Halves",
     "duration": "35 mins",
     "venue": "UAi Indoor/Cage Futsal Court",
+    "scoringStructure": [
+      { "action": "Field / Counter Goal", "points": "1 Goal" },
+      { "action": "6th Accumulated Half Foul Penalty", "points": "10m Direct Shot" },
+      { "action": "Group Win / Draw", "points": "3 Pts / 1 Pt" }
+    ],
     "rules": [
       "Low-bounce Size-4 Futsal ball used; non-marking flat court shoes are compulsory.",
       "No offside rule; kick-ins replace throw-ins with a strict 4-second restart count.",
@@ -49,6 +72,12 @@
     "format": "5 Players on Court • Four 8-Min Quarters",
     "duration": "45 mins",
     "venue": "UAi Basketball Court",
+    "scoringStructure": [
+      { "action": "Three-Point Field Goal (Outside Arc)", "points": "3 Points" },
+      { "action": "Inside-the-Arc Field Goal / Dunk", "points": "2 Points" },
+      { "action": "Free Throw Conversion", "points": "1 Point" },
+      { "action": "Tied Full-Time Overtime", "points": "3-Min OT Period" }
+    ],
     "rules": [
       "FIBA 24-second shot clock and 8-second backcourt advancement rule enforced.",
       "5 personal fouls disqualify a player for the remainder of the match.",
@@ -60,6 +89,11 @@
     "format": "6 Players per Side • Best of 3 Rally Sets (25-25-15)",
     "duration": "40–50 mins",
     "venue": "UAi Floodlit Volleyball Court",
+    "scoringStructure": [
+      { "action": "Every Rally Won (Kill, Ace, Block, Error)", "points": "1 Point" },
+      { "action": "Set 1 & Set 2 Target", "points": "25 Points (Lead by 2)" },
+      { "action": "Deciding 3rd Set Target", "points": "15 Points (Lead by 2)" }
+    ],
     "rules": [
       "FIVB rally-point scoring: first two sets to 25 points (win by 2), deciding 3rd set to 15.",
       "Teams may make up to 3 touches before returning the ball; a block touch does not count as one of the 3.",
@@ -71,6 +105,11 @@
     "format": "7 Players + 5 Substitutes • Best of 3 Sets (25-25-15)",
     "duration": "35–45 mins",
     "venue": "UAi Activity Courts",
+    "scoringStructure": [
+      { "action": "Unreturned Clean Two-Hand Throw", "points": "1 Point" },
+      { "action": "Set 1 & Set 2 Target", "points": "25 Points" },
+      { "action": "Deciding 3rd Set Target", "points": "15 Points" }
+    ],
     "rules": [
       "The ball must be caught cleanly with BOTH hands simultaneously and released within 3 seconds from above shoulder level.",
       "Single-hand catches, body juggling, or double-touches during release are fouls.",
@@ -82,6 +121,11 @@
     "format": "Singles & Doubles • Best of 3 Games to 21 Points (Pool Stages 15 pts)",
     "duration": "25–40 mins per tie",
     "venue": "UAi Indoor Sports Complex",
+    "scoringStructure": [
+      { "action": "Rally Won (Smash, Drop, Net Kill)", "points": "1 Point" },
+      { "action": "Game Target", "points": "21 Points (Cap 30)" },
+      { "action": "Sporty Points (Per Bracket)", "points": "10 / 7 / 5 / 3 / 1 Pts" }
+    ],
     "rules": [
       "BWF rally-point scoring: every rally awards a point; win by 2 points (cap at 30).",
       "Serves must be diagonal below waist height; receiver must remain stationary until shuttle is struck.",
@@ -93,6 +137,11 @@
     "format": "Individual Swiss / Knockout • Rapid 15+10 Time Control",
     "duration": "30–40 mins per round",
     "venue": "UAi Strategy & Activity Lounge",
+    "scoringStructure": [
+      { "action": "Checkmate / Resignation / Flag Win", "points": "1.0 Point" },
+      { "action": "Stalemate / Repetition Draw", "points": "0.5 Point" },
+      { "action": "Tiebreak Order", "points": "Buchholz Cut-1" }
+    ],
     "rules": [
       "FIDE Touch-Move and Touch-Capture rules strictly enforced across all boards.",
       "Illegal moves incur a 2-minute bonus to the opponent (second illegal move loses the game).",
@@ -104,6 +153,11 @@
     "format": "Singles & Doubles • Best of 5 Games to 11 Points",
     "duration": "20–30 mins",
     "venue": "UAi Student Activity Center",
+    "scoringStructure": [
+      { "action": "Each Rally Point (Winner / Net Miss)", "points": "1 Point" },
+      { "action": "Set Target", "points": "11 Points (Lead by 2)" },
+      { "action": "Serve Rotation", "points": "Every 2 Points" }
+    ],
     "rules": [
       "ITTF rules: each player serves 2 points alternately (1 each from 10–10 Deuce).",
       "The service toss must rise vertically at least 16cm cleanly from an open palm behind the end line.",
@@ -115,6 +169,11 @@
     "format": "8-Ball Pool Individual Knockout • Race to 2 / Final Race to 3 Racks",
     "duration": "20–35 mins",
     "venue": "UAi Cue Lounge",
+    "scoringStructure": [
+      { "action": "Legal 8-Ball Pocketed (Group Cleared)", "points": "1 Rack Won" },
+      { "action": "Knockout Race Target", "points": "Best of 3 / 5 Racks" },
+      { "action": "Foul Penalty", "points": "Ball-in-Hand" }
+    ],
     "rules": [
       "WPA 8-Ball standard: players claim Solids (1–7) or Stripes (9–15) after the first legal potted ball.",
       "All 8-ball shots must be called clearly; potting the 8-ball early or scratching on the 8-ball loses the rack.",
@@ -125,6 +184,11 @@
     "format": "Singles & Doubles • Best of 3 Boards (25 Points or 8 Boards Max)",
     "duration": "20–30 mins",
     "venue": "UAi Student Activity Center",
+    "scoringStructure": [
+      { "action": "Each Opponent Coin Remaining on Board", "points": "1 Point" },
+      { "action": "Red Queen Pocketed & Covered", "points": "3 Bonus Points" },
+      { "action": "Board Target", "points": "25 Points" }
+    ],
     "rules": [
       "Queen (Red) must be pocketed and immediately covered by a player's own coin on the same or next stroke.",
       "Striker must touch both baselines cleanly and cannot cross the thumb-line fouls.",
@@ -135,6 +199,10 @@
     "format": "8 Pullers per Team • Best of 3 Pulls (Combined Weight Category Cap)",
     "duration": "15 mins per tie",
     "venue": "UAi Central Arena Lawn",
+    "scoringStructure": [
+      { "action": "Opponent 4m Tape Crosses Center Line", "points": "1 Pull Won" },
+      { "action": "Match Target", "points": "Best of 3 Pulls" }
+    ],
     "rules": [
       "Teams win a pull when the opponent's 4m marker crosses the center line.",
       "Sitting on the ground or locking the rope around arms/body is an instant foul.",
@@ -145,6 +213,10 @@
     "format": "Track & Field Finals • Heats -> Top 8 Track Final",
     "duration": "Full Track Meet Day",
     "venue": "UAi Athletic Track",
+    "scoringStructure": [
+      { "action": "Final Finish 1st / 2nd / 3rd / 4th", "points": "10 / 7 / 5 / 3 Pts" },
+      { "action": "Official Heat Completion", "points": "1 Participation Pt" }
+    ],
     "rules": [
       "World Athletics false-start rule applies in 100m/200m sprints.",
       "Athletes must stay inside their assigned lane throughout curved sprints and relay baton exchange zones.",
@@ -155,6 +227,10 @@
     "format": "7 Players on Mat • Two 15-Min Halves",
     "duration": "35 mins",
     "venue": "UAi Pro Mat Arena",
+    "scoringStructure": [
+      { "action": "Each Defender Tagged / Out + Bonus Line", "points": "1 Raid Point" },
+      { "action": "Super Tackle (<= 3 Defenders) / All-Out", "points": "+2 Bonus Points" }
+    ],
     "rules": [
       "Raider must continuously chant 'Kabaddi' in one breath across the baulk line.",
       "Bonus line becomes active when 6 or more defenders are present on the mat.",
@@ -165,6 +241,10 @@
     "format": "9 Active Chasers + 3 Substitutes • 2 Innings (7 Mins Each Turn)",
     "duration": "35 mins",
     "venue": "UAi Outdoor Court",
+    "scoringStructure": [
+      { "action": "Defender Tagged Out Cleanly", "points": "2 Chaser Points" },
+      { "action": "Unbroken 2-Min Survival (Defender Dream Run)", "points": "2 Bonus Points" }
+    ],
     "rules": [
       "Seated chasers must face alternate directions; active chaser must say 'Kho' cleanly behind a teammate.",
       "Runners enter in batches of 3 and avoid getting tapped until the 7-minute timer expires."

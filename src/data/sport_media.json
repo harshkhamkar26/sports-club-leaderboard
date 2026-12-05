@@ -1,38 +1,261 @@
 [
   {
-    "id": "vid-badminton-highlights-1",
-    "sportId": "badminton",
+    "id": "vid-cricket-hl",
+    "sportId": "cricket",
     "kind": "HIGHLIGHT",
-    "title": "Shuttle Showdown Championship Rally Highlights",
-    "studentName": "Bhavya Jindal & Janhavi Patil",
-    "studentId": "UAI02BI12536",
-    "videoUrl": "",
-    "poster": "/images/sports/badminton.jpg",
-    "duration": "02:14",
-    "caption": "Championship finals rally compilation from the UAi Indoor Arena — ready for direct video upload or YouTube link."
+    "title": "Championship Cricket: Match-Turning Fielding & Boundary Highlights",
+    "studentName": "UAi Campus XI Spotlight",
+    "videoUrl": "https://www.youtube.com/watch?v=nHFWwCsskwk",
+    "poster": "/images/sports/cricket.jpg",
+    "matchScoreSummary": "142/4 (10 Ov) vs 136/7 (10 Ov)",
+    "winnerMargin": "Won by 6 Runs",
+    "keyPoints": [
+      "Decisive boundary-rope relay catch in the 9th over halted a 42-run chase partnership.",
+      "Final over yorkers defended 11 runs cleanly for a 6-run victory."
+    ],
+    "caption": "Powerplay momentum shifts, boundary saves, and death-over execution."
   },
   {
-    "id": "vid-box-cricket-highlights-1",
+    "id": "vid-box-cricket-hl",
     "sportId": "box-cricket",
     "kind": "HIGHLIGHT",
-    "title": "Carnival Floodlit Box Cricket — Last-Over Finish",
-    "studentName": "Shivam Suman Gupta (SOM-UG)",
+    "title": "Carnival Floodlit Box Cricket: Last-Over Finish",
+    "studentName": "Shivam Suman Gupta's Squad (SOM-UG)",
     "studentId": "UAI01BI12485",
-    "videoUrl": "",
+    "videoUrl": "https://www.youtube.com/watch?v=T6QPdK49Kbs",
     "poster": "/images/sports/box-cricket.jpg",
-    "duration": "01:48",
-    "caption": "Final-over thriller on the floodlit UAi Box Cricket turf during Sports Carnival."
+    "matchScoreSummary": "SOM-UG 64/2 vs SOAIF 58/4 (6 Ov)",
+    "winnerMargin": "Won by 6 Runs",
+    "keyPoints": [
+      "Unbroken 28-run opening blitz in Overs 1–2 gave Management (UG) early command.",
+      "Controlled final over conceded just 4 runs under stadium lights."
+    ],
+    "caption": "High-speed enclosed turf box cricket finals under floodlights."
   },
   {
-    "id": "vid-pool-highlights-1",
+    "id": "vid-football-hl",
+    "sportId": "football",
+    "kind": "HIGHLIGHT",
+    "title": "Varsity Football Showcase: Counter-Attack Goals & Free Kicks",
+    "studentName": "UAi Varsity Football Pool",
+    "videoUrl": "https://www.youtube.com/watch?v=uJUN2WCrxuU",
+    "poster": "/images/sports/football.jpg",
+    "matchScoreSummary": "SOM-UG United 3 - 2 SOAIF Rovers",
+    "winnerMargin": "Won by +1 Goal",
+    "keyPoints": [
+      "Breakaway wing assist in the 41st minute sealed the 3-2 comeback victory.",
+      "Goalkeeper double-save in stoppage time preserved the 1-goal cushion."
+    ],
+    "caption": "Clinical finishing, set-piece precision, and midfield pressing highlights."
+  },
+  {
+    "id": "vid-futsal-hl",
+    "sportId": "futsal",
+    "kind": "HIGHLIGHT",
+    "title": "5v5 Futsal Cage Highlights: Quick Transitions & Curled Strikes",
+    "studentName": "UAi Futsal Fast-Break Bracket",
+    "videoUrl": "https://www.youtube.com/watch?v=NWg6rLul2C0",
+    "poster": "/images/sports/futsal.jpg",
+    "matchScoreSummary": "SOM-PG Chargers 6 - 4 SOLA Panthers",
+    "winnerMargin": "Won by +2 Goals",
+    "keyPoints": [
+      "One-touch wall combination unlocked back-to-back goals within 90 seconds.",
+      "Clean 10m sixth-foul penalty conversion iced the 2-goal win."
+    ],
+    "caption": "Tight-space footwork and rapid cage futsal goals."
+  },
+  {
+    "id": "vid-basketball-hl",
+    "sportId": "basketball",
+    "kind": "HIGHLIGHT",
+    "title": "Full-Court Basketball Highlights: Clutch Threes & Fast-Break Dunks",
+    "studentName": "UAi Hoops League",
+    "videoUrl": "https://www.youtube.com/watch?v=Uw5_fRgg_wo",
+    "poster": "/images/sports/basketball.jpg",
+    "matchScoreSummary": "SOM-UG Kings 68 - 61 SOAIF Mavericks",
+    "winnerMargin": "Won by +7 PTS",
+    "keyPoints": [
+      "Back-to-back corner 3-pointers in Q4 sparked a decisive 10-2 run.",
+      "Full-court press steals generated 14 fast-break transition points."
+    ],
+    "caption": "Quarter-by-quarter momentum swings and rim protection highlights."
+  },
+  {
+    "id": "vid-volleyball-hl",
+    "sportId": "volleyball",
+    "kind": "HIGHLIGHT",
+    "title": "Floodlit Volleyball Rally & Back-Row Spike Highlights",
+    "studentName": "UAi Court Spikers",
+    "videoUrl": "https://www.youtube.com/watch?v=uWZ-qXa3v0M",
+    "poster": "/images/sports/volleyball.jpg",
+    "matchScoreSummary": "25-21, 22-25, 15-11 (2-1 Sets)",
+    "winnerMargin": "Won 2-1 in Decider",
+    "keyPoints": [
+      "Triple-block wall at 12-11 in Set 3 flipped momentum permanently.",
+      "5 consecutive jump-float aces closed out the opening set 25-21."
+    ],
+    "caption": "Explosive net spikes, pancake digs, and deciding-set composure."
+  },
+  {
+    "id": "vid-throwball-hl",
+    "sportId": "throwball",
+    "kind": "HIGHLIGHT",
+    "title": "Collegiate Throwball Championship Rally Highlights",
+    "studentName": "UAi Women & Mixed Throwball Squads",
+    "videoUrl": "https://www.youtube.com/watch?v=8U04Un6lJak",
+    "poster": "/images/sports/throwball.jpg",
+    "matchScoreSummary": "25-19, 25-22 (2-0 Sets)",
+    "winnerMargin": "Won 2-0 Straight Sets",
+    "keyPoints": [
+      "Clean two-hand overhead catches zeroed out unforced release errors in Set 2.",
+      "Deep back-corner drops forced 8 straight service breaks."
+    ],
+    "caption": "Fast-release court coordination and tactical sideline placements."
+  },
+  {
+    "id": "vid-badminton-hl",
+    "sportId": "badminton",
+    "kind": "HIGHLIGHT",
+    "title": "Shuttle Showdown Badminton: Explosive Net Kills & Deception",
+    "studentName": "Bhavya Jindal & Janhavi Patil",
+    "studentId": "UAI02BI12536",
+    "videoUrl": "https://www.youtube.com/watch?v=IGSlXWlYq_k",
+    "poster": "/images/sports/badminton.jpg",
+    "matchScoreSummary": "21-17, 21-15 (Singles Final)",
+    "winnerMargin": "Won by 2-0 (+10 Point Net)",
+    "keyPoints": [
+      "38-shot marathon rally at 16-16 in Game 1 shifted momentum cleanly.",
+      "Cross-court sliced drop shots secured 6 consecutive match points."
+    ],
+    "caption": "Official Shuttle Showdown & Carnival championship rally reel."
+  },
+  {
+    "id": "vid-chess-hl",
+    "sportId": "chess",
+    "kind": "HIGHLIGHT",
+    "title": "Rapid Chess Championship: Tactical Sacrifices & Endgame Precision",
+    "studentName": "UAi Board Strategy Club",
+    "videoUrl": "https://www.youtube.com/watch?v=a7Q2inZBp2M",
+    "poster": "/images/sports/chess.jpg",
+    "matchScoreSummary": "1.0 - 0.0 (34 Moves, Rook Endgame)",
+    "winnerMargin": "Checkmate with 14s on Clock",
+    "keyPoints": [
+      "Exchange sacrifice on f7 shattered kingside pawn structure on Move 21.",
+      "Accurate opposition king march converted passed pawn in time scramble."
+    ],
+    "caption": "Rapid Swiss knockout brilliance under 15+10 clock pressure."
+  },
+  {
+    "id": "vid-table-tennis-hl",
+    "sportId": "table-tennis",
+    "kind": "HIGHLIGHT",
+    "title": "Table Tennis Top 10 Rallies: Counter-Loops & Lob Recoveries",
+    "studentName": "UAi Activity Center Paddlers",
+    "videoUrl": "https://www.youtube.com/watch?v=QXaHggoEExM",
+    "poster": "/images/sports/table-tennis.svg",
+    "matchScoreSummary": "11-8, 9-11, 11-7, 11-9 (3-1 Sets)",
+    "winnerMargin": "Won 3-1 Sets",
+    "keyPoints": [
+      "Backhand-to-backhand counter-topspin duel at 9-9 in Set 4 decided the final.",
+      "Reverse pendulum serves earned 7 outright third-ball winners."
+    ],
+    "caption": "Lightning-fast table tennis spin battles in 11-point sets."
+  },
+  {
+    "id": "vid-pool-hl",
     "sportId": "pool-billiards",
-    "kind": "STUDENT_REEL",
-    "title": "8-Ball Pool Clean Table Clearance Reel",
+    "kind": "HIGHLIGHT",
+    "title": "8-Ball Pool Trick Shots & Clutch Black-Ball Clearances",
     "studentName": "Shivam Suman Gupta & Ananya Tiwari",
     "studentId": "UAI01BI12485",
-    "videoUrl": "",
+    "videoUrl": "https://www.youtube.com/watch?v=27c9le5ZONA",
     "poster": "/images/sports/pool-billiards.svg",
-    "duration": "01:12",
-    "caption": "Precision cue angles and black-ball finishes in Carnival 8-Ball Pool."
+    "matchScoreSummary": "3 - 1 Racks (Finals)",
+    "winnerMargin": "Won by 2 Racks",
+    "keyPoints": [
+      "Break-and-run 7-ball table clearance in Rack 2 locked the early lead.",
+      "Clean bank-shot 8-ball finish under pressure sealed the gold."
+    ],
+    "caption": "8-Ball precision cue angles, safety play, and black-ball finishes."
+  },
+  {
+    "id": "vid-carrom-hl",
+    "sportId": "carrom",
+    "kind": "HIGHLIGHT",
+    "title": "Pro Carrom Championship: Queen & Cover Double Pockets",
+    "studentName": "UAi Cue & Strike Lounge",
+    "videoUrl": "https://www.youtube.com/watch?v=Gi2ook8CUL8",
+    "poster": "/images/sports/carrom.svg",
+    "matchScoreSummary": "25 - 14 Points (2-0 Boards)",
+    "winnerMargin": "Won by +11 Points",
+    "keyPoints": [
+      "Single-turn Board-1 Slam (Queen + 7 coins) scored 10 instant points.",
+      "Clean rebound back-cut unlocked clustered baseline blockers."
+    ],
+    "caption": "Sharp striker thumb shots, queen covers, and slam finishes."
+  },
+  {
+    "id": "vid-tug-of-war-hl",
+    "sportId": "tug-of-war",
+    "kind": "HIGHLIGHT",
+    "title": "Collegiate Tug of War Finals: Anchor Stance & Synchronized Pull",
+    "studentName": "UAi Heavyweight & Mixed Pullers",
+    "videoUrl": "https://www.youtube.com/watch?v=chQf5SrKhcU",
+    "poster": "/images/sports/tug-of-war.jpg",
+    "matchScoreSummary": "2 - 0 Straight Pulls",
+    "winnerMargin": "Won 2-0 Pulls",
+    "keyPoints": [
+      "Low 45-degree lean-back defense absorbed the initial surge cleanly.",
+      "Cadence count heave pulled the 4m marker across center in 18 seconds."
+    ],
+    "caption": "Synchronized 8-puller teamwork, anchor balance, and grip power."
+  },
+  {
+    "id": "vid-athletics-hl",
+    "sportId": "athletics",
+    "kind": "HIGHLIGHT",
+    "title": "100m Championship Sprint Final: Explosive Blocks & Top-End Speed",
+    "studentName": "UAi Track & Field Meet",
+    "videoUrl": "https://www.youtube.com/watch?v=jAsBUYvvc_E",
+    "poster": "/images/sports/athletics.jpg",
+    "matchScoreSummary": "10.92s Gold vs 11.08s Silver",
+    "winnerMargin": "Won by 0.16s",
+    "keyPoints": [
+      "Reaction time of 0.138s out of blocks established a 1m lead by 40m.",
+      "Clean dip at the tape edge held off Lane 5's late surge."
+    ],
+    "caption": "Photo-finish track sprint starts, baton handoffs, and podium speed."
+  },
+  {
+    "id": "vid-kabaddi-hl",
+    "sportId": "kabaddi",
+    "kind": "HIGHLIGHT",
+    "title": "Pro Mat Kabaddi Highlights: Super Raids & Ankle Hold Tackles",
+    "studentName": "UAi Mat Raiders",
+    "videoUrl": "https://www.youtube.com/watch?v=unSqrzvY1bU",
+    "poster": "/images/sports/kabaddi.svg",
+    "matchScoreSummary": "36 - 31 (All-Out Bonus Swing)",
+    "winnerMargin": "Won by +5 Raid Points",
+    "keyPoints": [
+      "4-point Super Raid during a Do-or-Die buzzer overturned a 3-point deficit.",
+      "Corner chain-tackle forced decisive All-Out in minute 27."
+    ],
+    "caption": "Do-or-Die raids, dubki escapes, and thigh-hold defense."
+  },
+  {
+    "id": "vid-kho-kho-hl",
+    "sportId": "kho-kho",
+    "kind": "HIGHLIGHT",
+    "title": "Ultimate Kho-Kho Championship: Sky Dives & Pole Turns",
+    "studentName": "UAi Speed & Evasion Squads",
+    "videoUrl": "https://www.youtube.com/watch?v=toLBJc0Dq3I",
+    "poster": "/images/sports/kho-kho.svg",
+    "matchScoreSummary": "42 - 36 (2 Innings)",
+    "winnerMargin": "Won by +6 Chaser Points",
+    "keyPoints": [
+      "Sky-dive tag in the closing 8 seconds denied a 2-minute defender batch.",
+      "Rapid pole-turn chains caught two zig-zag runners under 40 seconds."
+    ],
+    "caption": "High-agility Kho chains, pole dives, and defensive zigzag escapes."
   }
 ]

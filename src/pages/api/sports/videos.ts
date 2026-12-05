@@ -2,6 +2,7 @@ import type { NextApiRequest, NextApiResponse } from 'next';
 import fs from 'fs';
 import path from 'path';
 import defaultMedia from '@/data/sport_media.json';
+import { requireAdmin, safeAuditLog } from '@/lib/auth';
 
 export interface SportMediaItem {
   id: string;
@@ -14,6 +15,9 @@ export interface SportMediaItem {
   poster?: string;
   duration?: string;
   caption?: string;
+  keyPoints?: string[];
+  matchScoreSummary?: string;
+  winnerMargin?: string;
   createdAt?: string;
 }
 
@@ -48,6 +52,9 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   }
 
   if (req.method === 'POST') {
+    const admin = await requireAdmin(req, res);
+    if (!admin) return;
+
     try {
       const {
         sportId,
@@ -60,6 +67,9 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
         fileExt,
         caption,
         duration,
+        keyPoints,
+        matchScoreSummary,
+        winnerMargin,
       } = req.body as {
         sportId: string;
         kind?: 'HIGHLIGHT' | 'STUDENT_REEL';
@@ -71,6 +81,9 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
         fileExt?: string;
         caption?: string;
         duration?: string;
+        keyPoints?: string[];
+        matchScoreSummary?: string;
+        winnerMargin?: string;
       };
 
       if (!sportId || !title?.trim()) {
@@ -109,9 +122,12 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
         studentName: String(studentName || 'UAi Sports Athlete').trim(),
         studentId: studentId ? String(studentId).trim() : undefined,
         videoUrl: resolvedUrl,
-        poster: `/images/sports/${sportId.toLowerCase()}.png`,
+        poster: `/images/sports/${sportId.toLowerCase()}.jpg`,
         duration: duration || 'Clip',
-        caption: caption ? String(caption).trim() : 'Uploaded campus sports clip',
+        caption: caption ? String(caption).trim() : 'Official campus sports highlight clip',
+        keyPoints: Array.isArray(keyPoints) ? keyPoints : [],
+        matchScoreSummary: matchScoreSummary || undefined,
+        winnerMargin: winnerMargin || undefined,
         createdAt: new Date().toISOString(),
       };
 
@@ -123,6 +139,14 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       } catch {
         persistedOnServer = false;
       }
+
+      await safeAuditLog({
+        adminId: admin.id,
+        action: 'UPLOAD_SPORT_VIDEO',
+        entityType: 'SportMedia',
+        entityId: id,
+        details: { sportId, title: item.title, kind: item.kind },
+      });
 
       return res.status(201).json({ data: item, persistedOnServer });
     } catch (error) {

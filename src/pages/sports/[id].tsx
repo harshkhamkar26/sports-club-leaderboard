@@ -1,8 +1,9 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
 import Layout from '@/components/Layout';
 import CinematicBackground from '@/components/cinema/CinematicBackground';
+import MatchCenterPanel from '@/components/sports/MatchCenterPanel';
 import {
   getSportDetailSummary,
   SportDetailSummary,
@@ -11,13 +12,14 @@ import {
 } from '@/lib/tournamentEngine';
 import { readSportsCatalogLive, readEventRecordsLive } from '@/lib/dataStore';
 import sportRulesMap from '@/data/sport_rules.json';
-import type { SportMediaItem } from '@/pages/api/sports/videos';
-import { readSportMediaLive } from '@/pages/api/sports/videos';
+import { readSportMediaLive, type SportMediaItem } from '@/pages/api/sports/videos';
+import { readSportFixturesLive, type SportMatchFixture } from '@/pages/api/sports/fixtures';
 
 interface RuleSpec {
   format: string;
   duration: string;
   venue: string;
+  scoringStructure?: { action: string; points: string }[];
   rules: string[];
 }
 
@@ -35,10 +37,76 @@ export async function getServerSideProps(context: any) {
     (m) => m.sportId.toLowerCase() === detail.sport.id.toLowerCase()
   );
 
+  const fixtures = readSportFixturesLive().filter(
+    (f) => f.sportId.toLowerCase() === detail.sport.id.toLowerCase()
+  );
+
+  // Build fallback upcoming weekend fixture for sports awaiting live fixtures so the Match Center stays interactive
+  const resolvedFixtures: SportMatchFixture[] =
+    fixtures.length > 0
+      ? fixtures
+      : [
+          {
+            id: `fx-${detail.sport.id}-weekend-preview`,
+            sportId: detail.sport.id,
+            title: `Next Weekend Inter-School Fixture: Management (UG) vs School of AI`,
+            division: 'MEN',
+            scheduleBucket: 'NEXT_WEEKEND',
+            dateLabel: 'Next Weekend • Sunday • 5:00 PM',
+            venue: (sportRulesMap as Record<string, RuleSpec>)[detail.sport.id]?.venue || 'UAi Sports Complex',
+            status: 'UPCOMING',
+            isSamplePreview: true,
+            referee: 'UAi Official Sports Committee Panel',
+            assistantOfficials: 'Certified Scorer & Table Judge',
+            unitLabel: 'PTS',
+            teamA: {
+              name: `Management (UG) ${detail.sport.name}`,
+              schoolCode: 'SOM-UG',
+              score: 0,
+              periodScores: [],
+              players: [
+                {
+                  name: detail.menLeader?.name || 'Squad Captain (TBA)',
+                  roleOrPos: 'Captain',
+                  primaryStatLabel: 'PTS',
+                  primaryStatValue: String(detail.menLeader?.sportPoints ?? 0),
+                  secondaryStatLabel: 'EVENTS',
+                  secondaryStatValue: String(detail.menLeader?.eventsPlayed ?? 0),
+                },
+              ],
+            },
+            teamB: {
+              name: `AI & Tech ${detail.sport.name}`,
+              schoolCode: 'SOAIF',
+              score: 0,
+              periodScores: [],
+              players: [
+                {
+                  name: 'Challenger Seed (TBA)',
+                  roleOrPos: 'Lead Athlete',
+                  primaryStatLabel: 'PTS',
+                  primaryStatValue: '0',
+                  secondaryStatLabel: 'EVENTS',
+                  secondaryStatValue: '0',
+                },
+              ],
+            },
+            keyHighlights: [
+              `Upcoming Sunday ${detail.sport.name} fixture — live scores, scorer timeline, and official box-score update automatically at start time.`,
+            ],
+            timeline: [],
+          },
+        ];
+
   const rules: RuleSpec = (sportRulesMap as Record<string, RuleSpec>)[detail.sport.id] || {
     format: detail.sport.isTeamSport ? 'Inter-School Team Bracket' : 'Individual Knockout / Heats',
     duration: 'Scheduled per fixture',
     venue: 'UAi University Sports Complex',
+    scoringStructure: [
+      { action: '1st Place (Gold Medal)', points: `${SCORING_CONFIG.first.points} Pts` },
+      { action: '2nd Place (Silver Medal)', points: `${SCORING_CONFIG.second.points} Pts` },
+      { action: '3rd Place (Bronze Medal)', points: `${SCORING_CONFIG.third.points} Pts` },
+    ],
     rules: [
       'Men’s and Women’s divisions compete in strictly separated brackets.',
       `Scoring scale applies per sub-event: 1st = ${SCORING_CONFIG.first.points} pts, 2nd = ${SCORING_CONFIG.second.points} pts, 3rd = ${SCORING_CONFIG.third.points} pts, 4th = ${SCORING_CONFIG.fourth.points} pts, Participation = ${SCORING_CONFIG.participation.points} pt.`,
@@ -50,6 +118,7 @@ export async function getServerSideProps(context: any) {
     props: {
       detail: JSON.parse(JSON.stringify(detail)),
       initialMedia: JSON.parse(JSON.stringify(allMedia)),
+      fixtures: JSON.parse(JSON.stringify(resolvedFixtures)),
       rulesSpec: JSON.parse(JSON.stringify(rules)),
     },
   };
@@ -84,10 +153,12 @@ function getEmbedUrl(rawUrl: string): string | null {
 export default function SportDetailPage({
   detail,
   initialMedia,
+  fixtures,
   rulesSpec,
 }: {
   detail: SportDetailSummary;
   initialMedia: SportMediaItem[];
+  fixtures: SportMatchFixture[];
   rulesSpec: RuleSpec;
 }) {
   const {
@@ -105,117 +176,15 @@ export default function SportDetailPage({
 
   const heroImage = sport.image || `/images/sports/${sport.slug}.jpg`;
 
-  // Interactive Tabs
+  // Interactive Tabs (Student Breakdown)
   const [divisionTab, setDivisionTab] = useState<'MEN' | 'WOMEN' | 'EVENTS' | 'SCHOOLS'>(
     menStudents.length >= womenStudents.length ? 'MEN' : 'WOMEN'
   );
   const [studentSearch, setStudentSearch] = useState('');
   const [onlyWinners, setOnlyWinners] = useState(false);
 
-  // Videos & Upload State
-  const [mediaList, setMediaList] = useState<SportMediaItem[]>(initialMedia);
+  // Videos Tab (Public Read-Only: Highlights vs Student Gameplay Videos)
   const [videoTab, setVideoTab] = useState<'HIGHLIGHT' | 'STUDENT_REEL'>('HIGHLIGHT');
-  const [showUploadModal, setShowUploadModal] = useState(false);
-  const [uploadKind, setUploadKind] = useState<'HIGHLIGHT' | 'STUDENT_REEL'>('HIGHLIGHT');
-  const [uploadTitle, setUploadTitle] = useState('');
-  const [uploadStudentName, setUploadStudentName] = useState('');
-  const [uploadStudentId, setUploadStudentId] = useState('');
-  const [uploadUrl, setUploadUrl] = useState('');
-  const [uploadCaption, setUploadCaption] = useState('');
-  const [uploadFileBase64, setUploadFileBase64] = useState('');
-  const [uploadFileExt, setUploadFileExt] = useState('mp4');
-  const [uploadFileName, setUploadFileName] = useState('');
-  const [uploading, setUploading] = useState(false);
-  const [uploadMessage, setUploadMessage] = useState('');
-
-  const storageKey = `uai_sport_videos_${sport.id}`;
-
-  useEffect(() => {
-    try {
-      const raw = localStorage.getItem(storageKey);
-      if (raw) {
-        const localItems = JSON.parse(raw) as SportMediaItem[];
-        const serverIds = new Set(initialMedia.map((m) => m.id));
-        const merged = [...localItems.filter((li) => !serverIds.has(li.id)), ...initialMedia];
-        setMediaList(merged);
-      }
-    } catch {
-      // ignore storage failure
-    }
-  }, [sport.id, initialMedia, storageKey]);
-
-  const handleVideoFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    if (file.size > 9 * 1024 * 1024) {
-      alert('Please choose a video clip under 9 MB or paste a YouTube / Google Drive link.');
-      return;
-    }
-    setUploadFileName(file.name);
-    const ext = file.name.split('.').pop()?.toLowerCase() || 'mp4';
-    setUploadFileExt(ext);
-    const reader = new FileReader();
-    reader.onload = () => {
-      if (typeof reader.result === 'string') {
-        setUploadFileBase64(reader.result);
-      }
-    };
-    reader.readAsDataURL(file);
-  };
-
-  const handleUploadSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setUploading(true);
-    setUploadMessage('');
-    try {
-      const res = await fetch('/api/sports/videos', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          sportId: sport.id,
-          kind: uploadKind,
-          title: uploadTitle,
-          studentName: uploadStudentName || 'UAi Sports Athlete',
-          studentId: uploadStudentId,
-          videoUrl: uploadUrl,
-          fileBase64: uploadFileBase64 || undefined,
-          fileExt: uploadFileExt,
-          caption: uploadCaption,
-        }),
-      });
-      const payload = await res.json();
-      if (!res.ok) {
-        alert(payload.error || 'Could not upload video.');
-      } else {
-        const created = payload.data as SportMediaItem;
-        const nextList = [created, ...mediaList];
-        setMediaList(nextList);
-        if (!payload.persistedOnServer) {
-          try {
-            const existingRaw = localStorage.getItem(storageKey);
-            const prev = existingRaw ? (JSON.parse(existingRaw) as SportMediaItem[]) : [];
-            localStorage.setItem(storageKey, JSON.stringify([created, ...prev].slice(0, 12)));
-          } catch {
-            // ignore quota limits on huge base64
-          }
-        }
-        setVideoTab(uploadKind);
-        setShowUploadModal(false);
-        setUploadTitle('');
-        setUploadStudentName('');
-        setUploadStudentId('');
-        setUploadUrl('');
-        setUploadCaption('');
-        setUploadFileBase64('');
-        setUploadFileName('');
-        setUploadMessage(`Added "${created.title}" to ${sport.name} media gallery.`);
-      }
-    } catch {
-      alert('Network error uploading highlight clip.');
-    } finally {
-      setUploading(false);
-    }
-  };
 
   const visibleStudents = useMemo(() => {
     const base: SportStudentRow[] = divisionTab === 'WOMEN' ? womenStudents : menStudents;
@@ -234,19 +203,24 @@ export default function SportDetailPage({
     });
   }, [divisionTab, menStudents, womenStudents, studentSearch, onlyWinners]);
 
-  const highlightClips = mediaList.filter((m) => m.kind === 'HIGHLIGHT');
-  const studentClips = mediaList.filter((m) => m.kind === 'STUDENT_REEL');
-  const shownClips = videoTab === 'HIGHLIGHT' ? highlightClips : studentClips;
+  const highlightClips = initialMedia.filter((m) => m.kind === 'HIGHLIGHT');
+  const studentClips = initialMedia.filter((m) => m.kind === 'STUDENT_REEL');
+  const shownClips =
+    videoTab === 'HIGHLIGHT'
+      ? highlightClips.length > 0
+        ? highlightClips
+        : initialMedia
+      : studentClips;
 
   const totalAthletes = menStudents.length + womenStudents.length;
   const totalMedals = menMedals.total + womenMedals.total;
 
   return (
-    <Layout title={`${sport.name} — Highlights, Rules & Champions | UAi Sports Club`}>
+    <Layout title={`${sport.name} — Highlights, Scores, Rules & Champions | UAi Sports Club`}>
       <Head>
         <meta
           name="description"
-          content={`${sport.name} at Universal AI University (UAi): match highlights, student gameplay reels, official rules, and Men's & Women's sport champions.`}
+          content={`${sport.name} at Universal AI University (UAi): match highlights, live fixtures, point structure, rules, and Men's & Women's champions.`}
         />
       </Head>
 
@@ -298,8 +272,8 @@ export default function SportDetailPage({
 
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 shrink-0">
                 {[
-                  { label: 'Events', val: menEvents.length + womenEvents.length },
-                  { label: 'Athletes', val: totalAthletes },
+                  { label: 'Official Events', val: menEvents.length + womenEvents.length },
+                  { label: 'Verified Players', val: totalAthletes },
                   { label: 'Men / Women', val: `${menStudents.length} / ${womenStudents.length}` },
                   { label: 'Medals', val: totalMedals },
                 ].map((stat) => (
@@ -315,22 +289,24 @@ export default function SportDetailPage({
             </div>
           </section>
 
-          {/* 2. KING & QUEEN ("बादशाह / CHAMPION OF THIS SPORT") SPOTLIGHT */}
+          {/* 2. KING & QUEEN SPOTLIGHT (Strictly Verified Data Only) */}
           <section className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {[
               {
                 title: `Men's ${sport.name} Champion`,
                 subtitle: "Men's Division Leader",
                 leader: menLeader,
-                badgeColor: 'text-[var(--accent-blue)] border-[var(--accent-blue-border)] bg-[var(--accent-blue-tint)]',
-                emptyHint: `No Men's ${sport.name} match points have been logged yet this season.`,
+                badgeColor:
+                  'text-[var(--accent-blue)] border-[var(--accent-blue-border)] bg-[var(--accent-blue-tint)]',
+                emptyHint: `No Men's ${sport.name} tournament points recorded yet this season.`,
               },
               {
                 title: `Women's ${sport.name} Champion`,
                 subtitle: "Women's Division Leader",
                 leader: womenLeader,
-                badgeColor: 'text-[var(--accent-gold)] border-[var(--accent-gold-border)] bg-[var(--accent-gold-tint)]',
-                emptyHint: `No Women's ${sport.name} match points have been logged yet this season.`,
+                badgeColor:
+                  'text-[var(--accent-gold)] border-[var(--accent-gold-border)] bg-[var(--accent-gold-tint)]',
+                emptyHint: `No Women's ${sport.name} tournament points recorded yet this season.`,
               },
             ].map((card) => (
               <div
@@ -339,7 +315,9 @@ export default function SportDetailPage({
               >
                 <div className="flex items-center justify-between gap-2">
                   <div>
-                    <span className={`inline-block text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full border mb-1.5 ${card.badgeColor}`}>
+                    <span
+                      className={`inline-block text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full border mb-1.5 ${card.badgeColor}`}
+                    >
                       {card.subtitle}
                     </span>
                     <h2 className="font-display text-2xl font-black uppercase text-[var(--text-primary)]">
@@ -384,95 +362,61 @@ export default function SportDetailPage({
             ))}
           </section>
 
-          {/* 3. HIGHLIGHTS, VIDEO UPLOAD & STUDENTS' VIDEOS + 4. BASIC RULES */}
+          {/* 3. INTERACTIVE MATCH CENTER (Schedule + Live Leads + Clickable Player Stats & Scorer Timeline) */}
+          <MatchCenterPanel sportName={sport.name} fixtures={fixtures} />
+
+          {/* 4. HIGHLIGHTS VIDEO + KEY POINTS & 5. POINT STRUCTURE + BASIC RULES */}
           <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
-            {/* Highlights & Student Action Videos (2/3 width) */}
+            {/* Curated YouTube Highlight + Key Moments (Public View Only — Zero Public Upload Button) */}
             <section className="xl:col-span-2 rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-6 shadow-md space-y-5">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-4">
                 <div>
                   <span className="text-[10px] font-black uppercase tracking-widest text-[var(--accent-gold)]">
-                    Arena Media &amp; Video Hub
+                    Video Spotlight &amp; Key Turning Points
                   </span>
                   <h2 className="font-display text-2xl font-black uppercase text-[var(--text-primary)]">
-                    Highlights &amp; Student Videos
+                    {sport.name} Highlights &amp; Student Videos
                   </h2>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setUploadKind(videoTab);
-                    setShowUploadModal(true);
-                  }}
-                  className="inline-flex items-center gap-2 rounded-xl bg-[var(--accent-gold)] text-[var(--on-accent)] px-4 py-2.5 text-xs font-black uppercase tracking-wider shadow-sm hover:opacity-95 transition-opacity self-start sm:self-center"
-                >
-                  <span className="material-symbols-outlined text-base">video_call</span>
-                  Upload Video / Highlight
-                </button>
-              </div>
 
-              {uploadMessage && (
-                <div className="rounded-xl bg-[var(--status-success-tint)] border border-[var(--status-success)]/40 px-4 py-2.5 text-xs font-bold text-[var(--text-primary)]">
-                  {uploadMessage}
+                <div className="inline-flex rounded-xl bg-[var(--bg-raised)] p-1 border border-[var(--border-subtle)] self-start sm:self-center">
+                  <button
+                    type="button"
+                    onClick={() => setVideoTab('HIGHLIGHT')}
+                    className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-colors ${
+                      videoTab === 'HIGHLIGHT'
+                        ? 'bg-[var(--accent-blue)] text-[var(--on-accent)]'
+                        : 'text-[var(--text-secondary)]'
+                    }`}
+                  >
+                    Highlights ({highlightClips.length})
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setVideoTab('STUDENT_REEL')}
+                    className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-colors ${
+                      videoTab === 'STUDENT_REEL'
+                        ? 'bg-[var(--accent-gold)] text-[var(--on-accent)]'
+                        : 'text-[var(--text-secondary)]'
+                    }`}
+                  >
+                    Student Reels ({studentClips.length})
+                  </button>
                 </div>
-              )}
-
-              {/* Bifurcation: Match Highlights vs Student Reels */}
-              <div className="inline-flex rounded-xl bg-[var(--bg-raised)] p-1 border border-[var(--border-subtle)]">
-                <button
-                  type="button"
-                  onClick={() => setVideoTab('HIGHLIGHT')}
-                  className={`px-4 py-2 rounded-lg text-xs font-bold transition-colors ${
-                    videoTab === 'HIGHLIGHT'
-                      ? 'bg-[var(--accent-blue)] text-[var(--on-accent)]'
-                      : 'text-[var(--text-secondary)]'
-                  }`}
-                >
-                  Match Highlights ({highlightClips.length})
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setVideoTab('STUDENT_REEL')}
-                  className={`px-4 py-2 rounded-lg text-xs font-bold transition-colors ${
-                    videoTab === 'STUDENT_REEL'
-                      ? 'bg-[var(--accent-gold)] text-[var(--on-accent)]'
-                      : 'text-[var(--text-secondary)]'
-                  }`}
-                >
-                  Students&apos; Gameplay Videos ({studentClips.length})
-                </button>
               </div>
 
               {shownClips.length === 0 ? (
-                <div className="rounded-2xl border border-dashed border-[var(--border-strong)] bg-[var(--bg-raised)]/50 p-8 text-center space-y-3">
-                  <span className="material-symbols-outlined text-4xl text-[var(--accent-blue)]">
-                    movie_edit
-                  </span>
-                  <h3 className="text-sm font-black text-[var(--text-primary)]">
-                    No {videoTab === 'HIGHLIGHT' ? 'Match Highlights' : "Students' Videos"} uploaded for {sport.name} yet
-                  </h3>
-                  <p className="text-xs text-[var(--text-secondary)] max-w-md mx-auto">
-                    Upload an MP4/WebM match clip directly or attach a YouTube / Google Drive reel featuring UAi players in action.
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setUploadKind(videoTab);
-                      setShowUploadModal(true);
-                    }}
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--accent-blue)] text-[var(--on-accent)] px-4 py-2 text-xs font-bold uppercase tracking-wider"
-                  >
-                    <span className="material-symbols-outlined text-sm">upload</span>
-                    Add First {sport.name} Video
-                  </button>
+                <div className="rounded-2xl bg-[var(--bg-raised)] border border-[var(--border-subtle)] p-8 text-center text-xs text-[var(--text-secondary)]">
+                  No student gameplay clips published by Sports Admins for {sport.name} yet. Watch official match highlights in the Highlights tab!
                 </div>
               ) : (
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="space-y-5">
                   {shownClips.map((clip) => {
                     const embed = clip.videoUrl ? getEmbedUrl(clip.videoUrl) : null;
                     return (
                       <div
                         key={clip.id}
-                        className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-raised)] overflow-hidden flex flex-col"
+                        className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-raised)] overflow-hidden"
                       >
                         <div className="relative aspect-video bg-[#0F1524]">
                           {embed ? (
@@ -491,40 +435,48 @@ export default function SportDetailPage({
                               className="w-full h-full object-cover"
                             />
                           ) : (
-                            <div className="relative w-full h-full">
-                              <img
-                                src={clip.poster || heroImage}
-                                alt={clip.title}
-                                className="w-full h-full object-cover opacity-75"
-                              />
-                              <div className="absolute inset-0 bg-[#0F1524]/60 flex flex-col items-center justify-center p-4 text-center">
-                                <button
-                                  type="button"
-                                  onClick={() => {
-                                    setUploadKind(clip.kind);
-                                    setUploadTitle(clip.title);
-                                    setShowUploadModal(true);
-                                  }}
-                                  className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-gold)] text-[var(--on-accent)] px-4 py-2 text-xs font-black uppercase tracking-wider shadow-lg"
-                                >
-                                  <span className="material-symbols-outlined text-base">upload</span>
-                                  Attach Footage
-                                </button>
-                                <span className="text-[11px] text-[#DDE5F4] mt-2">
-                                  Featured slot ready for match video
-                                </span>
-                              </div>
-                            </div>
+                            <img
+                              src={clip.poster || heroImage}
+                              alt={clip.title}
+                              className="w-full h-full object-cover"
+                            />
                           )}
                         </div>
-                        <div className="p-4 space-y-1">
-                          <h3 className="text-sm font-black text-[var(--text-primary)]">{clip.title}</h3>
-                          <p className="text-xs font-bold text-[var(--accent-gold)]">
-                            {clip.studentName}
-                            {clip.studentId ? ` (${clip.studentId})` : ''}
-                          </p>
+
+                        <div className="p-5 space-y-3">
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <h3 className="text-base font-black text-[var(--text-primary)]">{clip.title}</h3>
+                            {clip.winnerMargin && (
+                              <span className="text-[11px] font-black px-3 py-1 rounded-full bg-[var(--status-success-tint)] text-[var(--status-success)] border border-[var(--status-success)]/30">
+                                {clip.winnerMargin}
+                              </span>
+                            )}
+                          </div>
+
+                          <div className="flex flex-wrap items-center gap-3 text-xs">
+                            <span className="font-bold text-[var(--accent-gold)]">{clip.studentName}</span>
+                            {clip.matchScoreSummary && (
+                              <span className="font-mono font-semibold text-[var(--accent-blue)]">
+                                {clip.matchScoreSummary}
+                              </span>
+                            )}
+                          </div>
+
                           {clip.caption && (
-                            <p className="text-xs text-[var(--text-secondary)] line-clamp-2">{clip.caption}</p>
+                            <p className="text-xs text-[var(--text-secondary)]">{clip.caption}</p>
+                          )}
+
+                          {clip.keyPoints && clip.keyPoints.length > 0 && (
+                            <div className="rounded-xl bg-[var(--bg-card)] border border-[var(--border-subtle)] p-3.5 space-y-1.5">
+                              <span className="block text-[10px] font-black uppercase tracking-widest text-[var(--accent-gold)]">
+                                Key Game Highlights &amp; Momentum Points
+                              </span>
+                              <ul className="space-y-1 text-xs text-[var(--text-primary)] list-disc list-inside">
+                                {clip.keyPoints.map((pt, i) => (
+                                  <li key={i}>{pt}</li>
+                                ))}
+                              </ul>
+                            </div>
                           )}
                         </div>
                       </div>
@@ -534,17 +486,37 @@ export default function SportDetailPage({
               )}
             </section>
 
-            {/* Basic Rules & How to Play (1/3 width) */}
+            {/* Point Structure & Basic Rules (1/3 width) */}
             <section className="rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-6 shadow-md flex flex-col justify-between space-y-5">
               <div className="space-y-4">
                 <div className="border-b border-[var(--border-subtle)] pb-4">
                   <span className="text-[10px] font-black uppercase tracking-widest text-[var(--accent-blue)]">
-                    Official Handbook
+                    Scoring &amp; Official Rules
                   </span>
                   <h2 className="font-display text-2xl font-black uppercase text-[var(--text-primary)]">
-                    Basic Rules &amp; Format
+                    Point Structure &amp; Rules
                   </h2>
                 </div>
+
+                {/* Game-Specific Point Structure */}
+                {rulesSpec.scoringStructure && rulesSpec.scoringStructure.length > 0 && (
+                  <div className="rounded-2xl bg-[var(--accent-gold-tint)] border border-[var(--accent-gold-border)] p-4 space-y-2.5">
+                    <span className="block text-[10px] font-black uppercase tracking-widest text-[var(--accent-gold)]">
+                      {sport.name} Point Structure
+                    </span>
+                    <div className="space-y-2 text-xs">
+                      {rulesSpec.scoringStructure.map((row) => (
+                        <div
+                          key={row.action}
+                          className="flex items-center justify-between gap-2 pb-1.5 border-b border-[var(--border-subtle)] last:border-b-0 last:pb-0"
+                        >
+                          <span className="font-medium text-[var(--text-secondary)]">{row.action}</span>
+                          <span className="font-black text-[var(--text-primary)] shrink-0">{row.points}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
 
                 <div className="space-y-2 text-xs">
                   <div className="rounded-xl bg-[var(--bg-raised)] border border-[var(--border-subtle)] p-3">
@@ -569,13 +541,13 @@ export default function SportDetailPage({
                   </div>
                 </div>
 
-                <ol className="space-y-2.5 text-xs text-[var(--text-secondary)]">
+                <ol className="space-y-2 text-xs text-[var(--text-secondary)]">
                   {rulesSpec.rules.map((rule, i) => (
                     <li
                       key={i}
                       className="flex items-start gap-2.5 rounded-xl bg-[var(--bg-raised)]/60 border border-[var(--border-subtle)] p-3"
                     >
-                      <span className="w-5 h-5 rounded-full bg-[var(--accent-gold-tint)] text-[var(--accent-gold)] font-black text-[10px] flex items-center justify-center shrink-0 mt-0.5">
+                      <span className="w-5 h-5 rounded-full bg-[var(--accent-blue-tint)] text-[var(--accent-blue)] font-black text-[10px] flex items-center justify-center shrink-0 mt-0.5">
                         {i + 1}
                       </span>
                       <span className="leading-relaxed">{rule}</span>
@@ -585,7 +557,7 @@ export default function SportDetailPage({
               </div>
 
               <div className="rounded-xl bg-[var(--accent-blue-tint)] border border-[var(--accent-blue-border)] p-3 text-[11px] text-[var(--text-secondary)]">
-                <strong className="text-[var(--text-primary)]">Sporty Points Scale:</strong>{' '}
+                <strong className="text-[var(--text-primary)]">Varsity Sporty Points Scale:</strong>{' '}
                 1st = {SCORING_CONFIG.first.points} pts &bull; 2nd = {SCORING_CONFIG.second.points} pts &bull; 3rd ={' '}
                 {SCORING_CONFIG.third.points} pts &bull; 4th = {SCORING_CONFIG.fourth.points} pts &bull; Participated ={' '}
                 {SCORING_CONFIG.participation.points} pt
@@ -593,18 +565,18 @@ export default function SportDetailPage({
             </section>
           </div>
 
-          {/* 5. STUDENT PARTICIPATION & WINNERS DRILL-DOWN (Just like Schools section!) */}
+          {/* 6. VERIFIED STUDENT PARTICIPATION & LEADERBOARD BREAKDOWN */}
           <section className="rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-6 shadow-md space-y-6">
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-[var(--border-subtle)] pb-5">
               <div>
                 <span className="text-[10px] font-black uppercase tracking-widest text-[var(--accent-gold)]">
-                  Sport Participation Register
+                  Verified Student Points &amp; Participation Register
                 </span>
                 <h2 className="font-display text-2xl sm:text-3xl font-black uppercase text-[var(--text-primary)]">
                   Students Who Played &amp; Won {sport.name}
                 </h2>
                 <p className="text-xs text-[var(--text-secondary)] mt-1">
-                  Exact Men&apos;s and Women&apos;s student breakdown linked to official <span className="font-mono">Registration Id</span> profiles.
+                  Exact Men&apos;s and Women&apos;s student points synchronized with the campus-wide Sporty Leaderboard.
                 </p>
               </div>
 
@@ -613,7 +585,7 @@ export default function SportDetailPage({
                   [
                     { id: 'MEN', label: `Men's Players (${menStudents.length})` },
                     { id: 'WOMEN', label: `Women's Players (${womenStudents.length})` },
-                    { id: 'EVENTS', label: `Tournament Draws (${menEvents.length + womenEvents.length})` },
+                    { id: 'EVENTS', label: `Official Draws (${menEvents.length + womenEvents.length})` },
                     { id: 'SCHOOLS', label: 'School Breakdown (6)' },
                   ] as const
                 ).map((t) => (
@@ -655,7 +627,7 @@ export default function SportDetailPage({
 
                 {visibleStudents.length === 0 ? (
                   <div className="rounded-2xl bg-[var(--bg-raised)] border border-[var(--border-subtle)] p-10 text-center text-xs text-[var(--text-secondary)]">
-                    No {divisionTab === 'MEN' ? "Men's" : "Women's"} participants recorded in {sport.name} matching your filter yet.
+                    No {divisionTab === 'MEN' ? "Men's" : "Women's"} participants recorded in official {sport.name} events yet.
                   </div>
                 ) : (
                   <div className="overflow-x-auto">
@@ -702,9 +674,15 @@ export default function SportDetailPage({
                             <td className="py-3 px-3 text-center font-bold whitespace-nowrap">
                               {st.medals.total > 0 ? (
                                 <span className="text-xs">
-                                  {st.medals.gold > 0 && <span className="text-[var(--medal-gold)] mr-1.5">{st.medals.gold}G</span>}
-                                  {st.medals.silver > 0 && <span className="text-[var(--medal-silver)] mr-1.5">{st.medals.silver}S</span>}
-                                  {st.medals.bronze > 0 && <span className="text-[var(--medal-bronze)]">{st.medals.bronze}B</span>}
+                                  {st.medals.gold > 0 && (
+                                    <span className="text-[var(--medal-gold)] mr-1.5">{st.medals.gold}G</span>
+                                  )}
+                                  {st.medals.silver > 0 && (
+                                    <span className="text-[var(--medal-silver)] mr-1.5">{st.medals.silver}S</span>
+                                  )}
+                                  {st.medals.bronze > 0 && (
+                                    <span className="text-[var(--medal-bronze)]">{st.medals.bronze}B</span>
+                                  )}
                                 </span>
                               ) : (
                                 <span className="text-[11px] text-[var(--text-muted)]">Participant</span>
@@ -723,15 +701,15 @@ export default function SportDetailPage({
             ) : divisionTab === 'EVENTS' ? (
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 {[
-                  { label: "Men's Events", list: menEvents, accent: 'text-[var(--accent-blue)]' },
-                  { label: "Women's Events", list: womenEvents, accent: 'text-[var(--accent-gold)]' },
+                  { label: "Men's Official Events", list: menEvents, accent: 'text-[var(--accent-blue)]' },
+                  { label: "Women's Official Events", list: womenEvents, accent: 'text-[var(--accent-gold)]' },
                 ].map((group) => (
                   <div key={group.label} className="space-y-3">
                     <h3 className={`text-sm font-black uppercase tracking-wider ${group.accent}`}>
                       {group.label} ({group.list.length})
                     </h3>
                     {group.list.length === 0 ? (
-                      <p className="text-xs text-[var(--text-muted)]">No events scheduled in this division yet.</p>
+                      <p className="text-xs text-[var(--text-muted)]">No official completed events in this division yet.</p>
                     ) : (
                       group.list.map((ev) => (
                         <div
@@ -795,142 +773,6 @@ export default function SportDetailPage({
           </section>
         </div>
       </div>
-
-      {/* UPLOAD HIGHLIGHT / STUDENT VIDEO MODAL */}
-      {showUploadModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[var(--bg-overlay)] backdrop-blur-sm">
-          <div className="bg-[var(--bg-card)] border border-[var(--border-strong)] rounded-2xl w-full max-w-lg overflow-hidden shadow-2xl">
-            <div className="p-5 border-b border-[var(--border-subtle)] bg-[var(--bg-raised)] flex justify-between items-center">
-              <h2 className="text-lg font-black text-[var(--text-primary)]">
-                Upload {sport.name} Highlight or Student Video
-              </h2>
-              <button
-                type="button"
-                onClick={() => setShowUploadModal(false)}
-                className="text-xl font-bold text-[var(--text-muted)] hover:text-[var(--text-primary)]"
-              >
-                &times;
-              </button>
-            </div>
-            <form onSubmit={handleUploadSubmit} className="p-6 space-y-4">
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="block text-xs font-bold text-[var(--text-secondary)] uppercase mb-1">
-                    Section Type
-                  </label>
-                  <select
-                    value={uploadKind}
-                    onChange={(e) => setUploadKind(e.target.value as 'HIGHLIGHT' | 'STUDENT_REEL')}
-                    className="w-full bg-[var(--bg-input)] border border-[var(--border-strong)] rounded-xl px-3 py-2.5 text-xs font-bold text-[var(--text-primary)]"
-                  >
-                    <option value="HIGHLIGHT">Match Highlight</option>
-                    <option value="STUDENT_REEL">Student Gameplay Video</option>
-                  </select>
-                </div>
-                <div>
-                  <label className="block text-xs font-bold text-[var(--text-secondary)] uppercase mb-1">
-                    Registration Id (Opt.)
-                  </label>
-                  <input
-                    type="text"
-                    placeholder="UAI02BI12536"
-                    value={uploadStudentId}
-                    onChange={(e) => setUploadStudentId(e.target.value)}
-                    className="w-full bg-[var(--bg-input)] border border-[var(--border-strong)] rounded-xl px-3 py-2.5 text-xs text-[var(--text-primary)]"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-xs font-bold text-[var(--text-secondary)] uppercase mb-1">
-                  Video Title
-                </label>
-                <input
-                  required
-                  type="text"
-                  placeholder={`e.g. ${sport.name} Finals Smash / Winning Goal`}
-                  value={uploadTitle}
-                  onChange={(e) => setUploadTitle(e.target.value)}
-                  className="w-full bg-[var(--bg-input)] border border-[var(--border-strong)] rounded-xl px-3.5 py-2.5 text-xs text-[var(--text-primary)]"
-                />
-              </div>
-
-              <div>
-                <label className="block text-xs font-bold text-[var(--text-secondary)] uppercase mb-1">
-                  Featured Student / Team Name
-                </label>
-                <input
-                  type="text"
-                  placeholder="Student Name (School)"
-                  value={uploadStudentName}
-                  onChange={(e) => setUploadStudentName(e.target.value)}
-                  className="w-full bg-[var(--bg-input)] border border-[var(--border-strong)] rounded-xl px-3.5 py-2.5 text-xs text-[var(--text-primary)]"
-                />
-              </div>
-
-              <div>
-                <label className="block text-xs font-bold text-[var(--text-secondary)] uppercase mb-1">
-                  Upload Clip (.mp4 / .webm, max 9MB)
-                </label>
-                <input
-                  type="file"
-                  accept="video/mp4,video/webm,video/quicktime"
-                  onChange={handleVideoFileSelect}
-                  className="w-full bg-[var(--bg-input)] border border-[var(--border-strong)] rounded-xl p-1.5 text-xs text-[var(--text-secondary)]"
-                />
-                {uploadFileName && (
-                  <p className="text-[11px] font-bold text-[var(--status-success)] mt-1">
-                    Selected: {uploadFileName}
-                  </p>
-                )}
-              </div>
-
-              <div>
-                <label className="block text-xs font-bold text-[var(--text-secondary)] uppercase mb-1">
-                  Or Paste YouTube / Google Drive / MP4 URL
-                </label>
-                <input
-                  type="url"
-                  placeholder="https://www.youtube.com/watch?v=..."
-                  value={uploadUrl}
-                  onChange={(e) => setUploadUrl(e.target.value)}
-                  className="w-full bg-[var(--bg-input)] border border-[var(--border-strong)] rounded-xl px-3.5 py-2.5 text-xs text-[var(--text-primary)]"
-                />
-              </div>
-
-              <div>
-                <label className="block text-xs font-bold text-[var(--text-secondary)] uppercase mb-1">
-                  Caption (Optional)
-                </label>
-                <input
-                  type="text"
-                  placeholder="Short moment description..."
-                  value={uploadCaption}
-                  onChange={(e) => setUploadCaption(e.target.value)}
-                  className="w-full bg-[var(--bg-input)] border border-[var(--border-strong)] rounded-xl px-3.5 py-2.5 text-xs text-[var(--text-primary)]"
-                />
-              </div>
-
-              <div className="pt-3 flex justify-end gap-3 border-t border-[var(--border-subtle)]">
-                <button
-                  type="button"
-                  onClick={() => setShowUploadModal(false)}
-                  className="px-4 py-2 rounded-xl border border-[var(--border-strong)] text-xs font-bold text-[var(--text-secondary)]"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  disabled={uploading}
-                  className="px-5 py-2 rounded-xl bg-[var(--accent-gold)] text-[var(--on-accent)] text-xs font-black uppercase tracking-wider disabled:opacity-50"
-                >
-                  {uploading ? 'Saving Video...' : 'Save Highlight Video'}
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
     </Layout>
   );
 }
