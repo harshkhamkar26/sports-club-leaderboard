@@ -11,51 +11,6 @@
    ========================================================================== */
 
 :root,
-[data-theme="dark"] {
-  color-scheme: dark;
-
-  --bg-page: #141B2D;
-  --bg-header: rgba(25, 34, 56, 0.92);
-  --bg-card: #1E2740;
-  --bg-raised: #283352;
-  --bg-input: #172035;
-  --bg-subtle: rgba(221, 229, 244, 0.06);
-  --bg-overlay: rgba(20, 27, 45, 0.86);
-
-  --text-primary: #DDE5F4;
-  --text-secondary: #B4C0D8;
-  --text-muted: #96A5C2;
-  --on-accent: #121829;
-
-  --border-subtle: rgba(221, 229, 244, 0.14);
-  --border-strong: rgba(221, 229, 244, 0.25);
-
-  --accent-gold: #E3C572;
-  --accent-gold-hover: #EDD694;
-  --accent-gold-tint: rgba(227, 197, 114, 0.14);
-  --accent-gold-border: rgba(227, 197, 114, 0.36);
-
-  --accent-blue: #8EB4FF;
-  --accent-blue-hover: #A8C6FF;
-  --accent-blue-tint: rgba(142, 180, 255, 0.14);
-  --accent-blue-border: rgba(142, 180, 255, 0.34);
-
-  --medal-gold: #E3C572;
-  --medal-silver: #C5CFE0;
-  --medal-bronze: #D89C68;
-
-  --status-success: #6AD4A8;
-  --status-success-tint: rgba(106, 212, 168, 0.14);
-  --status-warning: #EAC672;
-  --status-warning-tint: rgba(234, 198, 114, 0.14);
-  --status-live: #F28B8F;
-  --status-live-tint: rgba(242, 139, 143, 0.14);
-  --status-info: #93B8FF;
-  --status-info-tint: rgba(147, 184, 255, 0.14);
-}
-
-/* Light Mode — Variation 1 (Best Default): Sapphire Mist */
-/* Fonts & borders normalized to crisp slate ink across ALL light shades so text never blends into tinted surfaces */
 [data-theme="light"],
 [data-theme="light"][data-light-variant="sapphire-mist"] {
   color-scheme: light;
@@ -99,6 +54,49 @@
   --status-live-tint: rgba(185, 28, 28, 0.12);
   --status-info: #1E40AF;
   --status-info-tint: rgba(30, 64, 175, 0.12);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg-page: #141B2D;
+  --bg-header: rgba(25, 34, 56, 0.92);
+  --bg-card: #1E2740;
+  --bg-raised: #283352;
+  --bg-input: #172035;
+  --bg-subtle: rgba(221, 229, 244, 0.06);
+  --bg-overlay: rgba(20, 27, 45, 0.86);
+
+  --text-primary: #DDE5F4;
+  --text-secondary: #B4C0D8;
+  --text-muted: #96A5C2;
+  --on-accent: #121829;
+
+  --border-subtle: rgba(221, 229, 244, 0.14);
+  --border-strong: rgba(221, 229, 244, 0.25);
+
+  --accent-gold: #E3C572;
+  --accent-gold-hover: #EDD694;
+  --accent-gold-tint: rgba(227, 197, 114, 0.14);
+  --accent-gold-border: rgba(227, 197, 114, 0.36);
+
+  --accent-blue: #8EB4FF;
+  --accent-blue-hover: #A8C6FF;
+  --accent-blue-tint: rgba(142, 180, 255, 0.14);
+  --accent-blue-border: rgba(142, 180, 255, 0.34);
+
+  --medal-gold: #E3C572;
+  --medal-silver: #C5CFE0;
+  --medal-bronze: #D89C68;
+
+  --status-success: #6AD4A8;
+  --status-success-tint: rgba(106, 212, 168, 0.14);
+  --status-warning: #EAC672;
+  --status-warning-tint: rgba(234, 198, 114, 0.14);
+  --status-live: #F28B8F;
+  --status-live-tint: rgba(242, 139, 143, 0.14);
+  --status-info: #93B8FF;
+  --status-info-tint: rgba(147, 184, 255, 0.14);
 }
 
 /* Light Mode — Variation 2: Champagne Ivory */

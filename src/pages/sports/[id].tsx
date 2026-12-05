@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
 import Layout from '@/components/Layout';
-import CinematicBackground from '@/components/cinema/CinematicBackground';
+import TornPaperSportsBackdrop from '@/components/events/TornPaperSportsBackdrop';
 import MatchCenterPanel from '@/components/sports/MatchCenterPanel';
 import {
   getSportDetailSummary,
@@ -224,7 +224,7 @@ export default function SportDetailPage({
         />
       </Head>
 
-      <CinematicBackground tone="arena" />
+      <TornPaperSportsBackdrop />
 
       <div className="relative z-10 w-full min-h-screen pt-24 sm:pt-28 pb-24 px-4 sm:px-6 md:px-10">
         <div className="mx-auto max-w-[1380px] space-y-10">

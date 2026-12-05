@@ -2,7 +2,7 @@ import React from "react";
 import Head from "next/head";
 import Link from "next/link";
 import Layout from "@/components/Layout";
-import CinematicBackground from "@/components/cinema/CinematicBackground";
+import PageThemeBackdrop from "@/components/cinema/PageThemeBackdrop";
 import Reveal from "@/components/cinema/Reveal";
 import { getStudentProfile, StudentProfileData } from "@/lib/tournamentEngine";
 
@@ -32,9 +32,9 @@ export default function AthleteProfilePage({ profile }: { profile: StudentProfil
   return (
     <Layout title={`${student.name} — Student Athlete Profile | UAi Sports`}>
       <Head>
-        <meta name="theme-color" content="#141B2D" />
+        <meta name="theme-color" content="#EEF3FC" />
       </Head>
-      <CinematicBackground tone="story" />
+      <PageThemeBackdrop variant="athletes" />
 
       <div className="relative z-10 w-full min-h-screen pt-28 pb-24 px-4 sm:px-6 md:px-10">
         <div className="mx-auto max-w-[1200px]">

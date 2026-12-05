@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useSession } from 'next-auth/react';
 import Layout from '@/components/Layout';
-import CinematicBackground from '@/components/cinema/CinematicBackground';
+import PageThemeBackdrop from '@/components/cinema/PageThemeBackdrop';
 import Reveal from '@/components/cinema/Reveal';
 import {
   getSchoolsDrillDownSummary,
@@ -182,7 +182,7 @@ export function SchoolsDrillDownView({
       <Head>
         <meta name="theme-color" content="#141B2D" />
       </Head>
-      <CinematicBackground tone="race" />
+      <PageThemeBackdrop variant="schools" />
 
       <div className="relative z-10 w-full min-h-screen pt-28 pb-24 px-4 sm:px-6 md:px-10">
         <div className="mx-auto max-w-[1400px]">

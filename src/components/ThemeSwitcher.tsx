@@ -42,7 +42,7 @@ interface ThemeSwitcherProps {
 
 export default function ThemeSwitcher({ align = 'right' }: ThemeSwitcherProps) {
   const [open, setOpen] = React.useState(false);
-  const [theme, setTheme] = React.useState<'dark' | 'light'>('dark');
+  const [theme, setTheme] = React.useState<'dark' | 'light'>('light');
   const [lightVariant, setLightVariant] = React.useState<LightVariant>('sapphire-mist');
   const ref = React.useRef<HTMLDivElement>(null);
 
@@ -71,7 +71,7 @@ export default function ThemeSwitcher({ align = 'right' }: ThemeSwitcherProps) {
     setTheme(nextTheme);
     document.documentElement.setAttribute('data-theme', nextTheme);
     try {
-      localStorage.setItem('uai_theme', nextTheme);
+      localStorage.setItem('uai_theme_mode', nextTheme);
     } catch {
       // ignore storage errors
     }

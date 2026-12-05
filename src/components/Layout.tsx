@@ -67,7 +67,7 @@ export default function Layout({
   const onSporty = router.pathname === '/sporty' || router.pathname === '/';
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
   const [themeMenuOpen, setThemeMenuOpen] = React.useState(false);
-  const [theme, setTheme] = React.useState<'dark' | 'light'>('dark');
+  const [theme, setTheme] = React.useState<'dark' | 'light'>('light');
   const [lightVariant, setLightVariant] = React.useState<LightVariant>('sapphire-mist');
   const themeRef = React.useRef<HTMLDivElement>(null);
 
@@ -96,7 +96,7 @@ export default function Layout({
     setTheme(nextTheme);
     document.documentElement.setAttribute('data-theme', nextTheme);
     try {
-      localStorage.setItem('uai_theme', nextTheme);
+      localStorage.setItem('uai_theme_mode', nextTheme);
     } catch {
       // ignore storage failure
     }

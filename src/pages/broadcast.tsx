@@ -1,7 +1,8 @@
 import React, { useState, useEffect, useRef } from "react";
 import Head from "next/head";
+import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import CinematicBackground from "@/components/cinema/CinematicBackground";
+import PageThemeBackdrop from "@/components/cinema/PageThemeBackdrop";
 import { getLiveBroadcast } from "@/lib/analytics";
 import InstagramGate from "@/components/broadcast/InstagramGate";
 import BroadcastPlayer from "@/components/broadcast/BroadcastPlayer";
@@ -175,25 +176,40 @@ export default function BroadcastPage({ broadcast, leaders = [] }: { broadcast: 
       <>
         <Head>
           <title>Broadcast | UAi Sports Network</title>
-          <meta name="theme-color" content="#0a0a0a" />
+          <meta name="theme-color" content="#EEF3FC" />
         </Head>
         <div className="relative min-h-screen bg-[var(--bg-page)] overflow-hidden">
-          <CinematicBackground tone="live" />
+          <PageThemeBackdrop variant="broadcast" />
           <div className="relative z-10 flex min-h-screen items-center justify-center px-5">
-            <div className="text-center">
+            <div className="text-center max-w-lg rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-card)]/90 backdrop-blur-md p-8 sm:p-10 shadow-xl">
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="flex flex-col items-center gap-8"
+                className="flex flex-col items-center gap-5"
               >
-                <span className="text-8xl">📺</span>
-                <h1 className="font-display text-5xl font-black uppercase text-[var(--text-primary)]">
+                <span className="inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-[var(--accent-blue-tint)] border border-[var(--accent-blue-border)] text-[var(--accent-blue)]">
+                  <span className="material-symbols-outlined text-4xl">podcasts</span>
+                </span>
+                <h1 className="font-display text-3xl sm:text-4xl font-black uppercase text-[var(--text-primary)]">
                   No Live Broadcast
                 </h1>
-                <p className="font-sans text-lg text-[var(--text-primary)]/50 max-w-md">
-                  There are no live broadcasts at this time. Check back soon for
-                  the next UAi Sports Network event.
+                <p className="font-sans text-sm text-[var(--text-secondary)]">
+                  No live court stream is currently on air. Watch curated match highlights or explore today&apos;s fixtures on <span className="normal-case font-bold">UAi</span> Sports Network.
                 </p>
+                <div className="flex flex-wrap justify-center gap-3 pt-2">
+                  <Link
+                    href="/events?tab=sports"
+                    className="inline-flex items-center gap-2 rounded-full bg-[var(--accent-gold)] px-5 py-2.5 text-xs font-black uppercase tracking-wider text-[var(--on-accent)]"
+                  >
+                    Watch Sport Highlights
+                  </Link>
+                  <Link
+                    href="/home"
+                    className="inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--bg-raised)] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-[var(--text-primary)]"
+                  >
+                    Portal Home
+                  </Link>
+                </div>
               </motion.div>
             </div>
           </div>
@@ -214,7 +230,7 @@ export default function BroadcastPage({ broadcast, leaders = [] }: { broadcast: 
       </Head>
 
       <div className="relative min-h-screen bg-[var(--bg-page)] overflow-hidden font-sans">
-        <CinematicBackground tone="live" />
+        <PageThemeBackdrop variant="broadcast" />
 
         {/* HEADER */}
         <header className="relative z-20 w-full flex justify-between items-center sm:items-start p-4 sm:p-6 md:p-12 gap-4">

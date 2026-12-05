@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef, useCallback } from "react";
 import Head from "next/head";
 import { motion, AnimatePresence } from "framer-motion";
-import CinematicBackground from "@/components/cinema/CinematicBackground";
+import PageThemeBackdrop from "@/components/cinema/PageThemeBackdrop";
 import SpotyIntro from "@/components/spoty/SpotyIntro";
 import {
   LIVE_DISPLAY_CONFIG,
@@ -224,7 +224,7 @@ export default function LiveTVPage({
         style={{ cursor: isDisplayMode && !showControlsInDisplay ? "none" : undefined }}
       >
         {/* Cinematic Background */}
-        {screen !== "intro" && <CinematicBackground tone="live" />}
+        {screen !== "intro" && <PageThemeBackdrop variant="broadcast" />}
 
         {/* TV Header Bar — Persistent across all states */}
         <header

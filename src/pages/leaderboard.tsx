@@ -1,7 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import Link from 'next/link';
 import Layout from '@/components/Layout';
-import CinematicBackground from '@/components/cinema/CinematicBackground';
+import PageThemeBackdrop from '@/components/cinema/PageThemeBackdrop';
 import Reveal from '@/components/cinema/Reveal';
 import {
   getMenLeaderboard,
@@ -378,7 +378,7 @@ export default function Leaderboard({
 
   return (
     <Layout title="Men's & Women's Standings | UAi Sports Club">
-      <CinematicBackground tone="race" />
+      <PageThemeBackdrop variant="standings" />
 
       <div className="relative z-10 w-full min-h-screen pt-28 pb-24 px-4 sm:px-6 md:px-10">
         <div className="max-w-[1440px] mx-auto">
