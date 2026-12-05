@@ -44,7 +44,7 @@ export default function GlobalSearch({ men, women }: { men: RankedStudent[]; wom
   const totalResults = menResults.length + womenResults.length;
 
   return (
-    <Layout title="Global Search — Men & Women Athletes | UAI Sports">
+    <Layout title="Global Search — Men & Women Athletes | UAi Sports">
       <main className="flex-grow w-full max-w-[1280px] mx-auto px-4 md:px-10 pt-28 pb-20">
         <section className="mb-12 flex flex-col gap-6">
           <h1 className="font-display text-4xl md:text-6xl font-black uppercase text-[var(--text-primary)]">

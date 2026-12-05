@@ -1,5 +1,5 @@
 /**
- * UAI Sports Club — Events & Results Central Data Store
+ * UAi Sports Club — Events & Results Central Data Store
  * Defines Shuttle Showdown, Carnival (3 sub-events), official draws, and points allocations.
  */
 
@@ -57,7 +57,7 @@ export const OFFICIAL_EVENTS: OfficialEvent[] = [
     sport: 'Badminton',
     icon: 'sports_tennis',
     date: 'October 24–26, 2026',
-    venue: 'UAI Main Indoor Sports Complex, Karjat',
+    venue: 'UAi Main Indoor Sports Complex, Karjat',
     status: 'COMPLETED',
     description:
       "A high-stakes, campus-wide badminton championship gathering over 100 student athletes across Men's Singles, Women's Singles, Men's Doubles, Women's Doubles, and Mixed Doubles divisions. Athletes battled through 64-player knockout draws where lightning speed, endurance, and technical court mastery crowned the definitive 2026 champions.",
@@ -142,12 +142,12 @@ export const OFFICIAL_EVENTS: OfficialEvent[] = [
   {
     id: 'evt-carnival-2026',
     slug: 'carnival',
-    title: 'UAI Sports Carnival 2026',
+    title: 'UAi Sports Carnival 2026',
     tagline: 'Multi-Sport Collegiate Festival: Badminton, Pool & Box Cricket',
     sport: 'Multi-Sport',
     icon: 'festival',
     date: 'November 12–15, 2026',
-    venue: 'UAI Campus Arena, Billiards Lounge & Turf Ground',
+    venue: 'UAi Campus Arena, Billiards Lounge & Turf Ground',
     status: 'COMPLETED',
     description:
       'The biggest annual multi-sport festival at Universal AI University, uniting students across three high-octane sporting disciplines: Badminton Doubles, 8-Ball Pool, and Stadium Box Cricket. Each sub-event awards championship points independently toward the Men’s and Women’s category standings.',
@@ -266,7 +266,7 @@ export const OFFICIAL_EVENTS: OfficialEvent[] = [
         icon: 'sports_cricket',
         category: '8-a-side Turf League',
         date: 'November 14–15, 2026',
-        venue: 'UAI Campus Floodlit Turf',
+        venue: 'UAi Campus Floodlit Turf',
         status: 'COMPLETED',
         summary:
           'High-octane, fast-paced gully cricket under stadium floodlights. Big sixes, direct hits, and electric team energy culminated in an epic championship final.',

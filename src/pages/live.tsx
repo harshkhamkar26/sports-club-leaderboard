@@ -214,7 +214,7 @@ export default function LiveTVPage({
   return (
     <>
       <Head>
-        <title>UAI SPORTS LIVE — Digital Broadcast</title>
+        <title><span className="normal-case">UAi</span> SPORTS LIVE — Digital Broadcast</title>
         <meta name="theme-color" content="#060606" />
       </Head>
 
@@ -231,7 +231,7 @@ export default function LiveTVPage({
           className="relative z-20 flex items-center justify-between px-4 sm:px-6 md:px-12 py-3 sm:py-4 bg-[var(--bg-card)] backdrop-blur-md"
           style={{ borderBottom: "1px solid var(--border-subtle)" }}
         >
-          {/* Left: Branding — Official Universal AI University & UAI Sports Club */}
+          {/* Left: Branding — Official Universal AI University & UAi Sports Club */}
           <div className="flex items-center gap-2.5 sm:gap-4 min-w-0">
             <img
               src="/images/uaiu-logo.png"
@@ -241,12 +241,12 @@ export default function LiveTVPage({
             <span className="h-5 sm:h-7 w-px bg-[var(--bg-subtle)] shrink-0 hidden xs:block" />
             <img
               src="/images/sports-club-logo.png"
-              alt="UAI Sports Club"
+              alt="UAi Sports Club"
               className="h-7 sm:h-9 md:h-10 w-auto object-contain opacity-90 shrink-0"
             />
             <div className="flex flex-col min-w-0">
               <span className="font-display text-xs sm:text-sm md:text-lg font-black uppercase tracking-[0.15em] text-[var(--text-primary)] truncate">
-                UAI Sports Club
+                <span className="normal-case">UAi</span> Sports Club
               </span>
               {activeEvent ? (
                 <span className="font-sans text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.25em] sm:tracking-[0.3em] text-[#D4AF37] truncate">
@@ -467,7 +467,7 @@ function AthleteScreen({
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--bg-subtle)] border border-[var(--border-subtle)] mb-4">
             <span className="material-symbols-outlined text-[#D4AF37] text-sm">emoji_events</span>
             <span className="font-sans text-[11px] font-bold uppercase tracking-[0.25em] text-[#D4AF37]">
-              UAI Athletics Championship • Season 2026–2027
+              <span className="normal-case">UAi</span> Athletics Championship • Season 2026–2027
             </span>
           </div>
           <h1 className="font-display text-3xl sm:text-5xl md:text-6xl font-black uppercase text-[var(--text-primary)] mb-3">
@@ -505,7 +505,7 @@ function AthleteScreen({
           <div className="flex items-center justify-center md:justify-start gap-2 mb-2 sm:mb-3">
             <span className="material-symbols-outlined text-[#D4AF37] text-sm sm:text-base">emoji_events</span>
             <span className="font-sans text-[10px] sm:text-xs font-bold uppercase tracking-[0.28em] text-[#D4AF37]">
-              UAI Athletics Championship • Season 2026–2027
+              <span className="normal-case">UAi</span> Athletics Championship • Season 2026–2027
             </span>
           </div>
 
@@ -674,7 +674,7 @@ function SchoolScreen({ schools }: { schools: LiveSchool[] }) {
     >
       <div className="text-center mb-8 sm:mb-10">
         <p className="font-sans text-xs font-bold uppercase tracking-[0.4em] text-[#D4AF37] mb-3">
-          UAI School Championship
+          UAi School Championship
         </p>
         <h2 className="font-display text-3xl sm:text-4xl md:text-6xl font-black uppercase text-[var(--text-primary)] tracking-tight">
           The Race for Campus Glory
@@ -775,7 +775,7 @@ function LiveTicker({
   const items = [
     ...(activeEvent
       ? [`${activeEvent.sport?.name || "SPORTS"} — ${activeEvent.name}`]
-      : ["UAI SPORTS LIVE"]),
+      : ["UAi SPORTS LIVE"]),
     maleLeader ? `SPORTSMAN • ${maleLeader.name} — ${maleLeader.totalPoints} PTS` : "",
     femaleLeader ? `SPORTSWOMAN • ${femaleLeader.name} — ${femaleLeader.totalPoints} PTS` : "",
     schools[0] ? `${schools[0].name.toUpperCase()} LEADS THE CAMPUS RACE — ${schools[0].totalPoints} PTS` : "",

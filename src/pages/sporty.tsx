@@ -31,7 +31,7 @@ export default function SportyOfTheYear({
 }) {
   return (
     <Layout
-      title="Sporty of the Year 2026–2027 — UAI"
+      title="Sporty of the Year 2026–2027 — UAi"
       description="Universal AI University Sporty of the Year — The Moment of Greatness celebrating our Men's and Women's Champions."
     >
       <Head>

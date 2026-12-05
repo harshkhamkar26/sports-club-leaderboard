@@ -38,7 +38,7 @@ export default function TeamDetail({
     .join(' ');
 
   return (
-    <Layout title={`${teamName} — Squad Details | UAI Sports`}>
+    <Layout title={`${teamName} — Squad Details | UAi Sports`}>
       <div className="flex flex-col flex-grow w-full max-w-[1280px] mx-auto px-4 md:px-10 pt-28 pb-16">
         <section className="relative rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-6 sm:p-10 mb-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
           <div>

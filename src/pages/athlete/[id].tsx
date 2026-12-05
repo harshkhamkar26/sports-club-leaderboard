@@ -30,7 +30,7 @@ export default function AthleteProfilePage({ profile }: { profile: StudentProfil
   const { student, categoryLabel, ranks, leaderStatus, pointsBreakdown, groupedHistory, hasEvents } = profile;
 
   return (
-    <Layout title={`${student.name} — Student Athlete Profile | UAI Sports`}>
+    <Layout title={`${student.name} — Student Athlete Profile | UAi Sports`}>
       <Head>
         <meta name="theme-color" content="#141B2D" />
       </Head>

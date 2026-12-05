@@ -361,15 +361,15 @@ function createLandscape(params) {
     halo.position.y = 8.5;
     trophyGroup.add(halo);
 
-    // Trophy Placement in the Sky Above the Horizon
-    trophyGroup.position.set(0, 19.5, -95);
+    // Trophy Placement in the Upper-Middle Clear Showcase Band
+    trophyGroup.position.set(0, 22.0, -95);
     scene.add(trophyGroup);
 
     trophyGroup.userData = {
       crownStar: crownStar,
       crownStar2: crownStar2,
       halo: halo,
-      initialY: 19.5
+      initialY: 22.0
     };
 
     // ─── C. RADIANT SUN FLARE BILLBOARD ────────────────────────────────
@@ -485,26 +485,26 @@ function createLandscape(params) {
 
     renderer.setSize(width, height);
 
-    // Intelligent responsive scaling & position of the championship trophy
+    // Intelligent responsive scaling & position of the championship trophy (unobstructed middle band)
     if (trophyGroup) {
       if (width < 640) {
-        trophyGroup.scale.setScalar(0.65);
-        trophyGroup.position.set(0, 20.2, -95);
-        if (trophyGroup.userData) trophyGroup.userData.initialY = 19.2;
-        if (sunFlareMesh) sunFlareMesh.position.y = 21.5;
-        if (godRaysMesh) godRaysMesh.position.y = 21.5;
+        trophyGroup.scale.setScalar(0.48);
+        trophyGroup.position.set(0, 23.5, -95);
+        if (trophyGroup.userData) trophyGroup.userData.initialY = 23.5;
+        if (sunFlareMesh) sunFlareMesh.position.y = 24.0;
+        if (godRaysMesh) godRaysMesh.position.y = 24.0;
       } else if (width < 1024) {
-        trophyGroup.scale.setScalar(0.80);
-        trophyGroup.position.set(0, 19.2, -95);
-        if (trophyGroup.userData) trophyGroup.userData.initialY = 20.2;
-        if (sunFlareMesh) sunFlareMesh.position.y = 20.2;
-        if (godRaysMesh) godRaysMesh.position.y = 20.2;
+        trophyGroup.scale.setScalar(0.58);
+        trophyGroup.position.set(0, 22.5, -95);
+        if (trophyGroup.userData) trophyGroup.userData.initialY = 22.5;
+        if (sunFlareMesh) sunFlareMesh.position.y = 23.0;
+        if (godRaysMesh) godRaysMesh.position.y = 23.0;
       } else {
-        trophyGroup.scale.setScalar(0.92);
-        trophyGroup.position.set(0, 18.2, -95);
-        if (trophyGroup.userData) trophyGroup.userData.initialY = 18.2;
-        if (sunFlareMesh) sunFlareMesh.position.y = 19.5;
-        if (godRaysMesh) godRaysMesh.position.y = 19.5;
+        trophyGroup.scale.setScalar(0.68);
+        trophyGroup.position.set(0, 21.8, -95);
+        if (trophyGroup.userData) trophyGroup.userData.initialY = 21.8;
+        if (sunFlareMesh) sunFlareMesh.position.y = 22.5;
+        if (godRaysMesh) godRaysMesh.position.y = 22.5;
       }
     }
   }

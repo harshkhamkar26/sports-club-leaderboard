@@ -1,18 +1,19 @@
 @import "tailwindcss";
 
 /* ==========================================================================
-   UAI Sports Club — Design Token System (Dark & Light Themes)
-   Derived from Universal AI University Brand Hues:
-   - Brand Navy / Royal Sapphire (~220deg): #07152E -> #141B2D / #1E2740 / #283352
-   - Championship Gold (~44deg): #D4AF37 -> softened #E3C572
-   Rule: No plain white (#FFFFFF / #FFF) and no pure black (#000000) in dark mode.
+   UAi Sports Club — Dual Mode Design Token System
+   1. Dark Mode ([data-theme="dark"]): Soft Royal-Navy tinted surfaces, no #FFFFFF/#000000
+   2. Light Mode ([data-theme="light"]) with 4 Lighter-Shade Color Variations:
+      - sapphire-mist (Default Best — Ice Sapphire & Warm Antique Gold)
+      - champagne-ivory (Warm Alabaster Cream & Champagne Gold)
+      - mint-breeze (Pastel Seafoam Mint & Botanical Teal)
+      - lavender-cloud (Airy Pastel Lavender & Deep Iris)
    ========================================================================== */
 
 :root,
 [data-theme="dark"] {
   color-scheme: dark;
 
-  /* Layered Navy-Tinted Surfaces (page < card < raised/hover/modal) */
   --bg-page: #141B2D;
   --bg-header: rgba(25, 34, 56, 0.92);
   --bg-card: #1E2740;
@@ -21,17 +22,14 @@
   --bg-subtle: rgba(221, 229, 244, 0.06);
   --bg-overlay: rgba(20, 27, 45, 0.86);
 
-  /* Tinted Off-White Typography (never #FFFFFF) */
   --text-primary: #DDE5F4;
   --text-secondary: #B4C0D8;
   --text-muted: #96A5C2;
   --on-accent: #121829;
 
-  /* Borders & Dividers (low-opacity tints of --text-primary) */
   --border-subtle: rgba(221, 229, 244, 0.14);
   --border-strong: rgba(221, 229, 244, 0.25);
 
-  /* Brand Accents (softened & accessible) */
   --accent-gold: #E3C572;
   --accent-gold-hover: #EDD694;
   --accent-gold-tint: rgba(227, 197, 114, 0.14);
@@ -42,12 +40,10 @@
   --accent-blue-tint: rgba(142, 180, 255, 0.14);
   --accent-blue-border: rgba(142, 180, 255, 0.34);
 
-  /* Dark-Mode Softened Medal Colors */
   --medal-gold: #E3C572;
   --medal-silver: #C5CFE0;
   --medal-bronze: #D89C68;
 
-  /* Semantic Status Colors */
   --status-success: #6AD4A8;
   --status-success-tint: rgba(106, 212, 168, 0.14);
   --status-warning: #EAC672;
@@ -58,47 +54,148 @@
   --status-info-tint: rgba(147, 184, 255, 0.14);
 }
 
-[data-theme="light"] {
+/* Light Mode — Variation 1 (Best Default): Sapphire Mist */
+[data-theme="light"],
+[data-theme="light"][data-light-variant="sapphire-mist"] {
   color-scheme: light;
 
-  --bg-page: #EEF2FA;
-  --bg-header: rgba(244, 247, 253, 0.94);
-  --bg-card: #F6F8FD;
-  --bg-raised: #E5ECF8;
-  --bg-input: #EDF2FB;
-  --bg-subtle: rgba(20, 32, 62, 0.05);
-  --bg-overlay: rgba(238, 242, 250, 0.90);
+  --bg-page: #EEF3FC;
+  --bg-header: rgba(245, 248, 254, 0.94);
+  --bg-card: #F7FAFF;
+  --bg-raised: #E3ECFA;
+  --bg-input: #E9F0FC;
+  --bg-subtle: rgba(18, 32, 59, 0.05);
+  --bg-overlay: rgba(238, 243, 252, 0.90);
 
-  --text-primary: #141E35;
-  --text-secondary: #344466;
-  --text-muted: #526385;
-  --on-accent: #141E35;
+  --text-primary: #12203B;
+  --text-secondary: #33476E;
+  --text-muted: #51668C;
+  --on-accent: #F8FAFC;
 
-  --border-subtle: rgba(20, 30, 53, 0.14);
-  --border-strong: rgba(20, 30, 53, 0.28);
+  --border-subtle: rgba(18, 32, 59, 0.13);
+  --border-strong: rgba(18, 32, 59, 0.26);
 
-  --accent-gold: #9A7214;
-  --accent-gold-hover: #7E5B0C;
-  --accent-gold-tint: rgba(154, 114, 20, 0.12);
-  --accent-gold-border: rgba(154, 114, 20, 0.35);
+  --accent-gold: #946910;
+  --accent-gold-hover: #7D580C;
+  --accent-gold-tint: rgba(148, 105, 16, 0.12);
+  --accent-gold-border: rgba(148, 105, 16, 0.34);
 
-  --accent-blue: #2353B5;
-  --accent-blue-hover: #193E8C;
-  --accent-blue-tint: rgba(35, 83, 181, 0.11);
-  --accent-blue-border: rgba(35, 83, 181, 0.32);
+  --accent-blue: #1E4EB8;
+  --accent-blue-hover: #173D94;
+  --accent-blue-tint: rgba(30, 78, 184, 0.10);
+  --accent-blue-border: rgba(30, 78, 184, 0.30);
 
-  --medal-gold: #9A7214;
-  --medal-silver: #5A677D;
-  --medal-bronze: #9C5A24;
+  --medal-gold: #946910;
+  --medal-silver: #516078;
+  --medal-bronze: #995521;
 
-  --status-success: #0F7B52;
-  --status-success-tint: rgba(15, 123, 82, 0.12);
-  --status-warning: #9B6B12;
-  --status-warning-tint: rgba(155, 107, 18, 0.12);
-  --status-live: #B82E35;
-  --status-live-tint: rgba(184, 46, 53, 0.12);
-  --status-info: #2353B5;
-  --status-info-tint: rgba(35, 83, 181, 0.12);
+  --status-success: #0E774F;
+  --status-success-tint: rgba(14, 119, 79, 0.12);
+  --status-warning: #94640E;
+  --status-warning-tint: rgba(148, 100, 14, 0.12);
+  --status-live: #B52A32;
+  --status-live-tint: rgba(181, 42, 50, 0.12);
+  --status-info: #1E4EB8;
+  --status-info-tint: rgba(30, 78, 184, 0.12);
+}
+
+/* Light Mode — Variation 2: Champagne Ivory */
+[data-theme="light"][data-light-variant="champagne-ivory"] {
+  --bg-page: #F7F3EA;
+  --bg-header: rgba(251, 249, 243, 0.94);
+  --bg-card: #FCF9F2;
+  --bg-raised: #EFE7D6;
+  --bg-input: #F2ECE0;
+  --bg-subtle: rgba(38, 30, 17, 0.05);
+  --bg-overlay: rgba(247, 243, 234, 0.90);
+
+  --text-primary: #261E11;
+  --text-secondary: #4E3F29;
+  --text-muted: #6E5D43;
+  --on-accent: #F8FAFC;
+
+  --border-subtle: rgba(38, 30, 17, 0.13);
+  --border-strong: rgba(38, 30, 17, 0.25);
+
+  --accent-gold: #8C5E08;
+  --accent-gold-hover: #734D06;
+  --accent-gold-tint: rgba(140, 94, 8, 0.12);
+  --accent-gold-border: rgba(140, 94, 8, 0.34);
+
+  --accent-blue: #264D99;
+  --accent-blue-hover: #1D3D7A;
+  --accent-blue-tint: rgba(38, 77, 153, 0.10);
+  --accent-blue-border: rgba(38, 77, 153, 0.30);
+
+  --medal-gold: #8C5E08;
+  --medal-silver: #5D6470;
+  --medal-bronze: #99511F;
+}
+
+/* Light Mode — Variation 3: Mint Breeze */
+[data-theme="light"][data-light-variant="mint-breeze"] {
+  --bg-page: #EDF7F4;
+  --bg-header: rgba(244, 251, 248, 0.94);
+  --bg-card: #F6FCFA;
+  --bg-raised: #DFF1EA;
+  --bg-input: #E6F4EF;
+  --bg-subtle: rgba(17, 42, 36, 0.05);
+  --bg-overlay: rgba(237, 247, 244, 0.90);
+
+  --text-primary: #112A24;
+  --text-secondary: #2C5249;
+  --text-muted: #476F66;
+  --on-accent: #F8FAFC;
+
+  --border-subtle: rgba(17, 42, 36, 0.13);
+  --border-strong: rgba(17, 42, 36, 0.25);
+
+  --accent-gold: #8F650E;
+  --accent-gold-hover: #75520A;
+  --accent-gold-tint: rgba(143, 101, 14, 0.12);
+  --accent-gold-border: rgba(143, 101, 14, 0.34);
+
+  --accent-blue: #0F6E65;
+  --accent-blue-hover: #0B5750;
+  --accent-blue-tint: rgba(15, 110, 101, 0.11);
+  --accent-blue-border: rgba(15, 110, 101, 0.30);
+
+  --medal-gold: #8F650E;
+  --medal-silver: #4F6360;
+  --medal-bronze: #965224;
+}
+
+/* Light Mode — Variation 4: Lavender Cloud */
+[data-theme="light"][data-light-variant="lavender-cloud"] {
+  --bg-page: #F2EFFB;
+  --bg-header: rgba(247, 245, 253, 0.94);
+  --bg-card: #F9F7FE;
+  --bg-raised: #E6E0F7;
+  --bg-input: #ECE8FA;
+  --bg-subtle: rgba(30, 23, 56, 0.05);
+  --bg-overlay: rgba(242, 239, 251, 0.90);
+
+  --text-primary: #1E1738;
+  --text-secondary: #413569;
+  --text-muted: #5F528A;
+  --on-accent: #F8FAFC;
+
+  --border-subtle: rgba(30, 23, 56, 0.13);
+  --border-strong: rgba(30, 23, 56, 0.25);
+
+  --accent-gold: #91660C;
+  --accent-gold-hover: #765208;
+  --accent-gold-tint: rgba(145, 102, 12, 0.12);
+  --accent-gold-border: rgba(145, 102, 12, 0.34);
+
+  --accent-blue: #4F38B8;
+  --accent-blue-hover: #3D2B91;
+  --accent-blue-tint: rgba(79, 56, 184, 0.11);
+  --accent-blue-border: rgba(79, 56, 184, 0.30);
+
+  --medal-gold: #91660C;
+  --medal-silver: #5A5B78;
+  --medal-bronze: #945124;
 }
 
 @theme inline {
@@ -142,7 +239,6 @@
   --color-warning: var(--status-warning);
   --color-error: var(--status-live);
 
-  /* Fonts & Radii */
   --font-data-tabular: JetBrains Mono, sans-serif;
   --font-body-lg: Inter, sans-serif;
   --font-headline-xl: Sora, sans-serif;
@@ -199,6 +295,7 @@
     font-family: var(--font-body-md);
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
+    transition: background-color 0.25s ease, color 0.25s ease;
   }
 
   ::selection {
@@ -206,7 +303,6 @@
     color: var(--on-accent);
   }
 
-  /* Ensure form controls inherit dark/light token colors with zero pure white */
   input,
   select,
   textarea {
@@ -220,7 +316,6 @@
     color: var(--text-primary);
   }
 
-  /* Micro-interactions */
   a,
   button {
     transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);

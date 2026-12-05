@@ -9,7 +9,7 @@ import EventResultsBlock from '@/components/events/EventResultsBlock';
 
 export default function EventsPage() {
   return (
-    <Layout title="Championship Events & Results — UAI Sports Club">
+    <Layout title="Championship Events & Results — UAi Sports Club">
       <Head>
         <meta
           name="description"
@@ -23,7 +23,7 @@ export default function EventsPage() {
         <div className="max-w-[1400px] mx-auto">
           <Reveal className="text-center mb-16">
             <p className="font-sans text-xs font-semibold uppercase tracking-[0.5em] text-[var(--accent-gold)] mb-3">
-              UAI Sports Competition OS
+              <span className="normal-case">UAi</span> Sports Competition OS
             </p>
             <h1 className="font-display text-4xl sm:text-6xl md:text-7xl font-black uppercase text-[var(--text-primary)] tracking-tight">
               Events &amp; Championship Draws

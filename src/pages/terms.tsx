@@ -24,7 +24,7 @@ export default function TermsOfService() {
 
           <h2 className="font-display text-xl font-bold text-[var(--text-primary)] pt-2">2. Accuracy of Standings &amp; Medals</h2>
           <p>
-            Men&apos;s and Women&apos;s division standings, school medal tallies, and participation figures are computed from verified event records and maintained by the UAI Sports Committee.
+            Men&apos;s and Women&apos;s division standings, school medal tallies, and participation figures are computed from verified event records and maintained by the UAi Sports Committee.
           </p>
         </div>
       </div>

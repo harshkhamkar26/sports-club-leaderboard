@@ -92,7 +92,7 @@ export default function AthletesPage({ allStudents, schools }: Props) {
   const totalWomen = useMemo(() => allStudents.filter((s) => s.gender === "FEMALE").length, [allStudents]);
 
   return (
-    <Layout title="Athletes Directory — Men & Women | UAI Sports">
+    <Layout title="Athletes Directory — Men & Women | UAi Sports">
       <Head>
         <meta name="theme-color" content="#141B2D" />
       </Head>

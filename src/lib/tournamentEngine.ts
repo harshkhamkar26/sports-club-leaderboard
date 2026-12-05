@@ -1,5 +1,5 @@
 /**
- * UAI Sports Club — Core Tournament, Medals, Schools Drill-Down & Category Engine
+ * UAi Sports Club — Core Tournament, Medals, Schools Drill-Down & Category Engine
  * - Reads scoringConfig.json as the single source of truth for point values & medals.
  * - Strictly separates MEN and WOMEN categories (NO mixed Overall Standings anywhere).
  * - Team events award 1 medal per team in school/sport/event tallies; Individual events award 1 per athlete.

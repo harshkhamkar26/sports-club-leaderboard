@@ -178,7 +178,7 @@ export function SchoolsDrillDownView({
   const { reconciliation } = summary;
 
   return (
-    <Layout title="Schools, Sports & Participation | UAI Sports Club">
+    <Layout title="Schools, Sports & Participation | UAi Sports Club">
       <Head>
         <meta name="theme-color" content="#141B2D" />
       </Head>
@@ -189,7 +189,7 @@ export function SchoolsDrillDownView({
           {/* Header */}
           <Reveal className="text-center mb-10">
             <p className="font-sans text-xs font-semibold uppercase tracking-[0.4em] text-[var(--accent-gold)] mb-3">
-              UAI Schools Championship Hub
+              <span className="normal-case">UAi</span> Schools Championship Hub
             </p>
             <h1 className="font-display text-4xl sm:text-5xl md:text-7xl font-black uppercase text-[var(--text-primary)] tracking-tight">
               {selectedSchool ? selectedSchool.name : 'Campus Schools & Sports'}

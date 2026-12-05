@@ -14,7 +14,7 @@ export default function PrivacyPolicy() {
           <p className="text-xs text-[var(--text-muted)]">Last updated: December 2026</p>
 
           <p>
-            At Universal AI University Sports Club, we are committed to protecting your privacy. This Privacy Policy explains how your personal information is collected, used, and disclosed by the UAI Sports &amp; Sporty platform.
+            At Universal AI University Sports Club, we are committed to protecting your privacy. This Privacy Policy explains how your personal information is collected, used, and disclosed by the UAi Sports &amp; Sporty platform.
           </p>
 
           <h2 className="font-display text-xl font-bold text-[var(--text-primary)] pt-2">1. Information We Collect</h2>

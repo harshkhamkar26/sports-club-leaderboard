@@ -40,7 +40,7 @@ export default function SportDetail({
   womenEvents: EventDetailSummary[];
 }) {
   return (
-    <Layout title={`${sport.name} — Men & Women Events | UAI Sports`}>
+    <Layout title={`${sport.name} — Men & Women Events | UAi Sports`}>
       <CinematicBackground tone="arena" />
 
       <div className="relative z-10 w-full min-h-screen pt-32 pb-24 px-5 md:px-10">

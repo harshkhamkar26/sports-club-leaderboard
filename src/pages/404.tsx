@@ -8,7 +8,7 @@ export default function Custom404() {
   return (
     <Layout
       title="404 - Page Not Found | Universal AI University"
-      description="The page you are looking for does not exist on the UAI Sports Sporty platform."
+      description="The page you are looking for does not exist on the UAi Sports Sporty platform."
     >
       <CinematicBackground tone="arena" />
 

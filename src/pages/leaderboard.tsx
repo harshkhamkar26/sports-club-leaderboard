@@ -377,7 +377,7 @@ export default function Leaderboard({
   }, [menStudents, womenStudents]);
 
   return (
-    <Layout title="Men's & Women's Standings | UAI Sports Club">
+    <Layout title="Men's & Women's Standings | UAi Sports Club">
       <CinematicBackground tone="race" />
 
       <div className="relative z-10 w-full min-h-screen pt-28 pb-24 px-4 sm:px-6 md:px-10">

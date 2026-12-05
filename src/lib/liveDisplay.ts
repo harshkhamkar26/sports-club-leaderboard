@@ -3,7 +3,7 @@ import { getMaleRankings, getFemaleRankings } from "./rankings";
 import { getCategorySchoolRankings } from "./analytics";
 
 /**
- * UAI SPORTS LIVE — Centralized configuration for the TV/venue display.
+ * UAi SPORTS LIVE — Centralized configuration for the TV/venue display.
  * Men's and Women's standings and school medal tables are always strictly separated.
  */
 

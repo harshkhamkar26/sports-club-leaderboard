@@ -31,10 +31,10 @@ export default function SpotyIntro({
         variants={introVariants}
         initial="blackScreen"
         exit="exit"
-        className={`relative flex flex-col items-center justify-between overflow-hidden bg-transparent px-4 sm:px-6 md:px-8 text-center ${
-          isLiveDisplay ? 'flex-1 w-full py-4 sm:py-6' : 'min-h-[100dvh] pt-20 sm:pt-24 pb-6 sm:pb-10'
+        className={`relative flex flex-col justify-between overflow-hidden bg-transparent px-4 sm:px-6 md:px-8 text-center ${
+          isLiveDisplay ? 'flex-1 w-full py-4 sm:py-6' : 'min-h-[100dvh] pt-20 sm:pt-24 pb-6 sm:pb-8'
         }`}
-        aria-label="UAI Sports Club — THE ARENA"
+        aria-label="UAi Sports Club — THE ARENA"
       >
         <div className="absolute inset-0 z-0">
           <InteractiveLandscape />
@@ -49,139 +49,131 @@ export default function SpotyIntro({
           />
         )}
 
-        {!isLiveDisplay ? (
-          <div className="relative z-20 flex w-full max-w-7xl items-center justify-end px-2">
+        {/* Zone 1: Top Header Strip (Compact, Above Trophy) */}
+        <div className="relative z-20 flex w-full max-w-7xl mx-auto flex-col sm:flex-row items-center justify-between gap-2.5 px-2">
+          <motion.div
+            key="identity"
+            initial={{ opacity: 0, y: -12 }}
+            animate={{ opacity: phase >= 1 ? 1 : 0, y: phase >= 1 ? 0 : -12 }}
+            transition={{ duration: 0.8, delay: 0.15 }}
+            className="inline-flex flex-wrap items-center justify-center gap-2 rounded-full border border-[#E3C572]/35 bg-[#141B2D]/80 px-4 py-1.5 backdrop-blur-md shadow-lg"
+          >
+            <span className="text-[#E3C572] text-xs">★</span>
+            <span className="font-sans text-[10px] sm:text-xs font-bold tracking-[0.22em] text-[#E3C572]">
+              UNIVERSAL AI UNIVERSITY
+            </span>
+            <span className="text-[#B4C0D8]/40">•</span>
+            <span className="font-sans text-[10px] sm:text-xs font-semibold tracking-[0.18em] text-[#DDE5F4]">
+              <span className="normal-case">UAi</span> SPORTS CLUB • 2026–2027
+            </span>
+          </motion.div>
+
+          {!isLiveDisplay && (
             <button
               type="button"
               onClick={onComplete}
-              className="group flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3.5 py-1.5 font-sans text-[11px] font-semibold uppercase tracking-[0.25em] text-[var(--text-secondary)] backdrop-blur-md transition-all hover:border-[var(--accent-gold-border)] hover:text-[var(--accent-gold)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-gold)]"
+              className="group flex items-center gap-1.5 rounded-full border border-[#DDE5F4]/20 bg-[#141B2D]/80 px-3.5 py-1.5 font-sans text-[11px] font-semibold uppercase tracking-[0.2em] text-[#DDE5F4] backdrop-blur-md transition-all hover:border-[#E3C572]/60 hover:text-[#E3C572] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E3C572]"
               aria-label="Skip introduction"
             >
               <span>Skip intro</span>
               <span className="transition-transform group-hover:translate-x-0.5">→</span>
             </button>
-          </div>
-        ) : (
-          <div className="h-2" />
-        )}
-
-        <div className="relative z-10 flex flex-col items-center my-auto">
-          <motion.div
-            key="identity"
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: phase >= 1 ? 1 : 0, y: phase >= 1 ? 0 : -20 }}
-            transition={{ duration: 0.9, delay: 0.2 }}
-            className="inline-flex flex-col items-center drop-shadow-xl"
-          >
-            <div className="flex items-center gap-2 rounded-full border border-[var(--accent-gold-border)] bg-[var(--bg-card)] px-4 py-1.5 backdrop-blur-md">
-              <span className="text-[var(--accent-gold)] text-xs">★</span>
-              <p className="font-sans text-[10px] sm:text-xs font-bold uppercase tracking-[0.35em] text-[var(--accent-gold)]">
-                UNIVERSAL AI UNIVERSITY
-              </p>
-              <span className="text-[var(--accent-gold)] text-xs">★</span>
-            </div>
-            <div className="mt-2.5 flex items-center gap-3">
-              <span className="h-px w-8 sm:w-12 bg-gradient-to-r from-transparent to-[var(--accent-gold-border)]" />
-              <p className="font-sans text-[11px] sm:text-xs font-semibold uppercase tracking-[0.4em] text-[#DDE5F4]">
-                UAI SPORTS CLUB • 2026–2027
-              </p>
-              <span className="h-px w-8 sm:w-12 bg-gradient-to-l from-transparent to-[var(--accent-gold-border)]" />
-            </div>
-          </motion.div>
+          )}
         </div>
 
-        <div className="relative z-10 mx-auto flex w-full max-w-4xl flex-col items-center pb-2 sm:pb-4 my-auto">
+        {/* Zone 2: Unobstructed Center Trophy Showcase Window */}
+        <div
+          aria-hidden
+          className="relative z-10 flex-1 min-h-[210px] sm:min-h-[270px] md:min-h-[310px] w-full pointer-events-none"
+        />
+
+        {/* Zone 3: Bottom Hero Band (Anchored cleanly below 3D Trophy) */}
+        <div className="relative z-20 mx-auto flex w-full max-w-4xl flex-col items-center rounded-3xl bg-[#07152E]/65 border border-[#DDE5F4]/12 px-5 py-5 sm:px-8 sm:py-6 backdrop-blur-md shadow-2xl">
           <motion.div
-            initial={{ opacity: 0, scale: 0.94 }}
-            animate={{ opacity: phase >= 2 ? 1 : 0, scale: phase >= 2 ? 1 : 0.94 }}
-            transition={{ duration: 0.9, delay: 0.2 }}
+            initial={{ opacity: 0, scale: 0.96 }}
+            animate={{ opacity: phase >= 2 ? 1 : 0, scale: phase >= 2 ? 1 : 0.96 }}
+            transition={{ duration: 0.85, delay: 0.2 }}
             className="flex flex-col items-center text-center"
           >
             {isCustomTitle ? (
               <div>
-                <h1 className="font-display font-black uppercase leading-[0.92] drop-shadow-2xl">
-                  <span className="block text-[clamp(2.2rem,6.5vw,4.8rem)] tracking-tight text-[#DDE5F4]">
+                <h1 className="font-display font-black uppercase leading-[0.94]">
+                  <span className="block text-[clamp(1.8rem,5vw,3.6rem)] tracking-tight text-[#DDE5F4]">
                     {title1}
                   </span>
-                  <span className="block text-[clamp(1.5rem,4.5vw,3.4rem)] tracking-[0.08em] text-[var(--accent-gold)]">
+                  <span className="block text-[clamp(1.3rem,3.6vw,2.6rem)] tracking-[0.08em] text-[#E3C572]">
                     {title2}
                   </span>
-                  <span className="block text-[clamp(1.1rem,3.2vw,2.4rem)] tracking-[0.18em] text-[#B4C0D8]">
+                  <span className="block text-[clamp(1rem,2.6vw,1.8rem)] tracking-[0.18em] text-[#B4C0D8]">
                     {title3}
                   </span>
                 </h1>
-                <p className="mx-auto mt-3 max-w-xl font-sans text-xs sm:text-sm font-normal tracking-[0.2em] text-[#B4C0D8]">
+                <p className="mx-auto mt-2 max-w-xl font-sans text-xs sm:text-sm font-normal tracking-[0.18em] text-[#B4C0D8]">
                   Real-Time Digital Broadcast • Season 2026–2027
                 </p>
               </div>
             ) : (
               <div>
-                <h1 className="font-display font-black uppercase tracking-tight text-[clamp(2.4rem,7.5vw,5.5rem)] leading-[0.95] drop-shadow-2xl">
+                <h1 className="font-display font-black uppercase tracking-tight text-[clamp(2rem,6vw,4.25rem)] leading-[0.95]">
                   <span className="block text-[#DDE5F4]">THE ARENA</span>
                 </h1>
-
-                <motion.p
-                  initial={{ opacity: 0, y: 15 }}
-                  animate={{ opacity: phase >= 2 ? 1 : 0, y: phase >= 2 ? 0 : 15 }}
-                  transition={{ duration: 0.8, delay: 0.4 }}
-                  className="mx-auto mt-3 sm:mt-4 max-w-2xl font-sans text-xs sm:text-sm md:text-base font-normal tracking-[0.18em] sm:tracking-[0.24em] text-[#DDE5F4]/90"
-                >
+                <p className="mx-auto mt-2 max-w-xl font-sans text-xs sm:text-sm md:text-base font-normal tracking-[0.16em] sm:tracking-[0.22em] text-[#B4C0D8]">
                   Where performance becomes legacy.
-                </motion.p>
+                </p>
               </div>
             )}
           </motion.div>
 
           {isLiveDisplay ? (
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: phase >= 3 ? 1 : 0, y: phase >= 3 ? 0 : 20 }}
-              transition={{ duration: 0.8, delay: 0.5 }}
-              className="mt-6 sm:mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4"
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: phase >= 3 ? 1 : 0, y: phase >= 3 ? 0 : 16 }}
+              transition={{ duration: 0.75, delay: 0.4 }}
+              className="mt-4 sm:mt-5 flex flex-col sm:flex-row items-center justify-center gap-3"
             >
               <button
                 type="button"
                 onClick={onComplete}
-                className="group relative flex items-center justify-center gap-2.5 rounded-full bg-[var(--accent-gold)] hover:bg-[var(--accent-gold-hover)] px-7 py-3 font-sans text-xs sm:text-sm font-extrabold uppercase tracking-[0.2em] text-[var(--on-accent)] shadow-lg transition-all duration-300"
+                className="group flex items-center justify-center gap-2 rounded-full bg-[#E3C572] hover:bg-[#EDD694] px-6 py-2.5 font-sans text-xs font-extrabold uppercase tracking-[0.18em] text-[#121829] shadow-lg transition-all"
               >
                 <span>ENTER BROADCAST ROTATION</span>
-                <span className="material-symbols-outlined text-base font-bold transition-transform duration-300 group-hover:translate-x-1">
+                <span className="material-symbols-outlined text-base font-bold transition-transform group-hover:translate-x-1">
                   arrow_forward
                 </span>
               </button>
               <Link
                 href="/sporty"
-                className="group flex items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--bg-card)] px-6 py-3 font-sans text-xs font-bold uppercase tracking-[0.2em] text-[var(--text-primary)] backdrop-blur-md transition-all duration-300 hover:border-[var(--accent-gold-border)] hover:text-[var(--accent-gold)]"
+                className="flex items-center gap-2 rounded-full border border-[#DDE5F4]/25 bg-[#1E2740]/90 px-5 py-2.5 font-sans text-xs font-bold uppercase tracking-[0.18em] text-[#DDE5F4] transition-all hover:border-[#E3C572]/60 hover:text-[#E3C572]"
               >
-                <span>View Sporty Award Ceremony</span>
-                <span className="text-[var(--accent-gold)]">↗</span>
+                <span>View Sporty Awards</span>
+                <span className="text-[#E3C572]">↗</span>
               </Link>
             </motion.div>
           ) : (
             <>
               <motion.div
-                initial={{ opacity: 0, y: 25 }}
-                animate={{ opacity: phase >= 3 ? 1 : 0, y: phase >= 3 ? 0 : 25 }}
-                transition={{ duration: 0.8, delay: 0.5 }}
-                className="mt-6 sm:mt-8 flex w-full flex-col items-center justify-center gap-3 sm:flex-row sm:gap-5"
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: phase >= 3 ? 1 : 0, y: phase >= 3 ? 0 : 16 }}
+                transition={{ duration: 0.75, delay: 0.4 }}
+                className="mt-4 sm:mt-5 flex w-full flex-col items-center justify-center gap-2.5 sm:flex-row sm:gap-4"
               >
                 <Link
                   href="/home"
-                  className="group relative flex w-full sm:w-auto min-w-[200px] sm:min-w-[220px] items-center justify-center gap-2.5 rounded-full bg-[var(--accent-gold)] hover:bg-[var(--accent-gold-hover)] px-7 sm:px-8 py-3 sm:py-3.5 font-sans text-xs sm:text-sm font-extrabold uppercase tracking-[0.22em] text-[var(--on-accent)] shadow-lg transition-all duration-300"
+                  className="group flex w-full sm:w-auto min-w-[190px] items-center justify-center gap-2 rounded-full bg-[#E3C572] hover:bg-[#EDD694] px-6 py-2.5 sm:py-3 font-sans text-xs font-extrabold uppercase tracking-[0.2em] text-[#121829] shadow-lg transition-all"
                 >
                   <span>ENTER THE ARENA</span>
-                  <span className="material-symbols-outlined text-base font-bold transition-transform duration-300 group-hover:translate-x-1">
+                  <span className="material-symbols-outlined text-base font-bold transition-transform group-hover:translate-x-1">
                     arrow_forward
                   </span>
                 </Link>
 
                 <Link
                   href="/live"
-                  className="group flex w-full sm:w-auto min-w-[200px] sm:min-w-[220px] items-center justify-center gap-2.5 rounded-full border border-[var(--accent-blue-border)] bg-[var(--bg-card)] px-7 sm:px-8 py-3 sm:py-3.5 font-sans text-xs sm:text-sm font-bold uppercase tracking-[0.22em] text-[var(--text-primary)] backdrop-blur-md transition-all duration-300 hover:border-[var(--accent-gold-border)] hover:bg-[var(--bg-raised)]"
+                  className="group flex w-full sm:w-auto min-w-[190px] items-center justify-center gap-2 rounded-full border border-[#8EB4FF]/45 bg-[#1E2740]/90 px-6 py-2.5 sm:py-3 font-sans text-xs font-bold uppercase tracking-[0.2em] text-[#DDE5F4] transition-all hover:border-[#E3C572]/60 hover:bg-[#283352]"
                 >
                   <span className="relative flex h-2.5 w-2.5 items-center justify-center">
-                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--status-live)] opacity-75" />
-                    <span className="relative inline-flex h-2 w-2 rounded-full bg-[var(--status-live)]" />
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#F28B8F] opacity-75" />
+                    <span className="relative inline-flex h-2 w-2 rounded-full bg-[#F28B8F]" />
                   </span>
                   <span>WATCH LIVE</span>
                 </Link>
@@ -190,16 +182,16 @@ export default function SpotyIntro({
               <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: phase >= 3 ? 1 : 0 }}
-                transition={{ duration: 0.8, delay: 0.7 }}
-                className="mt-4 sm:mt-6"
+                transition={{ duration: 0.75, delay: 0.6 }}
+                className="mt-3"
               >
                 <button
                   type="button"
                   onClick={onComplete}
-                  className="group flex items-center gap-2 font-sans text-[11px] sm:text-xs font-semibold uppercase tracking-[0.28em] text-[#B4C0D8] transition-all hover:text-[var(--accent-gold)] focus:outline-none"
+                  className="group flex items-center gap-2 font-sans text-[11px] font-semibold uppercase tracking-[0.24em] text-[#B4C0D8] transition-all hover:text-[#E3C572] focus:outline-none"
                 >
                   <span>View 2026–2027 Sporty Ceremony</span>
-                  <span className="transition-transform duration-300 group-hover:translate-y-0.5 text-[var(--accent-gold)]">
+                  <span className="transition-transform duration-300 group-hover:translate-y-0.5 text-[#E3C572]">
                     ↓
                   </span>
                 </button>

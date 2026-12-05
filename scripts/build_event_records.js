@@ -34,7 +34,7 @@ const subEvents = [
     eventType: 'INDIVIDUAL',
     status: 'COMPLETED',
     date: 'October 24, 2026',
-    venue: 'UAI Main Indoor Sports Complex, Karjat',
+    venue: 'UAi Main Indoor Sports Complex, Karjat',
     summary: 'High-intensity singles tournament featuring 46 competitors in a single-elimination bracket. Sahil S fought through four rounds, overcoming Siddhu 21-17, 21-19 in the championship final.',
     placements: [
       { position: 1, studentIds: ['UAI02MBA2535'], note: "Men's Singles Champion" },
@@ -55,7 +55,7 @@ const subEvents = [
     eventType: 'INDIVIDUAL',
     status: 'COMPLETED',
     date: 'October 24, 2026',
-    venue: 'UAI Main Indoor Sports Complex, Karjat',
+    venue: 'UAi Main Indoor Sports Complex, Karjat',
     summary: 'Fierce singles competition highlighting precise drop shots and court coverage. Janhavi Patil claimed gold over Harshi Meghana.',
     placements: [
       { position: 1, studentIds: ['UAI10BSP2506'], note: "Women's Singles Champion" },
@@ -76,7 +76,7 @@ const subEvents = [
     eventType: 'TEAM',
     status: 'COMPLETED',
     date: 'October 25, 2026',
-    venue: 'UAI Main Indoor Sports Complex, Karjat',
+    venue: 'UAi Main Indoor Sports Complex, Karjat',
     summary: 'Electrifying collegiate doubles clashes. Akhil Barman and Bhavya Jindal (School of AI) took Gold over Adish Ajmera and Shreyansh Arora.',
     placements: [
       { position: 1, studentIds: ['UAI05BT12405', 'UAI05BT22509'], teamName: 'Akhil & Bhavya (SOAIF)', teamSchoolCode: 'SOAIF', note: "Men's Doubles Champions" },
@@ -97,7 +97,7 @@ const subEvents = [
     eventType: 'TEAM',
     status: 'COMPLETED',
     date: 'October 25, 2026',
-    venue: 'UAI Main Indoor Sports Complex, Karjat',
+    venue: 'UAi Main Indoor Sports Complex, Karjat',
     summary: 'High-speed doubles showdown. Janhavi Patil and Gauri Paricharak defeated Hritiza Bandral and Mohi Jain in the championship final.',
     placements: [
       { position: 1, studentIds: ['UAI10BSP2506', 'UAI08BTS2503'], teamName: 'Janhavi & Gauri (SOLA)', teamSchoolCode: 'SOLA', note: "Women's Doubles Champions" },
@@ -118,7 +118,7 @@ const subEvents = [
     eventType: 'INDIVIDUAL',
     status: 'COMPLETED',
     date: 'October 26, 2026',
-    venue: 'UAI Main Indoor Sports Complex, Karjat',
+    venue: 'UAi Main Indoor Sports Complex, Karjat',
     summary: "Men's open knockout bracket from Shuttle Showdown concluding with Bhavya Jindal taking top honors ahead of Talari Sandeep.",
     placements: [
       { position: 1, studentIds: ['UAI05BT22509'], note: "Open Bracket Champion (Men)" },
@@ -139,7 +139,7 @@ const subEvents = [
     eventType: 'INDIVIDUAL',
     status: 'COMPLETED',
     date: 'October 26, 2026',
-    venue: 'UAI Main Indoor Sports Complex, Karjat',
+    venue: 'UAi Main Indoor Sports Complex, Karjat',
     summary: "Women's open knockout bracket from Shuttle Showdown with Hritiza Bandral capturing Gold ahead of Palak Nilesh Dedhia.",
     placements: [
       { position: 1, studentIds: ['UAI02MBD26029'], note: "Open Bracket Champion (Women)" },
@@ -236,7 +236,7 @@ const subEvents = [
     eventType: 'TEAM',
     status: 'COMPLETED',
     date: 'November 14–15, 2026',
-    venue: 'UAI Campus Floodlit Turf',
+    venue: 'UAi Campus Floodlit Turf',
     summary: "High-voltage Men's Box Cricket under stadium floodlights won by Shivam Suman Gupta's squad (SOM-UG).",
     placements: [
       { position: 1, studentIds: ['UAI04BBA2428'], teamName: 'SOM-UG Titans (Capt. Shivam)', teamSchoolCode: 'SOM-UG', note: 'Box Cricket Champions (Gold)' },
@@ -256,7 +256,7 @@ const subEvents = [
     eventType: 'TEAM',
     status: 'COMPLETED',
     date: 'November 14–15, 2026',
-    venue: 'UAI Campus Floodlit Turf',
+    venue: 'UAi Campus Floodlit Turf',
     summary: "Women's Box Cricket floodlit league (fewer than 3 podium squads recorded; led by S Neharika Reddy's squad).",
     placements: [
       { position: 1, studentIds: ['UAI02MBA2534'], teamName: 'SOM-PG Valkyries (Capt. S Neharika)', teamSchoolCode: 'SOM-PG', note: "Women's Box Cricket Champions (Gold)" }
@@ -276,7 +276,7 @@ const subEvents = [
     eventType: 'INDIVIDUAL',
     status: 'SCHEDULED',
     date: 'January 16, 2027',
-    venue: 'UAI Main Athletics Track',
+    venue: 'UAi Main Athletics Track',
     summary: 'Premier 100-meter dash across all six university schools (Men).',
     placements: [],
     participantStudentIds: []
@@ -292,7 +292,7 @@ const subEvents = [
     eventType: 'INDIVIDUAL',
     status: 'SCHEDULED',
     date: 'January 16, 2027',
-    venue: 'UAI Main Athletics Track',
+    venue: 'UAi Main Athletics Track',
     summary: 'Premier 100-meter dash across all six university schools (Women).',
     placements: [],
     participantStudentIds: []
@@ -308,7 +308,7 @@ const subEvents = [
     eventType: 'TEAM',
     status: 'SCHEDULED',
     date: 'January 17, 2027',
-    venue: 'UAI Main Athletics Track',
+    venue: 'UAi Main Athletics Track',
     summary: '4x100m inter-school men relay championship.',
     placements: [],
     participantStudentIds: []
@@ -324,7 +324,7 @@ const subEvents = [
     eventType: 'TEAM',
     status: 'ONGOING',
     date: 'January 20–24, 2027',
-    venue: 'UAI Main Arena Turf',
+    venue: 'UAi Main Arena Turf',
     summary: "Inter-school Men's 11-a-side football knockout cup.",
     placements: [],
     participantStudentIds: []
@@ -340,7 +340,7 @@ const subEvents = [
     eventType: 'TEAM',
     status: 'SCHEDULED',
     date: 'January 22–24, 2027',
-    venue: 'UAI Main Arena Turf',
+    venue: 'UAi Main Arena Turf',
     summary: "Inter-school Women's football championship.",
     placements: [],
     participantStudentIds: []
@@ -356,7 +356,7 @@ const subEvents = [
     eventType: 'TEAM',
     status: 'ONGOING',
     date: 'January 28–30, 2027',
-    venue: 'UAI Indoor Basketball Court',
+    venue: 'UAi Indoor Basketball Court',
     summary: "Full-court Men's basketball inter-school playoff.",
     placements: [],
     participantStudentIds: []
@@ -372,7 +372,7 @@ const subEvents = [
     eventType: 'TEAM',
     status: 'SCHEDULED',
     date: 'January 29–30, 2027',
-    venue: 'UAI Indoor Basketball Court',
+    venue: 'UAi Indoor Basketball Court',
     summary: "Full-court Women's basketball inter-school playoff.",
     placements: [],
     participantStudentIds: []
@@ -420,7 +420,7 @@ const subEvents = [
     eventType: 'TEAM',
     status: 'SCHEDULED',
     date: 'February 6, 2027',
-    venue: 'UAI Indoor Combat Arena',
+    venue: 'UAi Indoor Combat Arena',
     summary: "Men's inter-school mat kabaddi championship.",
     placements: [],
     participantStudentIds: []
@@ -436,7 +436,7 @@ const subEvents = [
     eventType: 'TEAM',
     status: 'SCHEDULED',
     date: 'February 7, 2027',
-    venue: 'UAI Central Ground',
+    venue: 'UAi Central Ground',
     summary: "Women's inter-school Kho-Kho championship.",
     placements: [],
     participantStudentIds: []
@@ -484,7 +484,7 @@ const subEvents = [
     eventType: 'INDIVIDUAL',
     status: 'SCHEDULED',
     date: 'February 14, 2027',
-    venue: 'UAI Aquatic Center',
+    venue: 'UAi Aquatic Center',
     summary: "Men's 50m freestyle sprint championship.",
     placements: [],
     participantStudentIds: []
@@ -500,7 +500,7 @@ const subEvents = [
     eventType: 'INDIVIDUAL',
     status: 'SCHEDULED',
     date: 'February 14, 2027',
-    venue: 'UAI Aquatic Center',
+    venue: 'UAi Aquatic Center',
     summary: "Women's 50m freestyle sprint championship.",
     placements: [],
     participantStudentIds: []
@@ -548,7 +548,7 @@ const subEvents = [
     eventType: 'TEAM',
     status: 'SCHEDULED',
     date: 'February 20, 2027',
-    venue: 'UAI AstroTurf Field',
+    venue: 'UAi AstroTurf Field',
     summary: "Men's inter-school turf field hockey championship.",
     placements: [],
     participantStudentIds: []
