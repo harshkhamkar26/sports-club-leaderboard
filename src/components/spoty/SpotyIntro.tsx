@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { beamVariants, introVariants } from './variants';
 import InteractiveLandscape from '@/components/InteractiveLandscape';
+import CompetingAthletesScene from './CompetingAthletesScene';
 
 interface Props {
   phase: number;
@@ -81,14 +82,17 @@ export default function SpotyIntro({
           )}
         </div>
 
-        {/* Zone 2: Unobstructed Center Trophy Showcase Window */}
+        {/* Zone 2: Compact Showcase Window framing the 3D Trophy directly above Competing Runners & Card */}
         <div
           aria-hidden
-          className="relative z-10 flex-1 min-h-[210px] sm:min-h-[270px] md:min-h-[310px] w-full pointer-events-none"
+          className="relative z-10 flex-1 min-h-[155px] sm:min-h-[195px] md:min-h-[225px] w-full pointer-events-none"
         />
 
-        {/* Zone 3: Bottom Hero Band (Anchored cleanly below 3D Trophy) */}
-        <div className="relative z-20 mx-auto flex w-full max-w-4xl flex-col items-center rounded-3xl bg-[#07152E]/65 border border-[#DDE5F4]/12 px-5 py-5 sm:px-8 sm:py-6 backdrop-blur-md shadow-2xl">
+        {/* Dynamic Men's & Women's Sprinters Competing Along the Difficult Path */}
+        <CompetingAthletesScene phase={phase} />
+
+        {/* Zone 3: Bottom Hero Band (Tightly aligned beneath 3D Trophy & Competing Runners) */}
+        <div className="relative z-20 mx-auto flex w-full max-w-4xl flex-col items-center rounded-3xl bg-[#07152E]/65 border border-[#DDE5F4]/12 px-5 py-4 sm:px-8 sm:py-5 backdrop-blur-md shadow-2xl">
           <motion.div
             initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: phase >= 2 ? 1 : 0, scale: phase >= 2 ? 1 : 0.96 }}

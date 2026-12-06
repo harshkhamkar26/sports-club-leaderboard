@@ -361,15 +361,15 @@ function createLandscape(params) {
     halo.position.y = 8.5;
     trophyGroup.add(halo);
 
-    // Trophy Placement in the Upper-Middle Clear Showcase Band
-    trophyGroup.position.set(0, 22.0, -95);
+    // Trophy Placement centered smoothly just above the bottom hero showcase band
+    trophyGroup.position.set(0, 14.0, -92);
     scene.add(trophyGroup);
 
     trophyGroup.userData = {
       crownStar: crownStar,
       crownStar2: crownStar2,
       halo: halo,
-      initialY: 22.0
+      initialY: 14.0
     };
 
     // ─── C. RADIANT SUN FLARE BILLBOARD ────────────────────────────────
@@ -397,7 +397,7 @@ function createLandscape(params) {
       opacity: 0.38
     });
     sunFlareMesh = new THREE.Mesh(flareGeo, flareMat);
-    sunFlareMesh.position.set(0, 19.5, -125);
+    sunFlareMesh.position.set(0, 16.0, -125);
     scene.add(sunFlareMesh);
 
     // ─── D. VOLUMETRIC GOD RAYS FAN ────────────────────────────────────
@@ -431,7 +431,7 @@ function createLandscape(params) {
       opacity: 0.20
     });
     godRaysMesh = new THREE.Mesh(raysGeo, raysMat);
-    godRaysMesh.position.set(0, 19.5, -124);
+    godRaysMesh.position.set(0, 16.0, -124);
     scene.add(godRaysMesh);
 
     // ─── E. FLOATING GOLDEN CHAMPION PARTICLES ────────────────────────
@@ -485,26 +485,26 @@ function createLandscape(params) {
 
     renderer.setSize(width, height);
 
-    // Intelligent responsive scaling & position of the championship trophy (unobstructed middle band)
+    // Intelligent responsive scaling & position of the championship trophy (tightly aligned above THE ARENA card)
     if (trophyGroup) {
       if (width < 640) {
-        trophyGroup.scale.setScalar(0.48);
-        trophyGroup.position.set(0, 23.5, -95);
-        if (trophyGroup.userData) trophyGroup.userData.initialY = 23.5;
-        if (sunFlareMesh) sunFlareMesh.position.y = 24.0;
-        if (godRaysMesh) godRaysMesh.position.y = 24.0;
+        trophyGroup.scale.setScalar(0.52);
+        trophyGroup.position.set(0, 15.8, -92);
+        if (trophyGroup.userData) trophyGroup.userData.initialY = 15.8;
+        if (sunFlareMesh) sunFlareMesh.position.y = 17.5;
+        if (godRaysMesh) godRaysMesh.position.y = 17.5;
       } else if (width < 1024) {
-        trophyGroup.scale.setScalar(0.58);
-        trophyGroup.position.set(0, 22.5, -95);
-        if (trophyGroup.userData) trophyGroup.userData.initialY = 22.5;
-        if (sunFlareMesh) sunFlareMesh.position.y = 23.0;
-        if (godRaysMesh) godRaysMesh.position.y = 23.0;
+        trophyGroup.scale.setScalar(0.62);
+        trophyGroup.position.set(0, 14.8, -92);
+        if (trophyGroup.userData) trophyGroup.userData.initialY = 14.8;
+        if (sunFlareMesh) sunFlareMesh.position.y = 16.5;
+        if (godRaysMesh) godRaysMesh.position.y = 16.5;
       } else {
-        trophyGroup.scale.setScalar(0.68);
-        trophyGroup.position.set(0, 21.8, -95);
-        if (trophyGroup.userData) trophyGroup.userData.initialY = 21.8;
-        if (sunFlareMesh) sunFlareMesh.position.y = 22.5;
-        if (godRaysMesh) godRaysMesh.position.y = 22.5;
+        trophyGroup.scale.setScalar(0.72);
+        trophyGroup.position.set(0, 14.0, -92);
+        if (trophyGroup.userData) trophyGroup.userData.initialY = 14.0;
+        if (sunFlareMesh) sunFlareMesh.position.y = 16.0;
+        if (godRaysMesh) godRaysMesh.position.y = 16.0;
       }
     }
   }
