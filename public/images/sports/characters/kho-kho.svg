@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 175" fill="none">
+  <!-- Matching dynamic colored orbital ribbon swooshes -->
+  <path d="M18 112 C52 44, 152 34, 184 82 C194 98, 174 124, 146 128" stroke="#7C3AED" stroke-width="5.5" stroke-linecap="round" opacity="0.88" />
+  <path d="M26 138 C74 162, 160 144, 192 98" stroke="#059669" stroke-width="4.5" stroke-linecap="round" opacity="0.82" />
+  <!-- Floor shadow line -->
+  <line x1="18" y1="158" x2="192" y2="158" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round" opacity="0.65" />
+  <!-- Wooden Kho-Kho Pole on right -->
+  <rect x="166" y="34" width="11" height="124" rx="3" fill="#FFFFFF" fill-opacity="0.7" stroke="#1E293B" stroke-width="2.6" />
+  <!-- Editorial line-art Kho-Kho Sprinter executing sky-dive tag -->
+  <g stroke="#1E293B" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <!-- Head & Hair Ponytail -->
+    <circle cx="118" cy="54" r="10.5" fill="#FFFFFF" fill-opacity="0.7" />
+    <path d="M107 52 C95 45, 86 48, 80 54" stroke-width="2.4" />
+    <!-- Flying Torso Horizontal Dive -->
+    <path d="M74 70 L114 62 L112 86 L72 90 Z" fill="#FFFFFF" fill-opacity="0.7" />
+    <!-- Outstretched Hand reaching toward pole/runner -->
+    <path d="M114 66 L154 58 L163 58" stroke-width="3.2" />
+    <!-- Trailing Arm -->
+    <path d="M74 74 L48 64" />
+    <!-- Shorts -->
+    <path d="M72 90 L98 86 L92 106 L64 102 Z" fill="#FFFFFF" fill-opacity="0.7" />
+    <!-- Airborne Scissored Legs -->
+    <path d="M68 98 L36 122 L22 132" stroke-width="3" />
+    <path d="M84 102 L58 136 L44 152" stroke-width="3" />
+  </g>
+</svg>

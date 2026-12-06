@@ -62,8 +62,8 @@ export default function EventsAndSportsPage({
 
       <TornPaperSportsBackdrop />
 
-      <div className="relative z-10 w-full min-h-screen pt-28 sm:pt-32 pb-24 px-4 sm:px-6 md:px-10">
-        <div className="max-w-[1400px] mx-auto">
+      <div className="relative z-10 w-full min-h-screen pt-28 sm:pt-32 pb-24 px-4 sm:px-6 md:px-10 pointer-events-none">
+        <div className="max-w-[1180px] mx-auto pointer-events-auto">
           <Reveal className="text-center mb-10 sm:mb-12">
             <p className="font-sans text-xs font-semibold uppercase tracking-[0.45em] text-[var(--accent-gold)] mb-3">
               <span className="normal-case">UAi</span> Sports Competition OS

@@ -226,8 +226,8 @@ export default function SportDetailPage({
 
       <TornPaperSportsBackdrop />
 
-      <div className="relative z-10 w-full min-h-screen pt-24 sm:pt-28 pb-24 px-4 sm:px-6 md:px-10">
-        <div className="mx-auto max-w-[1380px] space-y-10">
+      <div className="relative z-10 w-full min-h-screen pt-24 sm:pt-28 pb-24 px-4 sm:px-6 md:px-10 pointer-events-none">
+        <div className="mx-auto max-w-[1180px] space-y-10 pointer-events-auto">
           {/* Breadcrumb */}
           <nav className="flex items-center gap-2 text-xs font-bold text-[var(--text-muted)]">
             <Link href="/events?tab=sports" className="hover:text-[var(--accent-gold)] transition-colors">
