@@ -62,7 +62,7 @@ export default function CompetingAthletesScene({ phase }: { phase: number }) {
         >
           <Link
             href="/leaderboard"
-            aria-label="Men's Division Sprinter — View Men's Standings"
+            aria-label="Men's Division — View Men's Standings"
             className="flex flex-col items-center focus:outline-none"
           >
             {/* Interactive Status Tooltip */}
@@ -73,7 +73,7 @@ export default function CompetingAthletesScene({ phase }: { phase: number }) {
             >
               <span className="inline-flex items-center gap-1 rounded-full bg-[#141B2D]/85 border border-[#8EB4FF]/55 px-2.5 py-0.5 text-[9px] sm:text-[10px] font-black uppercase tracking-wider text-[#8EB4FF] shadow-md backdrop-blur-md">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#8EB4FF] animate-pulse" />
-                Men&apos;s Runner
+                Men&apos;s
               </span>
             </div>
 
@@ -162,7 +162,7 @@ export default function CompetingAthletesScene({ phase }: { phase: number }) {
         >
           <Link
             href="/leaderboard"
-            aria-label="Women's Division Sprinter — View Women's Standings"
+            aria-label="Women's Division — View Women's Standings"
             className="flex flex-col items-center focus:outline-none"
           >
             {/* Interactive Status Tooltip */}
@@ -173,7 +173,7 @@ export default function CompetingAthletesScene({ phase }: { phase: number }) {
             >
               <span className="inline-flex items-center gap-1 rounded-full bg-[#141B2D]/85 border border-[#E3C572]/60 px-2.5 py-0.5 text-[9px] sm:text-[10px] font-black uppercase tracking-wider text-[#E3C572] shadow-md backdrop-blur-md">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#E3C572] animate-pulse" />
-                Women&apos;s Runner
+                Women&apos;s
               </span>
             </div>
 
